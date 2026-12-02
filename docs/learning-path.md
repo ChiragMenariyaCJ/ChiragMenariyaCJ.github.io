@@ -1,3 +1,7 @@
+---
+template: learning-path.html
+---
+
 # Learning Path
 
 This path turns the site into a guided programme rather than a collection of disconnected notes. The full route is designed for **26 weeks at 6-8 hours per week** (roughly 156-208 hours). Every phase combines reading, observation, practice, evidence, and reflection.
@@ -9,7 +13,9 @@ This path turns the site into a guided programme rather than a collection of dis
 
 No previous security experience is assumed. Start with the base topics at the beginning of the journey, move forward only when you can produce the checkpoint evidence, and use the detailed weekly programme below when you are ready to go deeper.
 
-<div class="learning-roadmap-shell">
+<div data-path-explorer hidden></div>
+
+<div class="learning-roadmap-shell" id="learning-roadmap-details">
   <div class="learning-roadmap-shell__header">
     <p class="learning-roadmap-shell__eyebrow">BEGINNER <span aria-hidden="true">→</span> ADVANCED</p>
     <p class="learning-roadmap-shell__lead">Build each layer in order: understand how systems work, observe them safely, practise in an authorised lab, and prove what you learned.</p>

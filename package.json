@@ -1,0 +1,14 @@
+{
+  "name": "cyber-with-cj",
+  "private": true,
+  "scripts": {
+    "build:frontend": "node scripts/build-frontend.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

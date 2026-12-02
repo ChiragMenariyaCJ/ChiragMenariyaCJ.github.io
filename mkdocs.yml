@@ -32,7 +32,9 @@ theme:
     - content.code.copy
     - content.code.annotate
   font: {text: Inter, code: JetBrains Mono}
-extra_css: [stylesheets/extra.css]
+extra_css:
+  - stylesheets/extra.css
+  - stylesheets/site-navigation.css
 extra_javascript:
   - javascripts/visitor-counter.js
   - javascripts/toc-dropdown.js
@@ -116,5 +118,6 @@ nav:
       - Guided Labs: labs/guided-labs.md
       - Assessment Report Template: labs/report-template.md
   - Visitor Counter: visitor-counter.md
+  - Work in Progress: work-in-progress.md
 plugins:
   - search

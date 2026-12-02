@@ -1,6 +1,12 @@
 # MkDocs generated output
 site/
 
+# Frontend dependencies and generated MkDocs assets
+node_modules/
+/docs/javascripts/site.bundle.js
+/docs/javascripts/site.bundle.js.LEGAL.txt
+/overrides/partials/site.generated.html
+
 # Python cache files
 __pycache__/
 *.py[cod]

@@ -1,0 +1,287 @@
+/* Desktop site navigation --------------------------------------------------
+ * React progressively enhances Material's tabs at the desktop breakpoint.
+ * The original tab list stays in the DOM as a fallback and the mobile drawer
+ * remains Material's responsibility.
+ */
+
+.md-tabs[data-site-navigation-enhanced] {
+  --site-nav-top-text: rgba(244, 250, 252, 0.82);
+  --site-nav-top-text-strong: #ffffff;
+  --site-nav-top-accent: #7debf5;
+  --site-nav-top-hover: rgba(125, 235, 245, 0.1);
+  --site-nav-panel: #ffffff;
+  --site-nav-panel-muted: #f5f9fa;
+  --site-nav-panel-text: #17202b;
+  --site-nav-panel-subtle: #5a6876;
+  --site-nav-panel-accent: #006b7b;
+  --site-nav-panel-accent-soft: rgba(0, 107, 123, 0.1);
+  --site-nav-panel-border: rgba(15, 23, 42, 0.16);
+  --site-nav-panel-shadow: 0 0.9rem 2.1rem rgba(8, 15, 24, 0.2);
+  --site-nav-focus: #9cf5fc;
+
+  position: relative;
+  z-index: 4;
+  overflow: visible;
+}
+
+[data-md-color-scheme="slate"] .md-tabs[data-site-navigation-enhanced] {
+  --site-nav-top-text: rgba(236, 247, 250, 0.82);
+  --site-nav-top-text-strong: #ffffff;
+  --site-nav-top-accent: #63e6f2;
+  --site-nav-top-hover: rgba(99, 230, 242, 0.1);
+  --site-nav-panel: #111923;
+  --site-nav-panel-muted: #0d151d;
+  --site-nav-panel-text: #f4f7fb;
+  --site-nav-panel-subtle: #afbec9;
+  --site-nav-panel-accent: #63e6f2;
+  --site-nav-panel-accent-soft: rgba(99, 230, 242, 0.11);
+  --site-nav-panel-border: rgba(148, 163, 184, 0.24);
+  --site-nav-panel-shadow: 0 1rem 2.3rem rgba(0, 0, 0, 0.42);
+  --site-nav-focus: #a7f3fa;
+}
+
+/* Material has list-specific display rules, so hidden state is made explicit
+ * for both the retained source list and enhanced dropdowns. */
+.md-tabs[data-site-navigation-enhanced] .md-tabs__list[hidden],
+.md-tabs[data-site-navigation-enhanced] .site-navigation__panel[hidden],
+.md-tabs[data-site-navigation-enhanced] [data-site-navigation][hidden] {
+  display: none !important;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-tabs[data-site-navigation-enhanced] [data-site-navigation] {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .md-tabs[data-site-navigation-enhanced] .site-navigation {
+    display: flex;
+    width: max-content;
+    min-width: 100%;
+    height: 2.4rem;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0.08rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    white-space: nowrap;
+  }
+
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__item {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex: 0 0 auto;
+    align-items: stretch;
+    margin: 0;
+    padding: 0;
+  }
+
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__link,
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__trigger {
+    position: relative;
+    display: inline-flex;
+    min-height: 2.4rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.36rem;
+    margin: 0;
+    padding: 0 clamp(0.38rem, 0.62vw, 0.62rem);
+    border: 0;
+    border-radius: 0.25rem 0.25rem 0 0;
+    background: transparent;
+    color: var(--site-nav-top-text);
+    font: inherit;
+    font-size: 0.7rem;
+    font-weight: 650;
+    letter-spacing: 0.005em;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__link::after,
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__trigger::after {
+    position: absolute;
+    inset: auto 0.42rem 0;
+    height: 0.12rem;
+    content: "";
+    background: transparent;
+  }
+
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__link:hover,
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__trigger:hover,
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__trigger[aria-expanded="true"] {
+    background: var(--site-nav-top-hover);
+    color: var(--site-nav-top-text-strong);
+  }
+
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__link[data-active],
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__trigger[data-active] {
+    color: var(--site-nav-top-accent);
+  }
+
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__link[data-active]::after,
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__trigger[data-active]::after,
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__trigger[aria-expanded="true"]::after {
+    background: var(--site-nav-top-accent);
+    box-shadow: 0 0 0.5rem rgba(99, 230, 242, 0.42);
+  }
+
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__link:focus-visible,
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__trigger:focus-visible {
+    outline: 0.12rem solid var(--site-nav-focus);
+    outline-offset: -0.2rem;
+    background: var(--site-nav-top-hover);
+    color: var(--site-nav-top-text-strong);
+  }
+
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__chevron {
+    width: 0.38rem;
+    height: 0.38rem;
+    flex: 0 0 auto;
+    border-right: 0.08rem solid currentColor;
+    border-bottom: 0.08rem solid currentColor;
+    transform: translateY(-0.1rem) rotate(45deg);
+    transform-origin: center;
+  }
+
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__trigger[aria-expanded="true"] .site-navigation__chevron {
+    transform: translateY(0.1rem) rotate(225deg);
+  }
+
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__panel {
+    position: absolute;
+    z-index: 20;
+    inset: calc(100% + 0.32rem) auto auto 0;
+    display: grid;
+    width: max-content;
+    min-width: 13.5rem;
+    max-width: min(20rem, calc(100vw - 2rem));
+    max-height: min(28rem, calc(100vh - 8rem));
+    gap: 0.12rem;
+    margin: 0;
+    padding: 0.42rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border: 1px solid var(--site-nav-panel-border);
+    border-radius: 0.55rem;
+    background: var(--site-nav-panel);
+    box-shadow: var(--site-nav-panel-shadow);
+    list-style: none;
+    overscroll-behavior: contain;
+    white-space: normal;
+    scrollbar-color: var(--site-nav-panel-border) transparent;
+    scrollbar-width: thin;
+  }
+
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__panel::before {
+    position: absolute;
+    inset: 0.28rem auto auto 0;
+    width: 0.16rem;
+    height: 1.35rem;
+    content: "";
+    background: var(--site-nav-panel-accent);
+  }
+
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__panel > li {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__sublink {
+    position: relative;
+    display: block;
+    min-width: 0;
+    padding: 0.52rem 0.68rem;
+    border-radius: 0.34rem;
+    color: var(--site-nav-panel-text);
+    font-size: 0.7rem;
+    font-weight: 580;
+    line-height: 1.35;
+    text-decoration: none;
+    white-space: normal;
+  }
+
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__sublink:hover {
+    background: var(--site-nav-panel-muted);
+    color: var(--site-nav-panel-accent);
+  }
+
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__sublink[data-active] {
+    padding-inline-start: 0.82rem;
+    background: var(--site-nav-panel-accent-soft);
+    color: var(--site-nav-panel-accent);
+    font-weight: 720;
+  }
+
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__sublink[data-active]::before {
+    position: absolute;
+    inset: 0.48rem auto 0.48rem 0.32rem;
+    width: 0.12rem;
+    border-radius: 1rem;
+    content: "";
+    background: var(--site-nav-panel-accent);
+  }
+
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__sublink:focus-visible {
+    outline: 0.12rem solid var(--site-nav-panel-accent);
+    outline-offset: -0.12rem;
+    background: var(--site-nav-panel-accent-soft);
+    color: var(--site-nav-panel-accent);
+  }
+}
+
+/* The enhanced row is desktop-only. Below Material's tabs breakpoint, its
+ * existing drawer remains the only primary navigation control. */
+@media screen and (max-width: 76.234375em) {
+  .md-tabs[data-site-navigation-enhanced] [data-site-navigation] {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 76.25em) {
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__link,
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__trigger,
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__chevron,
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__sublink {
+    transition:
+      color 140ms ease,
+      background-color 140ms ease,
+      border-color 140ms ease,
+      transform 140ms ease;
+  }
+}
+
+@media (forced-colors: active) and (min-width: 76.25em) {
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__link,
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__trigger {
+    color: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__panel {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    box-shadow: none;
+  }
+
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__sublink {
+    color: CanvasText;
+  }
+
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__link[data-active]::after,
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__trigger[data-active]::after,
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__sublink[data-active]::before {
+    background: Highlight;
+  }
+
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__link:focus-visible,
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__trigger:focus-visible,
+  .md-tabs[data-site-navigation-enhanced] .site-navigation__sublink:focus-visible {
+    outline-color: Highlight;
+  }
+}

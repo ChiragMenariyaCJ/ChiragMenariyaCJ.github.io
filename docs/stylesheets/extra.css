@@ -56,11 +56,15 @@ html {
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
 }
 
-/* Keep the full desktop curriculum visible after promoting Path to its own
- * tab. This trims only the inter-tab space; labels retain Material's size. */
+/* Leave room for the full desktop tab row at Material's default label size. */
 @media screen and (min-width: 76.25em) {
+  .md-tabs__list {
+    scrollbar-width: thin;
+    scrollbar-color: #64748b transparent;
+  }
+
   .md-tabs__item {
-    padding-inline: 0.45rem;
+    padding-inline: 0.26rem;
   }
 }
 
@@ -333,6 +337,207 @@ html {
 .md-content .md-typeset .topic-card a {
   font-weight: 600;
   white-space: nowrap;
+}
+
+/* Work in Progress bug report -------------------------------------------
+ * A deliberately simple, single-column form that remains readable when the
+ * page is narrow and uses native controls where they offer the best UX.
+ */
+.md-content .md-typeset .bug-report-form {
+  --bug-form-surface: #f8fafc;
+  --bug-form-input: #ffffff;
+  --bug-form-text: #111827;
+  --bug-form-muted: #526173;
+  --bug-form-border: #64748b;
+  --bug-form-button-text: #ffffff;
+
+  display: grid;
+  width: 100%;
+  max-width: 46rem;
+  box-sizing: border-box;
+  gap: 1rem;
+  margin: 1.35rem 0 2rem;
+  padding: clamp(1rem, 3vw, 1.4rem);
+  border: 1px solid var(--site-border-color);
+  border-block-start: 0.2rem solid var(--md-accent-fg-color);
+  border-radius: 0.75rem;
+  background: var(--bug-form-surface);
+  color: var(--bug-form-text);
+  box-shadow: 0 0.45rem 1.3rem rgba(15, 23, 42, 0.07);
+}
+
+[data-md-color-scheme="slate"] .md-content .md-typeset .bug-report-form {
+  --bug-form-surface: #111923;
+  --bug-form-input: #0d151d;
+  --bug-form-text: #f4f7fb;
+  --bug-form-muted: #a7b7c3;
+  --bug-form-button-text: #071317;
+
+  color-scheme: dark;
+  box-shadow: 0 0.55rem 1.5rem rgba(0, 0, 0, 0.26);
+}
+
+.md-content .md-typeset .bug-report-form__field,
+.md-content .md-typeset .bug-report-form__privacy,
+.md-content .md-typeset .bug-report-form__actions {
+  margin: 0;
+}
+
+.md-content .md-typeset .bug-report-form__field {
+  display: grid;
+  min-width: 0;
+  gap: 0.38rem;
+}
+
+.md-content .md-typeset .bug-report-form__field > label {
+  color: var(--bug-form-text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.md-content .md-typeset .bug-report-form__field:focus-within > label {
+  color: var(--md-accent-fg-color);
+}
+
+.md-content .md-typeset .bug-report-form__field > textarea,
+.md-content .md-typeset .bug-report-form__field > input[type="file"] {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  border: 1px solid var(--bug-form-border);
+  border-radius: 0.45rem;
+  background: var(--bug-form-input);
+  color: var(--bug-form-text);
+  font-family: var(--md-text-font-family);
+  font-size: max(0.8rem, 16px);
+}
+
+.md-content .md-typeset .bug-report-form__field > textarea {
+  min-height: 8.5rem;
+  padding: 0.72rem 0.78rem;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.md-content .md-typeset .bug-report-form__field > input[type="file"] {
+  min-height: 3rem;
+  padding: 0.42rem;
+  overflow: hidden;
+  color: var(--bug-form-muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+}
+
+.md-content .md-typeset .bug-report-form__field > input[type="file"]::file-selector-button {
+  min-height: 2rem;
+  margin-inline-end: 0.65rem;
+  padding: 0.38rem 0.7rem;
+  border: 1px solid var(--bug-form-border);
+  border-radius: 0.32rem;
+  background: var(--md-accent-fg-color--transparent);
+  color: var(--md-accent-fg-color);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.md-content .md-typeset .bug-report-form__field > textarea:hover,
+.md-content .md-typeset .bug-report-form__field > input[type="file"]:hover {
+  border-color: var(--md-accent-fg-color);
+}
+
+.md-content .md-typeset .bug-report-form__field > input[type="file"]::file-selector-button:hover {
+  border-color: var(--md-accent-fg-color);
+  background: var(--md-accent-fg-color--transparent);
+  color: var(--bug-form-text);
+}
+
+.md-content .md-typeset .bug-report-form__field > textarea:focus-visible,
+.md-content .md-typeset .bug-report-form__field > input[type="file"]:focus-visible,
+.md-content .md-typeset .bug-report-form__actions .md-button:focus-visible {
+  outline: 0.14rem solid var(--md-accent-fg-color);
+  outline-offset: 0.15rem;
+  border-color: var(--md-accent-fg-color);
+  box-shadow: var(--site-focus-ring);
+}
+
+.md-content .md-typeset .bug-report-form__hint {
+  display: block;
+  color: var(--bug-form-muted);
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.md-content .md-typeset .bug-report-form__privacy {
+  padding: 0.68rem 0.75rem;
+  border-inline-start: 0.18rem solid var(--site-signal);
+  border-radius: 0 0.35rem 0.35rem 0;
+  background: var(--site-signal-soft);
+  color: var(--bug-form-muted);
+  font-size: 0.74rem;
+  line-height: 1.55;
+}
+
+.md-content .md-typeset .bug-report-form__privacy a {
+  color: var(--md-accent-fg-color);
+  font-weight: 650;
+  text-decoration: underline;
+}
+
+.md-content .md-typeset .bug-report-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.1rem;
+}
+
+.md-content .md-typeset .bug-report-form__actions .md-button {
+  display: inline-flex;
+  min-height: 2.45rem;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0.55rem 1rem;
+  border-radius: 0.4rem;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.md-content .md-typeset .bug-report-form__actions .md-button--primary {
+  border-color: var(--md-accent-fg-color);
+  background: var(--md-accent-fg-color);
+  color: var(--bug-form-button-text);
+}
+
+.md-content .md-typeset .bug-report-form__actions .md-button--primary:hover {
+  border-color: var(--bug-form-text);
+  background: var(--bug-form-text);
+  color: var(--bug-form-surface);
+}
+
+@media screen and (max-width: 30rem) {
+  .md-content .md-typeset .bug-report-form {
+    gap: 0.9rem;
+    padding: 0.9rem;
+    border-radius: 0.6rem;
+  }
+
+  .md-content .md-typeset .bug-report-form__field > input[type="file"] {
+    padding: 0.35rem;
+  }
+
+  .md-content .md-typeset .bug-report-form__field > input[type="file"]::file-selector-button {
+    display: block;
+    width: 100%;
+    margin: 0 0 0.4rem;
+  }
+
+  .md-content .md-typeset .bug-report-form__actions .md-button {
+    width: 100%;
+  }
 }
 
 /* Beginner-to-advanced learning path ------------------------------------

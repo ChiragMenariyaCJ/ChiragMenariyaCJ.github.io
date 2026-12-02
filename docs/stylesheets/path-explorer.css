@@ -1,0 +1,696 @@
+/* Interactive Path explorer -------------------------------------------------
+ * This file is intentionally component-scoped. The static roadmap remains the
+ * source fallback; React progressively enhances it with this compact console.
+ */
+
+.path-explorer {
+  --path-bg: #f1f7f8;
+  --path-panel: #ffffff;
+  --path-panel-muted: #f7fafb;
+  --path-text: #111827;
+  --path-muted: #526173;
+  --path-line: rgba(0, 107, 123, 0.24);
+  --path-line-strong: rgba(0, 107, 123, 0.48);
+  --path-accent: #006b7b;
+  --path-accent-strong: #005463;
+  --path-accent-soft: rgba(0, 107, 123, 0.1);
+  --path-hot: #b42318;
+  --path-hot-soft: rgba(180, 35, 24, 0.1);
+  --path-active-ink: #ffffff;
+  --path-complete: #087f5b;
+  --path-complete-soft: rgba(8, 127, 91, 0.11);
+  --path-focus: 0 0 0 0.2rem rgba(0, 107, 123, 0.24);
+  --path-shadow: 0 0.9rem 2.4rem rgba(15, 23, 42, 0.1);
+
+  position: relative;
+  isolation: isolate;
+  margin: 1.25rem 0 2rem;
+  overflow: hidden;
+  border: 1px solid var(--path-line);
+  border-radius: 0.9rem;
+  background-color: var(--path-bg);
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.7), transparent 42%),
+    repeating-linear-gradient(0deg, transparent 0 1.45rem, rgba(0, 107, 123, 0.035) 1.45rem 1.5rem),
+    repeating-linear-gradient(90deg, transparent 0 1.45rem, rgba(0, 107, 123, 0.035) 1.45rem 1.5rem);
+  box-shadow: var(--path-shadow);
+  color: var(--path-text);
+}
+
+[data-md-color-scheme="slate"] .path-explorer {
+  --path-bg: #0b141b;
+  --path-panel: #111c25;
+  --path-panel-muted: #0e1820;
+  --path-text: #f2f7fa;
+  --path-muted: #afbec9;
+  --path-line: rgba(99, 230, 242, 0.22);
+  --path-line-strong: rgba(99, 230, 242, 0.5);
+  --path-accent: #63e6f2;
+  --path-accent-strong: #a7f3fa;
+  --path-accent-soft: rgba(99, 230, 242, 0.1);
+  --path-hot: #ff6977;
+  --path-hot-soft: rgba(255, 105, 119, 0.12);
+  --path-active-ink: #0b141b;
+  --path-complete: #72f0bb;
+  --path-complete-soft: rgba(114, 240, 187, 0.1);
+  --path-focus: 0 0 0 0.2rem rgba(99, 230, 242, 0.25);
+  --path-shadow: 0 1rem 2.8rem rgba(0, 0, 0, 0.36);
+
+  background-image:
+    linear-gradient(135deg, rgba(99, 230, 242, 0.07), transparent 42%),
+    repeating-linear-gradient(0deg, transparent 0 1.45rem, rgba(99, 230, 242, 0.025) 1.45rem 1.5rem),
+    repeating-linear-gradient(90deg, transparent 0 1.45rem, rgba(99, 230, 242, 0.025) 1.45rem 1.5rem);
+}
+
+.path-explorer::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto auto 0;
+  width: min(14rem, 46%);
+  height: 0.18rem;
+  content: "";
+  background: linear-gradient(90deg, var(--path-hot), var(--path-accent) 72%, transparent);
+  box-shadow: 0 0 1rem var(--path-hot-soft);
+}
+
+.path-explorer::after {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0 auto;
+  width: 4rem;
+  height: 4rem;
+  border-right: 1px solid var(--path-line-strong);
+  border-bottom: 1px solid var(--path-line-strong);
+  content: "";
+  clip-path: polygon(44% 100%, 100% 44%, 100% 100%);
+  background: var(--path-accent-soft);
+}
+
+.path-explorer__header {
+  position: relative;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 1rem 1.15rem 0.95rem;
+  border-bottom: 1px solid var(--path-line);
+  background: linear-gradient(90deg, var(--path-panel), color-mix(in srgb, var(--path-panel) 84%, transparent));
+}
+
+.path-explorer__header::after {
+  position: absolute;
+  inset: auto 1.15rem -1px auto;
+  width: 3.5rem;
+  height: 1px;
+  content: "";
+  background: var(--path-hot);
+  box-shadow: 0 0 0.6rem var(--path-hot);
+}
+
+.md-typeset .path-explorer__eyebrow {
+  margin: 0 0 0.28rem;
+  color: var(--path-hot);
+  font-family: var(--md-code-font-family, monospace);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.path-explorer__eyebrow::before {
+  margin-inline-end: 0.4rem;
+  content: "//";
+  color: var(--path-accent);
+}
+
+.md-content .md-typeset .path-explorer__title {
+  margin: 0;
+  color: var(--path-text);
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+  font-weight: 760;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.path-explorer__state {
+  display: grid;
+  min-width: 9.5rem;
+  gap: 0.45rem;
+  color: var(--path-muted);
+  font-family: var(--md-code-font-family, monospace);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+  text-align: end;
+  text-transform: uppercase;
+}
+
+.path-explorer__meter {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.2rem;
+  width: 9.5rem;
+}
+
+.path-explorer__meter span {
+  position: relative;
+  display: block;
+  height: 0.27rem;
+  overflow: hidden;
+  border-radius: 0.08rem;
+  background: var(--path-line);
+}
+
+.path-explorer__meter span[data-before] {
+  background: var(--path-accent);
+  box-shadow: 0 0 0.45rem var(--path-accent-soft);
+}
+
+.path-explorer__meter span[data-active] {
+  background: var(--path-hot);
+  box-shadow: 0 0 0.55rem var(--path-hot-soft);
+}
+
+.path-explorer__body {
+  display: grid;
+  grid-template-columns: minmax(13rem, 0.72fr) minmax(0, 1.38fr);
+  min-height: 27rem;
+  background: color-mix(in srgb, var(--path-panel) 72%, transparent);
+}
+
+.path-explorer__navigation {
+  min-width: 0;
+  padding: 1rem 0.85rem 1rem 1rem;
+  border-inline-end: 1px solid var(--path-line);
+  background: color-mix(in srgb, var(--path-panel-muted) 90%, transparent);
+}
+
+.path-explorer__navigation > .path-explorer__label,
+.path-explorer__detail > .path-explorer__label {
+  color: var(--path-muted);
+  font-family: var(--md-code-font-family, monospace);
+  font-size: 0.66rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.path-explorer__navigation > .path-explorer__label {
+  margin: 0 0 0.7rem 0.2rem;
+}
+
+.md-typeset .path-explorer__route {
+  position: relative;
+  display: grid;
+  gap: 0.16rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path-explorer__route::before {
+  position: absolute;
+  inset: 1.15rem auto 1.15rem 1.08rem;
+  width: 1px;
+  content: "";
+  background: linear-gradient(var(--path-hot), var(--path-line-strong) 30%, var(--path-accent) 72%, var(--path-complete));
+}
+
+.md-typeset .path-explorer__route .path-explorer__node {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.path-explorer__node::before {
+  position: absolute;
+  z-index: 0;
+  inset: 50% auto auto 1.08rem;
+  width: 1.4rem;
+  border-top: 1px solid var(--path-line);
+  content: "";
+}
+
+.path-explorer__step {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 100%;
+  min-height: 2.75rem;
+  grid-template-columns: 2.15rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.36rem 0.65rem 0.36rem 0;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--path-muted);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.path-explorer__step:hover {
+  border-color: var(--path-line);
+  background: var(--path-accent-soft);
+  color: var(--path-text);
+}
+
+.path-explorer__step[aria-current="step"] {
+  border-color: var(--path-line-strong);
+  background: linear-gradient(90deg, var(--path-accent-soft), var(--path-panel));
+  box-shadow: inset 0.14rem 0 var(--path-accent);
+  color: var(--path-text);
+}
+
+.path-explorer__step:focus-visible,
+.path-explorer__toggle:focus-visible,
+.path-explorer__links a:focus-visible {
+  outline: 0.13rem solid var(--path-accent);
+  outline-offset: 0.14rem;
+  box-shadow: var(--path-focus);
+}
+
+.path-explorer__index {
+  display: inline-grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  justify-self: center;
+  border: 1px solid var(--path-line-strong);
+  border-radius: 50%;
+  background: var(--path-panel);
+  color: var(--path-accent-strong);
+  font-family: var(--md-code-font-family, monospace);
+  font-size: 0.66rem;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 0 0 0.2rem var(--path-bg);
+}
+
+.path-explorer__step[aria-current="step"] .path-explorer__index {
+  border-color: var(--path-hot);
+  background: var(--path-hot);
+  color: var(--path-active-ink);
+  box-shadow: 0 0 0 0.2rem var(--path-bg), 0 0 0.8rem var(--path-hot-soft);
+}
+
+.path-explorer__step-title {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.78rem;
+  font-weight: 680;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+}
+
+.path-explorer__detail {
+  position: relative;
+  min-width: 0;
+  padding: clamp(1.1rem, 3.2vw, 1.75rem);
+  background:
+    linear-gradient(145deg, transparent 0 76%, var(--path-accent-soft)),
+    var(--path-panel);
+}
+
+.path-explorer__detail::before {
+  position: absolute;
+  inset: 0.9rem 0.9rem auto auto;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-top: 1px solid var(--path-line-strong);
+  border-right: 1px solid var(--path-line-strong);
+  content: "";
+}
+
+.path-explorer__detail-head {
+  display: grid;
+  gap: 0.35rem;
+  padding-inline-end: 2.2rem;
+}
+
+.md-typeset .path-explorer__level {
+  margin: 0;
+  width: fit-content;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid var(--path-line-strong);
+  border-radius: 0.2rem;
+  background: var(--path-accent-soft);
+  color: var(--path-accent-strong);
+  font-family: var(--md-code-font-family, monospace);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.md-content .md-typeset .path-explorer__stage-title {
+  margin: 0;
+  color: var(--path-text);
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  font-weight: 780;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.md-typeset .path-explorer__summary {
+  max-width: 46rem;
+  margin: 0.7rem 0 0;
+  color: var(--path-muted);
+  font-size: 0.91rem;
+  line-height: 1.65;
+}
+
+.md-typeset .path-explorer__detail > .path-explorer__label {
+  margin: 1.15rem 0 0;
+  color: var(--path-accent-strong);
+}
+
+.md-typeset .path-explorer__topics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 1.1rem;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.md-typeset .path-explorer__topics li {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding-inline-start: 0.9rem;
+  color: var(--path-text);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.path-explorer__topics li::before {
+  position: absolute;
+  inset: 0.55em auto auto 0;
+  width: 0.32rem;
+  height: 0.32rem;
+  border: 1px solid var(--path-accent);
+  content: "";
+  background: var(--path-accent-soft);
+  transform: rotate(45deg);
+}
+
+.md-typeset .path-explorer__checkpoint {
+  margin: 1.15rem 0 0;
+  padding: 0.72rem 0.85rem;
+  border: 1px solid var(--path-line);
+  border-inline-start: 0.2rem solid var(--path-complete);
+  border-radius: 0.4rem;
+  background: linear-gradient(90deg, var(--path-complete-soft), transparent 82%);
+  color: var(--path-muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.path-explorer__checkpoint strong {
+  color: var(--path-complete);
+  font-family: var(--md-code-font-family, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.path-explorer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem 1.2rem;
+  margin-top: 0.9rem;
+}
+
+.md-typeset .path-explorer__links a {
+  position: relative;
+  color: var(--path-accent-strong);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--path-line-strong);
+  text-underline-offset: 0.18em;
+}
+
+.path-explorer__links a + a::before {
+  position: absolute;
+  inset: 0 auto auto -0.65rem;
+  content: "";
+  width: 1px;
+  height: 1.2em;
+  background: var(--path-line);
+}
+
+.path-explorer__links a:hover {
+  color: var(--path-hot);
+  text-decoration-color: currentColor;
+}
+
+.path-explorer__detail[data-last-stage] .path-explorer__level {
+  border-color: var(--path-complete);
+  background: var(--path-complete-soft);
+  color: var(--path-complete);
+}
+
+.path-explorer__detail[data-last-stage] .path-explorer__stage-title {
+  text-shadow: 0 0 1rem var(--path-complete-soft);
+}
+
+.path-explorer__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 3.15rem;
+  padding: 0.65rem 1rem;
+  border-top: 1px solid var(--path-line);
+  background: color-mix(in srgb, var(--path-panel-muted) 92%, transparent);
+}
+
+.path-explorer__toggle {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.38rem 0.7rem;
+  border: 1px solid var(--path-line-strong);
+  border-radius: 0.35rem;
+  background: var(--path-panel);
+  color: var(--path-accent-strong);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 720;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.path-explorer__toggle::before {
+  display: inline-grid;
+  width: 1rem;
+  height: 1rem;
+  place-items: center;
+  content: "+";
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-family: var(--md-code-font-family, monospace);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.path-explorer__toggle[aria-expanded="true"]::before {
+  content: "−";
+}
+
+.path-explorer__toggle:hover {
+  border-color: var(--path-accent);
+  background: var(--path-accent-soft);
+  color: var(--path-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .path-explorer__step,
+  .path-explorer__index,
+  .path-explorer__toggle,
+  .path-explorer__links a {
+    transition:
+      color 150ms ease,
+      border-color 150ms ease,
+      background-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+}
+
+/* At narrow widths, the route becomes a compact horizontal stage selector.
+ * Each button's aria-label remains its accessible name when titles collapse.
+ */
+@media screen and (max-width: 52rem) {
+  .path-explorer__body {
+    display: block;
+    min-height: 0;
+  }
+
+  .path-explorer__navigation {
+    padding: 0.75rem 0.85rem 0.85rem;
+    overflow-x: auto;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--path-line);
+    scrollbar-width: thin;
+    scrollbar-color: var(--path-line-strong) transparent;
+  }
+
+  .path-explorer__navigation > .path-explorer__label {
+    margin: 0 0 0.55rem;
+  }
+
+  .md-typeset .path-explorer__route {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+  }
+
+  .path-explorer__route::before {
+    inset: 50% 1.1rem auto;
+    width: auto;
+    height: 1px;
+    transform: translateY(-50%);
+    background: linear-gradient(90deg, var(--path-hot), var(--path-accent), var(--path-complete));
+  }
+
+  .path-explorer__node::before {
+    display: none;
+  }
+
+  .path-explorer__step {
+    min-height: 2.25rem;
+    grid-template-columns: 1fr;
+    place-items: center;
+    gap: 0;
+    padding: 0;
+    border-radius: 2rem;
+  }
+
+  .path-explorer__step[aria-current="step"] {
+    box-shadow: none;
+  }
+
+  .path-explorer__index {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .path-explorer__step-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .path-explorer__detail {
+    padding: 1.15rem;
+  }
+}
+
+@media screen and (max-width: 36rem) {
+  .path-explorer {
+    border-radius: 0.7rem;
+  }
+
+  .path-explorer__header {
+    display: grid;
+    align-items: start;
+    gap: 0.75rem;
+    padding: 0.95rem;
+  }
+
+  .path-explorer__state {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: auto minmax(7rem, 1fr);
+    align-items: center;
+    text-align: start;
+  }
+
+  .path-explorer__meter {
+    width: 100%;
+  }
+
+  .md-typeset .path-explorer__topics {
+    grid-template-columns: 1fr;
+    gap: 0.38rem;
+  }
+
+  .path-explorer__detail {
+    padding: 1rem 0.95rem 1.1rem;
+  }
+
+  .path-explorer__detail-head {
+    padding-inline-end: 1.5rem;
+  }
+
+  .path-explorer__detail::before {
+    inset: 0.7rem 0.7rem auto auto;
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .path-explorer__links {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .path-explorer__links a + a::before {
+    display: none;
+  }
+
+  .path-explorer__footer {
+    padding: 0.65rem 0.95rem;
+  }
+
+  .path-explorer__toggle {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (forced-colors: active) {
+  .path-explorer,
+  .path-explorer__header,
+  .path-explorer__navigation,
+  .path-explorer__detail,
+  .path-explorer__footer {
+    background: Canvas;
+  }
+
+  .path-explorer__step[aria-current="step"],
+  .path-explorer__index,
+  .path-explorer__level,
+  .path-explorer__checkpoint,
+  .path-explorer__toggle {
+    border: 1px solid CanvasText;
+  }
+
+  .path-explorer__step[aria-current="step"] .path-explorer__index {
+    color: HighlightText;
+    background: Highlight;
+  }
+}
+
+@media print {
+  [data-path-explorer] {
+    display: none !important;
+  }
+
+  #learning-roadmap-details[hidden] {
+    display: block !important;
+  }
+}

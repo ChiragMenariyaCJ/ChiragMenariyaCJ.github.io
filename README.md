@@ -25,17 +25,25 @@ Read the published site at **[cyberwithcj.com](https://cyberwithcj.com)**.
 - [Cheatsheets](docs/cheatsheets/index.md)
 - [Labs](docs/labs/index.md)
 - [Visitor counter](docs/visitor-counter.md)
+- [Work in progress and bug reports](docs/work-in-progress.md)
 
 ## Run locally
 
-The site is built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/).
-See [RUNNING-LOCALLY.md](RUNNING-LOCALLY.md) for installation, live preview, and
-strict build instructions. After activating a virtual environment, run:
+The site is built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/),
+with an optional shared React frontend that enhances the desktop navigation and
+the Learning Path. See [RUNNING-LOCALLY.md](RUNNING-LOCALLY.md) for installation,
+live preview, and strict build instructions. The full local preview uses Node.js
+24 and an active Python virtual environment.
 
 ```powershell
+npm ci
+npm run build:frontend
 python -m pip install -r requirements.txt
 python -m mkdocs serve --strict
 ```
+
+Run the MkDocs commands alone on a clean checkout to preview the site with the
+normal Material menus and the complete static roadmap.
 
 ## Visitor counter
 
@@ -78,6 +86,18 @@ reset rather than a security boundary. A cryptographically owner-only reset
 would require an authenticated server or worker instead of static Pages. The
 number is an approximate visit signal, not a guarantee of unique human
 visitors.
+
+## Activate bug report emails
+
+The Work in Progress page sends reports and screenshots to the site owner
+through [FormSubmit](https://formsubmit.co/documentation). Before relying on
+the form, submit a test from the hosted page and confirm the activation email.
+After activation, send another test to verify the screenshot attachment.
+[FormSubmit discards attachments submitted before activation](https://formsubmit.co/help).
+
+The confirmation email includes an alternative endpoint. Replace the email
+address in the form action with that endpoint ID to hide it from the published
+page source.
 
 ## Scope and responsible use
 
