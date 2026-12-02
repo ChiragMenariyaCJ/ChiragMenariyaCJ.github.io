@@ -59,12 +59,12 @@ markdown_extensions:
 nav:
   - Home:
       - Home: index.md
-      - Learning Path: learning-path.md
       - Study Guide: study-guide.md
       - Glossary: glossary.md
       - Official Resources: resources.md
   - Portfolio: portfolio/index.md
   - About: about.md
+  - Path: learning-path.md
   - Networking:
       - Overview: networking/index.md
       - Models & Routing: networking/fundamentals.md

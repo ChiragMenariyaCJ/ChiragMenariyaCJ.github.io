@@ -5,6 +5,140 @@ This path turns the site into a guided programme rather than a collection of dis
 !!! warning "Authorised environments only"
     Practise only on systems you own or have explicit written permission to assess. Use isolated local machines, purpose-built training targets, or a platform whose rules clearly permit the activity. A lesson is never permission to test a public host.
 
+## Beginner-to-advanced roadmap
+
+No previous security experience is assumed. Start with the base topics at the beginning of the journey, move forward only when you can produce the checkpoint evidence, and use the detailed weekly programme below when you are ready to go deeper.
+
+<div class="learning-roadmap-shell">
+  <div class="learning-roadmap-shell__header">
+    <p class="learning-roadmap-shell__eyebrow">BEGINNER <span aria-hidden="true">→</span> ADVANCED</p>
+    <p class="learning-roadmap-shell__lead">Build each layer in order: understand how systems work, observe them safely, practise in an authorised lab, and prove what you learned.</p>
+  </div>
+
+  <ol class="learning-roadmap" role="list" aria-label="Cybersecurity learning path from beginner to advanced">
+    <li class="learning-roadmap__step">
+      <span class="learning-roadmap__marker" aria-hidden="true"></span>
+      <article class="learning-roadmap__card">
+        <p class="learning-roadmap__level">BEGINNER · START HERE</p>
+        <h3>Safety and computing basics</h3>
+        <p>Learn the language of security and create a lab where mistakes stay contained.</p>
+        <ul class="learning-roadmap__topics">
+          <li>Files, processes, operating systems, clients and servers</li>
+          <li>Assets, threats, vulnerabilities, risk and controls</li>
+          <li>Ethics, written authorisation, scope and stop conditions</li>
+          <li>Virtual machines, snapshots, lab isolation and evidence folders</li>
+        </ul>
+        <p class="learning-roadmap__checkpoint"><strong>Checkpoint:</strong> explain the allowed boundary and restore your lab safely.</p>
+        <p class="learning-roadmap__links"><a href="#before-week-one">Prepare for week one</a> · <a href="../labs/lab-build-guide/">Build a safe lab</a></p>
+      </article>
+    </li>
+
+    <li class="learning-roadmap__step">
+      <span class="learning-roadmap__marker" aria-hidden="true"></span>
+      <article class="learning-roadmap__card">
+        <p class="learning-roadmap__level">FOUNDATION</p>
+        <h3>Networking fundamentals</h3>
+        <p>Understand normal traffic before interpreting scanner output or investigating unusual behaviour.</p>
+        <ul class="learning-roadmap__topics">
+          <li>OSI and TCP/IP models, frames, packets and ports</li>
+          <li>IPv4, IPv6, CIDR and subnetting</li>
+          <li>TCP, UDP, DNS, DHCP, ARP, routing and NAT</li>
+          <li>Common services, packet capture and traffic baselines</li>
+        </ul>
+        <p class="learning-roadmap__checkpoint"><strong>Checkpoint:</strong> explain who is communicating, over which protocol, and what remains unknown.</p>
+        <p class="learning-roadmap__links"><a href="#phase-1-network-foundations-weeks-1-5">Open this phase</a> · <a href="../networking/">Networking notes</a></p>
+      </article>
+    </li>
+
+    <li class="learning-roadmap__step">
+      <span class="learning-roadmap__marker" aria-hidden="true"></span>
+      <article class="learning-roadmap__card">
+        <p class="learning-roadmap__level">CORE SKILLS</p>
+        <h3>Linux and automation</h3>
+        <p>Become comfortable observing a host, following evidence and automating repeatable checks.</p>
+        <ul class="learning-roadmap__topics">
+          <li>Shell, filesystem, paths, streams and text processing</li>
+          <li>Users, groups, ownership, permissions and <code>sudo</code></li>
+          <li>Processes, services, packages, logs and network sockets</li>
+          <li>SSH, Git and introductory Bash automation</li>
+        </ul>
+        <p class="learning-roadmap__checkpoint"><strong>Checkpoint:</strong> map a port to its service and logs, then script a safe host inventory.</p>
+        <p class="learning-roadmap__links"><a href="#phase-2-linux-operations-weeks-6-9">Open this phase</a> · <a href="../linux/">Linux notes</a></p>
+      </article>
+    </li>
+
+    <li class="learning-roadmap__step">
+      <span class="learning-roadmap__marker" aria-hidden="true"></span>
+      <article class="learning-roadmap__card">
+        <p class="learning-roadmap__level">PRACTITIONER</p>
+        <h3>Assessment method and tools</h3>
+        <p>Use a question-led process where tools support the assessment instead of driving it.</p>
+        <ul class="learning-roadmap__topics">
+          <li>Rules of engagement, test planning and threat modelling</li>
+          <li>Passive reconnaissance and service enumeration</li>
+          <li>Nmap, Wireshark and careful manual verification</li>
+          <li>False-positive review, evidence quality and remediation</li>
+        </ul>
+        <p class="learning-roadmap__checkpoint"><strong>Checkpoint:</strong> another learner can reproduce your authorised test without guessing.</p>
+        <p class="learning-roadmap__links"><a href="#phase-3-assessment-method-and-tools-weeks-10-13">Open this phase</a> · <a href="../penetration-testing/">Testing method</a></p>
+      </article>
+    </li>
+
+    <li class="learning-roadmap__step">
+      <span class="learning-roadmap__marker" aria-hidden="true"></span>
+      <article class="learning-roadmap__card">
+        <p class="learning-roadmap__level">APPLICATION SECURITY</p>
+        <h3>Web and API security</h3>
+        <p>Follow data and identity across browser, application and API trust boundaries.</p>
+        <ul class="learning-roadmap__topics">
+          <li>HTTP, proxies, browser state and request mapping</li>
+          <li>Authentication, sessions, access control and tokens</li>
+          <li>Injection, XSS, CSRF, SSRF, uploads and path handling</li>
+          <li>API inventory, object- and function-level authorisation, rate limits and business logic</li>
+        </ul>
+        <p class="learning-roadmap__checkpoint"><strong>Checkpoint:</strong> map an attack surface and write evidence-backed findings with retest steps.</p>
+        <p class="learning-roadmap__links"><a href="#phase-4-web-application-security-weeks-14-18">Web phase</a> · <a href="#phase-5-api-security-weeks-19-21">API phase</a></p>
+      </article>
+    </li>
+
+    <li class="learning-roadmap__step">
+      <span class="learning-roadmap__marker" aria-hidden="true"></span>
+      <article class="learning-roadmap__card">
+        <p class="learning-roadmap__level">ENTERPRISE IDENTITY</p>
+        <h3>Enterprise identity</h3>
+        <p>Apply the same evidence-led method to Windows domains and identity relationships.</p>
+        <ul class="learning-roadmap__topics">
+          <li>Windows domain and directory-service foundations</li>
+          <li>Forests, domains, controllers, users, groups and DNS</li>
+          <li>Kerberos, NTLM, LDAP, SMB and Group Policy</li>
+          <li>Identity attack paths, least privilege, hardening and detection</li>
+        </ul>
+        <p class="learning-roadmap__checkpoint"><strong>Checkpoint:</strong> diagram a user-to-resource path, its controls, logs and safest fix.</p>
+        <p class="learning-roadmap__links"><a href="#phase-6-active-directory-weeks-22-24">Open this phase</a> · <a href="../active-directory/">Active Directory notes</a></p>
+      </article>
+    </li>
+
+    <li class="learning-roadmap__step learning-roadmap__step--capstone">
+      <span class="learning-roadmap__marker" aria-hidden="true"></span>
+      <article class="learning-roadmap__card">
+        <p class="learning-roadmap__level">ADVANCED PRACTICE</p>
+        <h3>Integrated assessment and reporting</h3>
+        <p>Bring the full workflow together on a fresh authorised target and communicate what matters.</p>
+        <ul class="learning-roadmap__topics">
+          <li>Bounded assessment planning and activity logging</li>
+          <li>Evidence chains, risk in context and defensible conclusions</li>
+          <li>Technical reporting, remediation and retesting</li>
+          <li>Sanitised portfolio artefacts and a next-specialism plan</li>
+        </ul>
+        <p class="learning-roadmap__checkpoint"><strong>Checkpoint:</strong> deliver a reproducible capstone report and verify the proposed fixes.</p>
+        <p class="learning-roadmap__links"><a href="#phase-7-capstone-and-reporting-weeks-25-26">Open the capstone</a> · <a href="../labs/report-template/">Report template</a></p>
+      </article>
+    </li>
+  </ol>
+
+  <p class="learning-roadmap-shell__note"><strong>Progress by evidence, not speed.</strong> “Advanced” here means working independently and responsibly in a bounded lab—not that the learning is finished.</p>
+</div>
+
 ## Choose your pace
 
 | Route | Time | Best for | Expected result |

@@ -56,6 +56,14 @@ html {
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
 }
 
+/* Keep the full desktop curriculum visible after promoting Path to its own
+ * tab. This trims only the inter-tab space; labels retain Material's size. */
+@media screen and (min-width: 76.25em) {
+  .md-tabs__item {
+    padding-inline: 0.45rem;
+  }
+}
+
 .md-main__inner {
   margin-top: clamp(0.75rem, 2vw, 1.5rem);
 }
@@ -325,6 +333,330 @@ html {
 .md-content .md-typeset .topic-card a {
   font-weight: 600;
   white-space: nowrap;
+}
+
+/* Beginner-to-advanced learning path ------------------------------------
+ * The ordered list remains the source of meaning. The spine, markers and
+ * connectors only visualise that sequence, so the roadmap still reads well
+ * without CSS and in assistive technology.
+ */
+:root {
+  --roadmap-shell-bg: #f4f8f9;
+  --roadmap-card-bg: #ffffff;
+  --roadmap-line: rgba(0, 107, 123, 0.28);
+  --roadmap-muted: #526173;
+  --roadmap-shadow: 0 0.65rem 1.5rem rgba(15, 23, 42, 0.09);
+}
+
+[data-md-color-scheme="slate"] {
+  --roadmap-shell-bg: #101a21;
+  --roadmap-card-bg: #111923;
+  --roadmap-line: rgba(99, 230, 242, 0.3);
+  --roadmap-muted: #a7b7c3;
+  --roadmap-shadow: 0 0.75rem 1.7rem rgba(0, 0, 0, 0.28);
+}
+
+.md-content .md-typeset .learning-roadmap-shell {
+  container-type: inline-size;
+  margin: 1.2rem 0 2.4rem;
+  padding: clamp(1rem, 3vw, 1.8rem);
+  overflow: hidden;
+  border: 1px solid var(--roadmap-line);
+  border-radius: 1rem;
+  background-color: var(--roadmap-shell-bg);
+  background-image:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.5), transparent 44%),
+    repeating-linear-gradient(0deg, transparent 0 1.8rem, rgba(0, 107, 123, 0.035) 1.8rem 1.86rem),
+    repeating-linear-gradient(90deg, transparent 0 1.8rem, rgba(0, 107, 123, 0.035) 1.8rem 1.86rem);
+}
+
+[data-md-color-scheme="slate"] .md-content .md-typeset .learning-roadmap-shell {
+  background-image:
+    linear-gradient(145deg, rgba(99, 230, 242, 0.07), transparent 44%),
+    repeating-linear-gradient(0deg, transparent 0 1.8rem, rgba(99, 230, 242, 0.035) 1.8rem 1.86rem),
+    repeating-linear-gradient(90deg, transparent 0 1.8rem, rgba(99, 230, 242, 0.035) 1.8rem 1.86rem);
+}
+
+.md-content .md-typeset .learning-roadmap-shell__header {
+  max-width: 48rem;
+  margin: 0 auto 1.5rem;
+  text-align: center;
+}
+
+.md-content .md-typeset .learning-roadmap-shell__eyebrow {
+  margin: 0 0 0.45rem;
+  color: var(--site-threat);
+  font-family: var(--md-code-font-family);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  line-height: 1.4;
+}
+
+.md-content .md-typeset .learning-roadmap-shell__eyebrow span {
+  display: inline-block;
+  margin-inline: 0.35rem;
+  color: var(--md-accent-fg-color);
+}
+
+.md-content .md-typeset .learning-roadmap-shell__lead {
+  margin: 0;
+  color: var(--roadmap-muted);
+  font-size: 1rem;
+}
+
+.md-content .md-typeset .learning-roadmap {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.md-content .md-typeset .learning-roadmap::before {
+  position: absolute;
+  inset-block: 0.55rem;
+  inset-inline-start: 50%;
+  width: 2px;
+  content: "";
+  background: linear-gradient(var(--site-threat), var(--md-accent-fg-color) 46%, var(--site-signal));
+  transform: translateX(-50%);
+}
+
+.md-content .md-typeset .learning-roadmap__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.6rem minmax(0, 1fr);
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+}
+
+.md-content .md-typeset .learning-roadmap__marker {
+  z-index: 2;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  width: 0.82rem;
+  height: 0.82rem;
+  border: 0.2rem solid var(--roadmap-shell-bg);
+  border-radius: 50%;
+  background: var(--md-accent-fg-color);
+  box-shadow: 0 0 0 1px var(--md-accent-fg-color), 0 0 0.75rem var(--md-accent-fg-color--transparent);
+}
+
+.md-content .md-typeset .learning-roadmap__step:first-child .learning-roadmap__marker {
+  background: var(--site-threat);
+  box-shadow: 0 0 0 1px var(--site-threat), 0 0 0.75rem var(--site-threat-soft);
+}
+
+.md-content .md-typeset .learning-roadmap__step--capstone .learning-roadmap__marker {
+  background: var(--site-signal);
+  box-shadow: 0 0 0 1px var(--site-signal), 0 0 0.75rem var(--site-signal-soft);
+}
+
+.md-content .md-typeset .learning-roadmap__card {
+  position: relative;
+  grid-row: 1;
+  min-width: 0;
+  padding: 1.15rem 1.2rem 1.05rem;
+  border: 1px solid var(--site-border-color);
+  border-block-start: 0.18rem solid var(--md-accent-fg-color);
+  border-radius: 0.75rem;
+  background: var(--roadmap-card-bg);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.md-content .md-typeset .learning-roadmap__step:first-child .learning-roadmap__card {
+  border-block-start-color: var(--site-threat);
+}
+
+.md-content .md-typeset .learning-roadmap__step--capstone .learning-roadmap__card {
+  border-block-start-color: var(--site-signal);
+}
+
+.md-content .md-typeset .learning-roadmap__step:nth-child(odd) .learning-roadmap__card {
+  grid-column: 1;
+}
+
+.md-content .md-typeset .learning-roadmap__step:nth-child(even) .learning-roadmap__card {
+  grid-column: 3;
+}
+
+.md-content .md-typeset .learning-roadmap__card::after {
+  position: absolute;
+  inset-block-start: 50%;
+  width: 1.8rem;
+  height: 1px;
+  content: "";
+  background: var(--roadmap-line);
+}
+
+.md-content .md-typeset .learning-roadmap__step:nth-child(odd) .learning-roadmap__card::after {
+  inset-inline-end: -1.8rem;
+}
+
+.md-content .md-typeset .learning-roadmap__step:nth-child(even) .learning-roadmap__card::after {
+  inset-inline-start: -1.8rem;
+}
+
+.md-content .md-typeset .learning-roadmap__card:hover,
+.md-content .md-typeset .learning-roadmap__card:focus-within {
+  border-color: var(--md-accent-fg-color);
+  box-shadow: var(--roadmap-shadow);
+  transform: translateY(-0.15rem);
+}
+
+.md-content .md-typeset .learning-roadmap__level {
+  margin: 0 0 0.42rem;
+  color: var(--md-accent-fg-color);
+  font-family: var(--md-code-font-family);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  line-height: 1.4;
+}
+
+.md-content .md-typeset .learning-roadmap__step:first-child .learning-roadmap__level {
+  color: var(--site-threat);
+}
+
+.md-content .md-typeset .learning-roadmap__step--capstone .learning-roadmap__level {
+  color: var(--site-signal);
+}
+
+.md-content .md-typeset .learning-roadmap__card h3 {
+  margin: 0 0 0.48rem;
+  color: var(--site-heading);
+  font-size: 1.16rem;
+  line-height: 1.3;
+}
+
+.md-content .md-typeset .learning-roadmap__card h3 + p {
+  margin: 0;
+  color: var(--roadmap-muted);
+}
+
+.md-content .md-typeset .learning-roadmap__topics {
+  margin: 0.8rem 0;
+  padding-inline-start: 1.15rem;
+}
+
+.md-content .md-typeset .learning-roadmap__topics li {
+  margin: 0.18rem 0;
+  padding-inline-start: 0.12rem;
+}
+
+.md-content .md-typeset .learning-roadmap__checkpoint {
+  margin: 0.85rem 0 0;
+  padding: 0.62rem 0.7rem;
+  border-inline-start: 0.18rem solid var(--site-signal);
+  background: var(--site-signal-soft);
+  color: var(--site-heading-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.md-content .md-typeset .learning-roadmap__checkpoint strong {
+  color: var(--site-signal);
+}
+
+.md-content .md-typeset .learning-roadmap__links {
+  margin: 0.8rem 0 0;
+  color: var(--roadmap-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.md-content .md-typeset .learning-roadmap-shell__note {
+  max-width: 48rem;
+  margin: 1.4rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--roadmap-line);
+  color: var(--roadmap-muted);
+  text-align: center;
+}
+
+.md-content .md-typeset .learning-roadmap-shell__note strong {
+  color: var(--site-heading);
+}
+
+/* MkDocs adds a second desktop sidebar at wider viewport sizes, which can
+ * make the article column narrower even as the browser gets wider. Respond
+ * to the roadmap's real content width rather than the viewport alone. */
+@container (max-width: 46rem) {
+  .md-content .md-typeset .learning-roadmap-shell__header,
+  .md-content .md-typeset .learning-roadmap-shell__note {
+    text-align: start;
+  }
+
+  .md-content .md-typeset .learning-roadmap::before {
+    inset-inline-start: 0.72rem;
+    transform: none;
+  }
+
+  .md-content .md-typeset .learning-roadmap__step {
+    grid-template-columns: 1.45rem minmax(0, 1fr);
+  }
+
+  .md-content .md-typeset .learning-roadmap__marker {
+    grid-column: 1;
+  }
+
+  .md-content .md-typeset .learning-roadmap__step:nth-child(odd) .learning-roadmap__card,
+  .md-content .md-typeset .learning-roadmap__step:nth-child(even) .learning-roadmap__card {
+    grid-column: 2;
+  }
+
+  .md-content .md-typeset .learning-roadmap__step:nth-child(odd) .learning-roadmap__card::after,
+  .md-content .md-typeset .learning-roadmap__step:nth-child(even) .learning-roadmap__card::after {
+    inset-inline-start: -0.73rem;
+    inset-inline-end: auto;
+    width: 0.73rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .md-content .md-typeset .learning-roadmap-shell {
+    padding: 1rem 0.85rem;
+    border-radius: 0.8rem;
+  }
+
+  .md-content .md-typeset .learning-roadmap-shell__header,
+  .md-content .md-typeset .learning-roadmap-shell__note {
+    text-align: start;
+  }
+
+  .md-content .md-typeset .learning-roadmap::before {
+    inset-inline-start: 0.72rem;
+    transform: none;
+  }
+
+  .md-content .md-typeset .learning-roadmap__step {
+    grid-template-columns: 1.45rem minmax(0, 1fr);
+  }
+
+  .md-content .md-typeset .learning-roadmap__marker {
+    grid-column: 1;
+  }
+
+  .md-content .md-typeset .learning-roadmap__step:nth-child(odd) .learning-roadmap__card,
+  .md-content .md-typeset .learning-roadmap__step:nth-child(even) .learning-roadmap__card {
+    grid-column: 2;
+  }
+
+  .md-content .md-typeset .learning-roadmap__card {
+    padding: 1rem 0.95rem 0.95rem;
+  }
+
+  .md-content .md-typeset .learning-roadmap__step:nth-child(odd) .learning-roadmap__card::after,
+  .md-content .md-typeset .learning-roadmap__step:nth-child(even) .learning-roadmap__card::after {
+    inset-inline-start: -0.73rem;
+    inset-inline-end: auto;
+    width: 0.73rem;
+  }
 }
 
 /* Portfolio presentation --------------------------------------------------
@@ -1757,11 +2089,17 @@ html {
   .md-content .md-typeset .portfolio-track-card,
   .md-content .md-typeset .portfolio-project-card,
   .md-content .md-typeset .portfolio-cta,
+  .md-content .md-typeset .learning-roadmap-shell,
+  .md-content .md-typeset .learning-roadmap__card,
   .md-content .md-typeset .highlight pre,
   .md-content .md-typeset pre,
   .md-content .md-typeset .admonition,
   .md-content .md-typeset details {
     box-shadow: none;
+  }
+
+  .md-content .md-typeset .learning-roadmap__step {
+    break-inside: avoid;
   }
 
   .md-content .md-typeset table:not([class]) {
