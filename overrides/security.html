@@ -47,7 +47,7 @@
 <div>
 <p class="tag"><i></i> Open to work · United Kingdom</p>
 {{ page.content }}
-<div class="actions"><a class="primary" href="{{ 'portfolio/'|url }}">View projects →</a><a class="outline" href="{{ cv }}" download>Download CV ↓</a></div>
+<div class="actions"><a class="primary" href="{{ 'portfolio/'|url }}">View projects →</a><a class="outline" href="{{ cv }}" download>Download CV · 2 pages ↓</a></div>
 <div class="social"><a href="{{ github }}">GitHub →</a><a href="{{ linkedin }}">LinkedIn →</a></div>
 </div>
 <div class="visual">
@@ -116,7 +116,7 @@
 <label for="query">Jump to a page</label>
 <input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
 <div id="results">
-<a href="{{ cv }}" download>Download CV · PDF</a>
+<a href="{{ cv }}" download>Download CV · 2 pages · PDF</a>
 <a href="{{ linkedin }}">Contact · LinkedIn</a>
 {% for title, path in config.extra.portfolio_links %}<a href="{{ path|url }}">{{ title|e }} <small>{{ path|e }}</small></a>{% endfor %}
 </div><p hidden role="status">No matching pages</p></dialog>
