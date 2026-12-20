@@ -1,91 +1,15 @@
-# Portfolio
+---
+template: security.html
+title: Security projects
+---
 
-<div class="portfolio-hero" markdown>
+# Security projects
 
-<div class="portfolio-hero__copy" markdown>
-
-<p class="portfolio-eyebrow">CYBER WITH CJ / PORTFOLIO</p>
-
-## Web and API penetration testing
-
-I'm Chirag Menariya, an MSc Cyber Security graduate with Distinction. At Thinkbiz I worked on authentication and role-based access across Node.js services. My security projects focus on how those controls behave and how to document the evidence.
-
-[Assessment case study](../assessments/index.md) · [Download CV (PDF)](../Chirag-Menariya-CV.pdf){ download } · [Contact on LinkedIn](https://www.linkedin.com/in/chirag-menariya/)
-
-<div class="portfolio-hero__actions">
-<a class="md-button md-button--primary" href="#selected-work">View selected work</a>
-<a class="md-button" href="https://github.com/ChiragMenariyaCJ?tab=repositories">Browse GitHub ↗</a>
-</div>
-
-<p class="portfolio-hero__note"><span aria-hidden="true">●</span> Authorised labs and controlled environments only.</p>
-
-<div class="portfolio-credentials" role="list" aria-label="Degree results">
-  <span role="listitem"><strong>MSc Cyber Security</strong><em>Distinction</em></span>
-  <span role="listitem"><strong>BTech CSE</strong><em>First class</em></span>
-</div>
-
-</div>
-
-<div class="portfolio-terminal" role="region" aria-label="Terminal-style profile snapshot">
-  <div class="portfolio-terminal__bar" aria-hidden="true">
-    <span class="portfolio-terminal__dot portfolio-terminal__dot--red"></span>
-    <span class="portfolio-terminal__dot portfolio-terminal__dot--amber"></span>
-    <span class="portfolio-terminal__dot portfolio-terminal__dot--green"></span>
-    <span class="portfolio-terminal__title">~/profile/README.md</span>
-  </div>
-  <div class="portfolio-terminal__body">
-    <p><span class="portfolio-terminal__prompt">cj@workstation</span><span class="portfolio-terminal__muted">:</span><span class="portfolio-terminal__path">~$</span> cat focus.txt</p>
-    <p class="portfolio-terminal__output">secure systems / curious attacker</p>
-    <p><span class="portfolio-terminal__prompt">cj@workstation</span><span class="portfolio-terminal__muted">:</span><span class="portfolio-terminal__path">~$</span> stack --primary</p>
-    <p class="portfolio-terminal__output">Node.js  TypeScript  Python  Linux</p>
-    <p><span class="portfolio-terminal__prompt">cj@workstation</span><span class="portfolio-terminal__muted">:</span><span class="portfolio-terminal__path">~$</span> inspect --mindset</p>
-    <p class="portfolio-terminal__output portfolio-terminal__output--accent">build it // test it // document it</p>
-    <p class="portfolio-terminal__cursor" aria-hidden="true">_</p>
-  </div>
-</div>
-
-</div>
-
-<div class="portfolio-stat-grid" role="group" aria-label="Experience signals">
-  <div class="portfolio-stat"><strong>2+</strong><span>years of Node.js backend development</span></div>
-  <div class="portfolio-stat"><strong>100+</strong><span>backend APIs developed</span></div>
-  <div class="portfolio-stat"><strong>5+</strong><span>web apps and systems tested during security internship</span></div>
-  <div class="portfolio-stat"><strong>2</strong><span>PTAS report formats, HTML and JSON</span></div>
-</div>
-
-## Two disciplines. One working loop.
-
-<div class="portfolio-track-grid" markdown>
-
-<div class="portfolio-track-card portfolio-track-card--build" markdown>
-
-<p class="portfolio-card-kicker">01 / BUILD</p>
-
-### Developer foundation
-
-I have built and maintained production backend services with Node.js, NestJS, TypeScript, and Express.js, including REST APIs, gRPC services, RabbitMQ workflows, Dockerised deployments, and occasional React interfaces.
-
-**Strongest at:** secure API design, authentication flows, role-based access control, input validation, encrypted data handling, and database-aware performance work.
-
-</div>
-
-<div class="portfolio-track-card portfolio-track-card--defend" markdown>
-
-<p class="portfolio-card-kicker">02 / BREAK + DEFEND</p>
-
-### Security practice
-
-I use authorised labs, coursework, and security projects to explore web and API security, OWASP Top 10 risks, vulnerability assessment, reconnaissance, scanning, enumeration, and remediation-focused reporting.
-
-**Everyday toolkit:** Burp Suite, Nmap, SQLMap, Kali Linux, Linux command line, evidence capture, and clear findings.
-
-</div>
-
-</div>
+I build security tools, test applications in authorised environments and document how I reach my conclusions.
 
 ## Selected work { #selected-work }
 
-The projects below show how I move between implementation, testing, and explanation. Repository links open the public source of truth where one is available.
+
 
 <div class="portfolio-project-grid" markdown>
 
@@ -155,39 +79,71 @@ During an AI and cybersecurity internship, I helped build a secure relay that ex
 
 This site turns practical study into plain-English references, checklists, and authorised lab notes that are easier to revisit, share, and improve over time.
 
-[Explore the notes →](../index.md) · [View the repository ↗](https://github.com/ChiragMenariyaCJ/CyberSecurity)
+[Explore the notes →](../learning-path.md) · [View the repository ↗](https://github.com/ChiragMenariyaCJ/ChiragMenariyaCJ.github.io)
 
 </div>
 
 </div>
 
-## My working loop
+## How I test { #my-working-loop }
 
 <div class="portfolio-process" markdown>
 
-<div class="portfolio-process__step" markdown>
-<span class="portfolio-process__number">01</span>
-### Scope
-Start with authorisation, context, and a clear question worth answering.
-</div>
+<section class="phase" markdown>
 
-<div class="portfolio-process__step" markdown>
-<span class="portfolio-process__number">02</span>
-### Map
-Understand the architecture, trust boundaries, authentication, data flow, and likely failure points.
-</div>
+<svg viewBox="0 0 80 64" aria-hidden="true" focusable="false"><circle cx="40" cy="32" r="24"/><circle cx="40" cy="32" r="14"/><path d="M40 1v14m0 34v14M9 32h14m34 0h14"/><circle class="pin" cx="40" cy="32" r="4"/></svg>
 
-<div class="portfolio-process__step" markdown>
-<span class="portfolio-process__number">03</span>
-### Build / test
-Implement carefully, then test assumptions in a controlled environment with reproducible evidence.
-</div>
+<span class="phase-id">01 / SCOPE</span>
 
-<div class="portfolio-process__step" markdown>
-<span class="portfolio-process__number">04</span>
-### Explain
-Turn the result into practical documentation, prioritised findings, and a path toward remediation.
-</div>
+### Agree the scope { #scope }
+
+Confirm permission, define the systems in scope and agree when testing must stop.
+
+<span class="deliverable">Rules of engagement</span>
+
+</section>
+
+<section class="phase" markdown>
+
+<svg viewBox="0 0 80 64" aria-hidden="true" focusable="false"><path d="M16 17h18l13 15-13 15H16m31-15h17M34 17v30"/><circle cx="10" cy="17" r="6"/><circle cx="10" cy="47" r="6"/><circle cx="70" cy="32" r="6"/><circle class="pin" cx="47" cy="32" r="4"/></svg>
+
+<span class="phase-id">02 / MAP</span>
+
+### Map trust boundaries { #map }
+
+Trace how data moves between users, APIs and services. Identify where permissions change.
+
+<span class="deliverable">Data flow diagram</span>
+
+</section>
+
+<section class="phase" markdown>
+
+<svg viewBox="0 0 80 64" aria-hidden="true" focusable="false"><rect x="5" y="8" width="70" height="48" rx="5"/><path d="M5 20h70M14 14h2m5 0h2m5 0h2M17 30l9 8-9 8m16 0h12"/><path stroke-width="3" d="M49 35l6 6 10-11"/></svg>
+
+<span class="phase-id">03 / BUILD / TEST</span>
+
+### Test assumptions { #build-test }
+
+Compare expected and observed behaviour in an authorised lab. Record enough detail to repeat the test.
+
+<span class="deliverable">Reproducible evidence</span>
+
+</section>
+
+<section class="phase" markdown>
+
+<svg viewBox="0 0 80 64" aria-hidden="true" focusable="false"><path d="M54 25V17L42 5H14v54h27M42 5v13h12M23 24h19M23 32h13M23 40h9"/><circle cx="55" cy="44" r="15"/><path stroke-width="3" d="M48 44l5 5 9-10"/></svg>
+
+<span class="phase-id">04 / EXPLAIN</span>
+
+### Report and retest { #explain }
+
+Explain the impact, recommend a fix and document what changed after retesting.
+
+<span class="deliverable">Findings and retest notes</span>
+
+</section>
 
 </div>
 

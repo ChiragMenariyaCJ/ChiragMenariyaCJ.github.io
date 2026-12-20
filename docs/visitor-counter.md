@@ -9,9 +9,6 @@
 <p class="site-visitor-counter__status" data-visitor-status>The live counter loads when JavaScript is enabled.</p>
 </div>
 
-This is an approximate visit signal shared with the counter on the home page.
+This counter estimates visits across the site.
 It counts at most one visit per browser every 24 hours and is stored outside
 the generated GitHub Pages files, so normal site builds do not reset it.
-
-To reset the active counter, use the owner command documented in the
-[repository README](https://github.com/ChiragMenariyaCJ/ChiragMenariyaCJ.github.io#reset-the-counter-owner-command).

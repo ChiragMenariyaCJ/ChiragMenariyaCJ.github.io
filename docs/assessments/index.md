@@ -1,4 +1,6 @@
 ---
+template: security.html
+title: PTAS case study
 description: How Chirag Menariya built a human review step into an MSc security assessment tool and documented its limits.
 ---
 
@@ -23,13 +25,25 @@ I used FastAPI and SQLAlchemy with MariaDB to organise lab results. Nmap supplie
 | Review | Apply scope and safety rules. Recommendations remain `PENDING_APPROVAL` and never run automatically. |
 | Reporting | Produce HTML for human review and JSON for further analysis. |
 
-### What the evidence supports
+## Review a sample observation
+
+This interactive example uses synthetic data. It runs entirely in your browser.
+
+<div id="review" markdown>
+
+**LAB-01 · Service inventory**
+
+The scanner recorded a service version. The lab inventory contains no patch records. An AI suggestion flags a possible issue.
+
+</div>
+
+## What the evidence supports
 
 A reported service version can justify further investigation. It cannot establish the patch history of that particular installation. I would record the observation, the unanswered question and the evidence needed to resolve it before assigning impact.
 
 This case study covers the design of an assessment tool. A completed penetration test would also need manually validated findings, evidence of impact and retest results.
 
-### Practice materials
+## Practice materials
 
 These are reusable resources for authorised labs.
 

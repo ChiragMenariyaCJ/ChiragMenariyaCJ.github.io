@@ -1,3 +1,8 @@
+---
+template: security.html
+title: Experience and education
+---
+
 # About Chirag Menariya
 
 [Download CV (PDF)](Chirag-Menariya-CV.pdf){ download } · [Contact on LinkedIn](https://www.linkedin.com/in/chirag-menariya/)
