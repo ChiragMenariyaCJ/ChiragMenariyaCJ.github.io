@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>Study Guide · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/study-guide/">
+<link rel="stylesheet" href="../stylesheets/security.css">
+<script defer src="../javascripts/security.js"></script>
+<script defer src="../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href=".."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href=".." >Home</a>
+
+<a href="../portfolio/" >Projects</a>
+
+<a href="../assessments/" >Case study</a>
+
+<a href="../about/" >Experience</a>
+
+<a href="../labs/dashboard/" >Labs</a>
+
+<a href="../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../knowledge/">All topics</a>
+<a href="../learning-path/">Learning path</a>
+<a href="../labs/dashboard/">Lab dashboard</a>
+<a href="../glossary/">Glossary</a>
+
+
+<small>On this page</small>
+
+<a href="#the-rule-for-every-session">The rule for every session</a>
+
+<a href="#a-practical-weekly-rhythm">A practical weekly rhythm</a>
+
+<a href="#build-an-evidence-workspace">Build an evidence workspace</a>
+
+<a href="#scope-template">Scope template</a>
+
+<a href="#session-note-template">Session note template</a>
+
+<a href="#command-note-template">Command note template</a>
+
+<a href="#evidence-quality">Evidence quality</a>
+
+<a href="#from-observation-to-finding">From observation to finding</a>
+
+<a href="#finding-template">Finding template</a>
+
+<a href="#retrieval-practice">Retrieval practice</a>
+
+<a href="#explain-command-output-in-layers">Explain command output in layers</a>
+
+<a href="#self-assessment-rubric">Self-assessment rubric</a>
+
+<a href="#when-an-exercise-does-not-work">When an exercise does not work</a>
+
+<a href="#peer-review-checklist">Peer review checklist</a>
+
+<a href="#monthly-retrospective">Monthly retrospective</a>
+
+<a href="#publishing-work-safely">Publishing work safely</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="..">cj@portfolio</a> <span>~/study-guide</span></div><h1 id="study-guide">Study Guide</h1>
+<p>Security skills grow through repeated observation and explanation, not through collecting commands. This guide provides a weekly system for turning the lessons into evidence that you can review, reproduce, and discuss.</p>
+<h2 id="the-rule-for-every-session">The rule for every session</h2>
+<p>Before touching a lab, be able to answer all five questions:</p>
+<ol>
+<li><strong>Where am I allowed to work?</strong> Name the exact host, application, account, or network.</li>
+<li><strong>What am I trying to learn?</strong> State one observable outcome.</li>
+<li><strong>What may I do?</strong> List the permitted actions and tools.</li>
+<li><strong>When must I stop?</strong> Define a time, impact, uncertainty, or boundary that ends the exercise.</li>
+<li><strong>What evidence will prove the result?</strong> Choose the command output, capture, log, or screenshot before testing.</li>
+</ol>
+<div class="admonition danger">
+<p class="admonition-title">Stop on uncertainty</p>
+<p>If a hostname resolves outside the lab, an address is not in the written scope, a tool behaves differently from your expectation, or an action may affect another user, stop. Re-check the environment and permission before continuing.</p>
+</div>
+<h2 id="a-practical-weekly-rhythm">A practical weekly rhythm</h2>
+<p>A 6-8 hour week can be split into four focused sessions:</p>
+<table>
+<thead>
+<tr>
+<th>Session</th>
+<th style="text-align: right;">Time</th>
+<th>Work</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Learn</td>
+<td style="text-align: right;">90 minutes</td>
+<td>Read one lesson, follow its references, and write questions</td>
+<td>A concept map and three retrieval questions</td>
+</tr>
+<tr>
+<td>Observe</td>
+<td style="text-align: right;">90 minutes</td>
+<td>Inspect normal traffic, configuration, logs, or behaviour</td>
+<td>Annotated raw evidence</td>
+</tr>
+<tr>
+<td>Practise</td>
+<td style="text-align: right;">2-3 hours</td>
+<td>Complete a bounded lab exercise and repeat it once without the walkthrough</td>
+<td>Timestamped activity log and reproducible steps</td>
+</tr>
+<tr>
+<td>Explain</td>
+<td style="text-align: right;">90 minutes</td>
+<td>Write the result, remediation, and limits; review earlier questions</td>
+<td>One finished artefact and a short retrospective</td>
+</tr>
+</tbody>
+</table>
+<p>Shorter sessions are fine. Stop while the notes are still clear enough to record what happened.</p>
+<h2 id="build-an-evidence-workspace">Build an evidence workspace</h2>
+<p>Use a predictable structure for each authorised lab:</p>
+<div class="highlight"><pre><span></span><code>lab-name/
+|-- 00-scope/
+|   |-- scope.md
+|   `-- asset-register.csv
+|-- 01-notes/
+|   |-- activity-log.md
+|   `-- questions.md
+|-- 02-evidence/
+|   |-- commands/
+|   |-- captures/
+|   `-- screenshots/
+|-- 03-findings/
+|   `-- finding-01.md
+`-- 04-report/
+    `-- report.md
+</code></pre></div>
+<p>Keep secrets out of filenames and notes. Redact tokens, passwords, cookies, personal data, and recovery codes. Raw evidence from a real engagement belongs only in the approved storage location, never in a public repository.</p>
+<h2 id="scope-template">Scope template</h2>
+<p>Copy this before a lab and complete every field:</p>
+<div class="highlight"><pre><span></span><code><span class="gh"># Exercise scope</span>
+
+<span class="k">-</span><span class="w"> </span>Owner or training platform:
+<span class="k">-</span><span class="w"> </span>Purpose:
+<span class="k">-</span><span class="w"> </span>Start and end time:
+<span class="k">-</span><span class="w"> </span>In-scope hosts/applications/accounts:
+<span class="k">-</span><span class="w"> </span>Explicitly out of scope:
+<span class="k">-</span><span class="w"> </span>Allowed actions:
+<span class="k">-</span><span class="w"> </span>Prohibited actions:
+<span class="k">-</span><span class="w"> </span>Data-handling rules:
+<span class="k">-</span><span class="w"> </span>Stop conditions:
+<span class="k">-</span><span class="w"> </span>Recovery or rollback plan:
+<span class="k">-</span><span class="w"> </span>Source of permission/rules:
+</code></pre></div>
+<p>For a real assessment, use the organisation's approved rules of engagement rather than this learning template.</p>
+<h2 id="session-note-template">Session note template</h2>
+<p>Write notes while the work is happening. Reconstructing a session later loses errors and assumptions that may matter.</p>
+<div class="highlight"><pre><span></span><code><span class="gu">## Session: YYYY-MM-DD HH:MM timezone</span>
+
+<span class="gu">### Objective</span>
+One observable result for this session.
+
+<span class="gu">### Environment</span>
+<span class="k">-</span><span class="w"> </span>Learner system and address:
+<span class="k">-</span><span class="w"> </span>Approved target and address:
+<span class="k">-</span><span class="w"> </span>Snapshot or reset state:
+<span class="k">-</span><span class="w"> </span>Relevant tool versions:
+
+<span class="gu">### Activity log</span>
+| Time | Action | Reason | Evidence file | Result |
+|---|---|---|---|---|
+| | | | | |
+
+<span class="gu">### Interpretation</span>
+<span class="k">-</span><span class="w"> </span>Verified facts:
+<span class="k">-</span><span class="w"> </span>Inferences:
+<span class="k">-</span><span class="w"> </span>Unknowns:
+
+<span class="gu">### Safety check</span>
+<span class="k">-</span><span class="w"> </span>Scope stayed valid:
+<span class="k">-</span><span class="w"> </span>Unexpected effects:
+<span class="k">-</span><span class="w"> </span>Cleanup or restoration performed:
+
+<span class="gu">### Next step</span>
+One question to answer next time.
+</code></pre></div>
+<h2 id="command-note-template">Command note template</h2>
+<p>Do not keep a command unless you understand its boundary and output.</p>
+<div class="highlight"><pre><span></span><code><span class="gu">### Command name</span>
+
+<span class="k">-</span><span class="w"> </span>Question it answers:
+<span class="k">-</span><span class="w"> </span>Safe lab example:
+<span class="k">-</span><span class="w"> </span>Important options:
+<span class="k">-</span><span class="w"> </span>Expected output:
+<span class="k">-</span><span class="w"> </span>What the output does not prove:
+<span class="k">-</span><span class="w"> </span>Common error:
+<span class="k">-</span><span class="w"> </span>Defensive or administrative use:
+</code></pre></div>
+<p>This format prevents a cheatsheet from becoming a list of unexplained copy-and-paste instructions.</p>
+<h2 id="evidence-quality">Evidence quality</h2>
+<p>Good evidence is relevant, attributable, repeatable, and protected.</p>
+<table>
+<thead>
+<tr>
+<th>Quality</th>
+<th>Ask yourself</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relevant</td>
+<td>Does this output support the exact claim?</td>
+</tr>
+<tr>
+<td>Attributable</td>
+<td>Does it show the target, time, role, and request or command context?</td>
+</tr>
+<tr>
+<td>Complete</td>
+<td>Did I capture the request and response, not only the interesting line?</td>
+</tr>
+<tr>
+<td>Repeatable</td>
+<td>Could an authorised reviewer reproduce the observation from my notes?</td>
+</tr>
+<tr>
+<td>Minimal</td>
+<td>Did I collect only what was needed, without unnecessary sensitive data?</td>
+</tr>
+<tr>
+<td>Intact</td>
+<td>Is the original evidence preserved separately from annotations or edits?</td>
+</tr>
+</tbody>
+</table>
+<p>Never edit raw evidence to make a result look clearer. Keep the original and create a redacted or annotated copy.</p>
+<h2 id="from-observation-to-finding">From observation to finding</h2>
+<p>An unusual response is not automatically a vulnerability. Move through this chain:</p>
+<div class="highlight"><pre><span></span><code>observation -&gt; hypothesis -&gt; controlled test -&gt; supporting evidence
+            -&gt; impact in context -&gt; root cause -&gt; remediation -&gt; retest
+</code></pre></div>
+<p>Ask these questions before writing a finding:</p>
+<ul>
+<li>Can the behaviour be reproduced?</li>
+<li>Is it intended, documented, or protected by another control?</li>
+<li>Which asset and security property are affected?</li>
+<li>What preconditions and privileges are required?</li>
+<li>What is the smallest safe proof?</li>
+<li>What evidence would disprove the hypothesis?</li>
+<li>Can the proposed fix be verified?</li>
+</ul>
+<h2 id="finding-template">Finding template</h2>
+<div class="highlight"><pre><span></span><code><span class="gh"># Finding title</span>
+
+<span class="k">-</span><span class="w"> </span>Status: Draft / Verified / Retested / Closed
+<span class="k">-</span><span class="w"> </span>Affected asset:
+<span class="k">-</span><span class="w"> </span>Severity and rationale:
+<span class="k">-</span><span class="w"> </span>Security property affected:
+
+<span class="gu">## Summary</span>
+What is wrong and where, in plain language.
+
+<span class="gu">## Evidence</span>
+Minimal, redacted evidence that supports the claim.
+
+<span class="gu">## Reproduction</span>
+Numbered, authorised steps with prerequisites and expected result.
+
+<span class="gu">## Impact</span>
+What a realistic actor could achieve in this environment, including limits.
+
+<span class="gu">## Root cause</span>
+The missing or ineffective control.
+
+<span class="gu">## Remediation</span>
+Specific preventive control plus any useful detection or monitoring.
+
+<span class="gu">## Retest</span>
+How to verify the fix and what a secure result looks like.
+
+<span class="gu">## References</span>
+Primary documentation or a recognised standard.
+</code></pre></div>
+<p>Avoid inflated language such as "complete compromise" unless the evidence actually demonstrates it within scope.</p>
+<h2 id="retrieval-practice">Retrieval practice</h2>
+<p>At the end of a lesson, close the page and answer from memory:</p>
+<ol>
+<li>What problem does this concept solve?</li>
+<li>Where does it sit in the system?</li>
+<li>What normal evidence would reveal it?</li>
+<li>How can it fail or be misconfigured?</li>
+<li>Which preventive and detective controls apply?</li>
+<li>What can the evidence not tell me?</li>
+</ol>
+<p>Return after one day, one week, and one month. Re-answer the questions with a different example. Use the <a href="../glossary/">Glossary</a> only after attempting recall.</p>
+<h2 id="explain-command-output-in-layers">Explain command output in layers</h2>
+<p>For any tool result, write four lines:</p>
+<ol>
+<li><strong>Raw fact:</strong> what the output literally says.</li>
+<li><strong>Interpretation:</strong> what that fact probably means.</li>
+<li><strong>Uncertainty:</strong> what remains unverified.</li>
+<li><strong>Next evidence:</strong> the least intrusive way to reduce that uncertainty.</li>
+</ol>
+<p>Example:</p>
+<blockquote>
+<p>Raw fact: TCP port 443 responded on the authorised lab host. Interpretation: a service is accepting TCP connections there. Uncertainty: the service and application identity are not yet verified. Next evidence: inspect the TLS certificate and make a normal HTTPS request.</p>
+</blockquote>
+<p>This habit reduces false positives and overconfident reporting.</p>
+<h2 id="self-assessment-rubric">Self-assessment rubric</h2>
+<p>Score each dimension from 0 to 3 at the end of a phase.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Score</th>
+<th>Understanding</th>
+<th>Practice</th>
+<th>Evidence</th>
+<th>Communication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td>I cannot yet explain it</td>
+<td>I have not attempted it</td>
+<td>Nothing saved</td>
+<td>No written result</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td>I recognise terms</td>
+<td>I followed a walkthrough</td>
+<td>Output exists without context</td>
+<td>Notes are incomplete</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>I can explain a new example</td>
+<td>I repeated it without the walkthrough</td>
+<td>Evidence supports the claim</td>
+<td>Another learner can follow the result</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>I can explain limits and trade-offs</td>
+<td>I adapted safely to a changed lab</td>
+<td>Evidence is minimal, reproducible, and well labelled</td>
+<td>I can brief technical and non-technical readers</td>
+</tr>
+</tbody>
+</table>
+<p>Progress when every dimension scores at least 2. A lower score is a study target, not a failure.</p>
+<h2 id="when-an-exercise-does-not-work">When an exercise does not work</h2>
+<p>Troubleshoot in this order:</p>
+<ol>
+<li>Confirm that the target is the authorised target.</li>
+<li>Confirm connectivity, name resolution, time, and the expected service state.</li>
+<li>Read the exact error instead of rerunning the command unchanged.</li>
+<li>Compare tool version and platform assumptions with the documentation.</li>
+<li>Reduce the exercise to the smallest normal interaction.</li>
+<li>Check logs on systems you administer.</li>
+<li>Record the failed attempt and the reason it failed.</li>
+<li>Reset the lab if state may have changed.</li>
+</ol>
+<p>A well-explained negative result is valuable evidence. Do not force a vulnerable result when the data does not support one.</p>
+<h2 id="peer-review-checklist">Peer review checklist</h2>
+<p>Before calling a report or lab complete, ask a classmate or future-you to review it:</p>
+<ul>
+<li>[ ] Scope and permission are visible.</li>
+<li>[ ] Dates, targets, accounts, and tool versions are recorded.</li>
+<li>[ ] Facts, inferences, and unknowns are separated.</li>
+<li>[ ] Every claim points to evidence.</li>
+<li>[ ] Reproduction steps are minimal and safe.</li>
+<li>[ ] Impact matches demonstrated access and context.</li>
+<li>[ ] Remediation addresses the root cause.</li>
+<li>[ ] Retest steps describe the secure result.</li>
+<li>[ ] Secrets and personal data are removed from the shareable copy.</li>
+<li>[ ] Limitations and untested areas are honest.</li>
+</ul>
+<h2 id="monthly-retrospective">Monthly retrospective</h2>
+<p>At the end of each four-week block, write one page:</p>
+<ul>
+<li>three concepts you can now explain without notes;</li>
+<li>two tasks you can reproduce safely;</li>
+<li>one mistake that changed your method;</li>
+<li>one weak area to revisit;</li>
+<li>one useful artefact you produced;</li>
+<li>one defensive control you understand better;</li>
+<li>the next month's measurable goal.</li>
+</ul>
+<p>Compare this record with the phase gates in the <a href="../learning-path/">Learning Path</a>. Change the pace when the evidence shows that you need more practice.</p>
+<h2 id="publishing-work-safely">Publishing work safely</h2>
+<p>Public notes should demonstrate judgement without exposing an organisation or spoiling a restricted lab. Publish a sanitised copy, never the evidence archive.</p>
+<ul>
+<li>Replace real identifiers with documentation examples.</li>
+<li>Remove cookies, tokens, keys, usernames, email addresses, and unique error IDs.</li>
+<li>Do not publish client names, internal diagrams, raw scan output, or platform flags.</li>
+<li>State that the work occurred in an authorised lab.</li>
+<li>Include remediation and lessons learned, not only the weakness.</li>
+<li>Check the platform's write-up rules before sharing.</li>
+</ul>
+<p>The strongest portfolio piece is often a concise report with careful reasoning, not the largest collection of tool output.</p>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="./">Study guide</a><a href="../resources/">Resources</a><a href="../visitor-counter/">Visits</a><a href="../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="..">Chirag Menariya <small>.</small></a><a href="../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="./">Study Guide <small>study-guide/</small></a><a href="../glossary/">Glossary <small>glossary/</small></a><a href="../resources/">Official Resources <small>resources/</small></a><a href="../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../portfolio/">Portfolio <small>portfolio/</small></a><a href="../assessments/">Assessments <small>assessments/</small></a><a href="../about/">About <small>about/</small></a><a href="../learning-path/">Path <small>learning-path/</small></a><a href="../networking/">Networking <small>networking/</small></a><a href="../networking/fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../networking/addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../networking/protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../networking/packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../linux/">Linux <small>linux/</small></a><a href="../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../web-security/">Web Security <small>web-security/</small></a><a href="../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../api-security/">API Security <small>api-security/</small></a><a href="../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../active-directory/">Active Directory <small>active-directory/</small></a><a href="../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../tools/">Tools <small>tools/</small></a><a href="../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../labs/">Labs <small>labs/</small></a><a href="../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

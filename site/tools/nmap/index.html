@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>Nmap · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/tools/nmap/">
+<link rel="stylesheet" href="../../stylesheets/security.css">
+<script defer src="../../javascripts/security.js"></script>
+<script defer src="../../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="../.."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href="../.." >Home</a>
+
+<a href="../../portfolio/" >Projects</a>
+
+<a href="../../assessments/" >Case study</a>
+
+<a href="../../about/" >Experience</a>
+
+<a href="../../labs/dashboard/" >Labs</a>
+
+<a href="../../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../../knowledge/">All topics</a>
+<a href="../../learning-path/">Learning path</a>
+<a href="../../labs/dashboard/">Lab dashboard</a>
+<a href="../../glossary/">Glossary</a>
+
+<details><summary>Tools</summary>
+<a href="../">Overview</a><a href="./">Nmap</a><a href="../wireshark/">Wireshark</a><a href="../burp-suite/">Burp Suite</a><a href="../netcat/">Netcat</a><a href="../gobuster/">Gobuster</a>
+</details>
+
+
+<small>On this page</small>
+
+<a href="#basic-scan">Basic scan</a>
+
+<a href="#service-detection">Service detection</a>
+
+<a href="#all-port-scan">All-port scan</a>
+
+<a href="#common-options">Common options</a>
+
+<a href="#example-output">Example output</a>
+
+<a href="#think-in-phases">Think in phases</a>
+
+<a href="#target-handling">Target handling</a>
+
+<a href="#host-discovery">Host discovery</a>
+
+<a href="#port-states">Port states</a>
+
+<a href="#focused-service-inventory">Focused service inventory</a>
+
+<a href="#timing-and-rate">Timing and rate</a>
+
+<a href="#nse-scripts">NSE scripts</a>
+
+<a href="#compare-with-the-target">Compare with the target</a>
+
+<a href="#lab-two-host-inventory">Lab: two-host inventory</a>
+
+<a href="#evidence-checklist">Evidence checklist</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="../..">cj@portfolio</a> <span>~/tools/nmap</span></div><h1 id="nmap">Nmap</h1>
+<p>Nmap is a network discovery and security auditing tool. Use it only against systems you own or are explicitly authorised to test. The examples use <code>192.0.2.10</code>, a documentation-only address from <a href="https://datatracker.ietf.org/doc/html/rfc5737">RFC 5737</a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Authorisation required</p>
+<p>Scanning someone else’s infrastructure without permission can be unlawful and disruptive.</p>
+</div>
+<h2 id="basic-scan">Basic scan</h2>
+<p>Discover hosts and common services on a target:</p>
+<div class="highlight"><pre><span></span><code>nmap<span class="w"> </span><span class="m">192</span>.0.2.10
+</code></pre></div>
+<h2 id="service-detection">Service detection</h2>
+<p>Probe discovered services for version information:</p>
+<div class="highlight"><pre><span></span><code>nmap<span class="w"> </span>-sV<span class="w"> </span><span class="m">192</span>.0.2.10
+</code></pre></div>
+<h2 id="all-port-scan">All-port scan</h2>
+<p>Scan all TCP ports on a target (this can take longer and create more traffic):</p>
+<div class="highlight"><pre><span></span><code>nmap<span class="w"> </span>-p-<span class="w"> </span><span class="m">192</span>.0.2.10
+</code></pre></div>
+<h2 id="common-options">Common options</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-sV</code></td>
+<td>Probe for service versions</td>
+</tr>
+<tr>
+<td><code>-p-</code></td>
+<td>Scan ports 1–65535</td>
+</tr>
+<tr>
+<td><code>-Pn</code></td>
+<td>Treat host as online (when discovery is blocked)</td>
+</tr>
+<tr>
+<td><code>-oN file.txt</code></td>
+<td>Save normal output to a file</td>
+</tr>
+</tbody>
+</table>
+<h2 id="example-output">Example output</h2>
+<div class="highlight"><pre><span></span><code>PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 9.6
+80/tcp open  http    nginx
+</code></pre></div>
+<h2 id="think-in-phases">Think in phases</h2>
+<p>Do not begin with every probe. Move from the smallest useful question to more detailed validation:</p>
+<ol>
+<li><strong>Scope preparation:</strong> convert written scope into an exact target file and exclusions.</li>
+<li><strong>Host reachability:</strong> determine which approved systems respond, accounting for blocked discovery probes.</li>
+<li><strong>Port inventory:</strong> test an agreed port set at a conservative rate.</li>
+<li><strong>Service identification:</strong> probe only discovered ports for protocol and version clues.</li>
+<li><strong>Manual validation:</strong> connect with a protocol-aware client and compare host-side listeners where possible.</li>
+<li><strong>Reporting:</strong> keep raw XML and explain uncertainty.</li>
+</ol>
+<h2 id="target-handling">Target handling</h2>
+<p>For a real engagement, store one authorised address or CIDR per line in a reviewed file:</p>
+<div class="highlight"><pre><span></span><code>nmap<span class="w"> </span>-iL<span class="w"> </span>approved-targets.txt<span class="w"> </span>--excludefile<span class="w"> </span>exclusions.txt<span class="w"> </span>-sn<span class="w"> </span>-oA<span class="w"> </span>evidence/discovery
+</code></pre></div>
+<p><code>-oA</code> writes normal, grepable, and XML forms. XML is the best source for later parsing; keep the normal output for human review. Treat target files and results as sensitive.</p>
+<p>Before running, preview the expanded list without scanning:</p>
+<div class="highlight"><pre><span></span><code>nmap<span class="w"> </span>-sL<span class="w"> </span>-n<span class="w"> </span>-iL<span class="w"> </span>approved-targets.txt<span class="w"> </span>--excludefile<span class="w"> </span>exclusions.txt
+</code></pre></div>
+<p>Compare the preview with the written scope. DNS can change, and a hostname may resolve to third-party infrastructure that is not authorised.</p>
+<h2 id="host-discovery">Host discovery</h2>
+<div class="highlight"><pre><span></span><code>nmap<span class="w"> </span>-sn<span class="w"> </span><span class="m">192</span>.0.2.0/28
+</code></pre></div>
+<p>On a local Ethernet network, Nmap may use ARP discovery. Across routed networks it uses other probes. A host that does not answer discovery may still be online. <code>-Pn</code> skips discovery and treats each target as up; it can greatly increase traffic, so apply it only to a small approved list.</p>
+<h2 id="port-states">Port states</h2>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>What Nmap observed</th>
+<th>What it does not prove</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>open</code></td>
+<td>an application accepted or answered the probe</td>
+<td>service identity, safety, or vulnerability</td>
+</tr>
+<tr>
+<td><code>closed</code></td>
+<td>host responded but no service accepted that port</td>
+<td>future state or every network path</td>
+</tr>
+<tr>
+<td><code>filtered</code></td>
+<td>probes were blocked or no decisive response arrived</td>
+<td>which control dropped traffic</td>
+</tr>
+<tr>
+<td><code>open|filtered</code></td>
+<td>response did not distinguish open from filtered</td>
+<td>that the port is open</td>
+</tr>
+<tr>
+<td><code>unfiltered</code></td>
+<td>port is reachable by the probe</td>
+<td>whether it is open</td>
+</tr>
+</tbody>
+</table>
+<p>Record scan source and path. A result from inside a server VLAN may differ from one outside the firewall.</p>
+<h2 id="focused-service-inventory">Focused service inventory</h2>
+<div class="highlight"><pre><span></span><code>nmap<span class="w"> </span>-sV<span class="w"> </span>--version-light<span class="w"> </span>-p<span class="w"> </span><span class="m">22</span>,80,443<span class="w"> </span><span class="m">192</span>.0.2.10<span class="w"> </span>-oA<span class="w"> </span>evidence/services
+</code></pre></div>
+<p>Version detection sends application probes. <code>--version-light</code> reduces intensity. Banners can be absent, proxied, or misleading, so validate important identifications manually.</p>
+<p>If the rules of engagement allow a full TCP-port review, run it separately and slowly, then apply service detection only to ports found open. Separating phases reduces unnecessary probes and makes evidence easier to explain.</p>
+<h2 id="timing-and-rate">Timing and rate</h2>
+<p>Nmap timing templates and rate flags can change network and service impact. Faster is not always better. Prefer defaults or conservative settings, schedule sensitive systems separately, and agree on stop conditions.</p>
+<p>Watch for packet loss, latency, target alarms, service instability, and defensive blocks. If results become inconsistent, stop and coordinate rather than escalating speed.</p>
+<h2 id="nse-scripts">NSE scripts</h2>
+<p>The Nmap Scripting Engine includes discovery, authentication, vulnerability, brute-force, and intrusive categories. Script names are not a safety guarantee.</p>
+<div class="highlight"><pre><span></span><code>nmap<span class="w"> </span>--script-help<span class="w"> </span>safe
+nmap<span class="w"> </span>--script-help<span class="w"> </span>http-title
+nmap<span class="w"> </span>-p<span class="w"> </span><span class="m">80</span><span class="w"> </span>--script<span class="w"> </span>http-title<span class="w"> </span><span class="m">192</span>.0.2.10
+</code></pre></div>
+<p>Read each script's source/documentation, categories, arguments, and traffic behaviour. Select named scripts explicitly. Do not run broad script categories on production systems without approval.</p>
+<h2 id="compare-with-the-target">Compare with the target</h2>
+<p>On a Linux lab target:</p>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-lntup
+</code></pre></div>
+<p>Compare bound sockets with Nmap results from another lab host. Differences teach you about loopback-only binds, host firewalls, routing, address families, and service timing.</p>
+<h2 id="lab-two-host-inventory">Lab: two-host inventory</h2>
+<p>Create two isolated VMs. On one, expose SSH and a temporary HTTP server; leave another chosen port closed. From the second VM:</p>
+<ol>
+<li>preview the exact target;</li>
+<li>perform host discovery;</li>
+<li>scan only the three chosen ports;</li>
+<li>run light version detection on open ports;</li>
+<li>save all output formats;</li>
+<li>compare results with <code>ss -lntup</code> on the target; and</li>
+<li>stop the web server and repeat the focused port test.</li>
+</ol>
+<p>Write a finding only if there is a security-relevant condition. An expected SSH listener with appropriate controls is inventory, not a vulnerability.</p>
+<h2 id="evidence-checklist">Evidence checklist</h2>
+<ul>
+<li>Written scope and exclusions match the expanded target preview.</li>
+<li>Nmap version, command, source host, time, and timezone are recorded.</li>
+<li>Raw XML is preserved and hashed.</li>
+<li>Important services are manually confirmed.</li>
+<li>The report distinguishes observed state from inferred cause.</li>
+<li>Limitations such as filtered paths or unavailable credentials are stated.</li>
+</ul>
+<p>Return to the <a href="../">Tools track</a> or review the <a href="../../networking/">Networking track</a>.</p>
+
+<div class="pager">
+<a href="../">← Overview</a>
+<a href="../wireshark/">Wireshark →</a>
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../../study-guide/">Study guide</a><a href="../../resources/">Resources</a><a href="../../visitor-counter/">Visits</a><a href="../../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="../..">Chirag Menariya <small>.</small></a><a href="../../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../../study-guide/">Study Guide <small>study-guide/</small></a><a href="../../glossary/">Glossary <small>glossary/</small></a><a href="../../resources/">Official Resources <small>resources/</small></a><a href="../../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../../portfolio/">Portfolio <small>portfolio/</small></a><a href="../../assessments/">Assessments <small>assessments/</small></a><a href="../../about/">About <small>about/</small></a><a href="../../learning-path/">Path <small>learning-path/</small></a><a href="../../networking/">Networking <small>networking/</small></a><a href="../../networking/fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../../networking/addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../../networking/protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../../networking/packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../../linux/">Linux <small>linux/</small></a><a href="../../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../../web-security/">Web Security <small>web-security/</small></a><a href="../../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../../api-security/">API Security <small>api-security/</small></a><a href="../../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../../active-directory/">Active Directory <small>active-directory/</small></a><a href="../../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../">Tools <small>tools/</small></a><a href="./">Nmap <small>tools/nmap/</small></a><a href="../wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../netcat/">Netcat <small>tools/netcat/</small></a><a href="../gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../../labs/">Labs <small>labs/</small></a><a href="../../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

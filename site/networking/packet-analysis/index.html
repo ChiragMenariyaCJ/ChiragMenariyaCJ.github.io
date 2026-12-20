@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>Packet Analysis · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/networking/packet-analysis/">
+<link rel="stylesheet" href="../../stylesheets/security.css">
+<script defer src="../../javascripts/security.js"></script>
+<script defer src="../../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="../.."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href="../.." >Home</a>
+
+<a href="../../portfolio/" >Projects</a>
+
+<a href="../../assessments/" >Case study</a>
+
+<a href="../../about/" >Experience</a>
+
+<a href="../../labs/dashboard/" >Labs</a>
+
+<a href="../../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../../knowledge/">All topics</a>
+<a href="../../learning-path/">Learning path</a>
+<a href="../../labs/dashboard/">Lab dashboard</a>
+<a href="../../glossary/">Glossary</a>
+
+<details><summary>Networking</summary>
+<a href="../">Overview</a><a href="../fundamentals/">Models &amp; Routing</a><a href="../addressing-subnetting/">Addressing &amp; Subnetting</a><a href="../protocols-services/">Protocols &amp; Services</a><a href="./">Packet Analysis</a>
+</details>
+
+
+<small>On this page</small>
+
+<a href="#a-disciplined-workflow">A disciplined workflow</a>
+
+<a href="#capture-and-display-filters">Capture and display filters</a>
+
+<a href="#read-a-flow-not-a-packet">Read a flow, not a packet</a>
+
+<a href="#common-patterns">Common patterns</a>
+
+<a href="#timing-and-capture-location">Timing and capture location</a>
+
+<a href="#lab-a-controlled-failure-matrix">Lab: a controlled failure matrix</a>
+
+<a href="#evidence-note-template">Evidence note template</a>
+
+<a href="#final-assessment">Final assessment</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="../..">cj@portfolio</a> <span>~/networking/packet-analysis</span></div><h1 id="packet-analysis-and-troubleshooting">Packet analysis and troubleshooting</h1>
+<p>Packet capture is most useful when it answers a narrow question. Capturing everything and browsing aimlessly produces noise and can collect sensitive data unnecessarily.</p>
+<h2 id="a-disciplined-workflow">A disciplined workflow</h2>
+<ol>
+<li>Write the symptom and expected behaviour.</li>
+<li>State a testable hypothesis.</li>
+<li>Choose the smallest useful capture point and filter.</li>
+<li>Record clock, interface, addresses, and the action that triggers the issue.</li>
+<li>Capture only long enough to reproduce it.</li>
+<li>Preserve the original; analyse a copy.</li>
+<li>Correlate with endpoint, application, firewall, and DNS logs.</li>
+<li>Conclude only what the evidence supports.</li>
+</ol>
+<p>Packet captures may contain credentials, tokens, personal data, and internal names. Limit access and retention according to your rules of engagement.</p>
+<h2 id="capture-and-display-filters">Capture and display filters</h2>
+<p>Capture filters reduce what is recorded and use Berkeley Packet Filter syntax:</p>
+<div class="highlight"><pre><span></span><code>tcpdump<span class="w"> </span>-i<span class="w"> </span>eth0<span class="w"> </span>-nn<span class="w"> </span><span class="s1">'host 192.0.2.10 and tcp port 443'</span>
+tcpdump<span class="w"> </span>-i<span class="w"> </span>eth0<span class="w"> </span>-nn<span class="w"> </span>-w<span class="w"> </span>case-001.pcap<span class="w"> </span><span class="s1">'net 192.0.2.0/24 and not port 22'</span>
+</code></pre></div>
+<p>Wireshark display filters select from an existing capture:</p>
+<div class="highlight"><pre><span></span><code>ip.addr == 192.0.2.10
+tcp.port == 443
+dns.qry.name == "lab.example"
+tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 0
+tcp.analysis.retransmission
+http.request.method == "GET"
+tls.handshake.type == 1
+</code></pre></div>
+<p>Excluding your management connection (<code>not port 22</code>) can reduce noise, but make sure the exclusion does not hide the behaviour under investigation.</p>
+<h2 id="read-a-flow-not-a-packet">Read a flow, not a packet</h2>
+<p>One packet rarely establishes cause. Reconstruct the conversation:</p>
+<ul>
+<li>Who initiated it?</li>
+<li>Did both directions reach the capture point?</li>
+<li>Did a handshake finish?</li>
+<li>How long passed between request and response?</li>
+<li>Were packets retransmitted or acknowledged?</li>
+<li>Which endpoint closed the connection?</li>
+<li>Does application content match the expected protocol?</li>
+</ul>
+<p>Wireshark's <strong>Follow TCP Stream</strong> helps organise a flow, but the result may contain sensitive application data. Treat exports as evidence.</p>
+<h2 id="common-patterns">Common patterns</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Plausible interpretations</th>
+<th>Next evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ARP requests with no reply</td>
+<td>peer offline, wrong VLAN, wrong prefix</td>
+<td>switch/VLAN config, peer interface</td>
+</tr>
+<tr>
+<td>SYN repeated, no response</td>
+<td>filtering, loss, wrong route</td>
+<td>capture at next hop, firewall log</td>
+</tr>
+<tr>
+<td>SYN followed by RST</td>
+<td>port closed or active reject</td>
+<td>listener list, service log</td>
+</tr>
+<tr>
+<td>TCP succeeds, TLS alert</td>
+<td>protocol/cipher/certificate issue</td>
+<td>TLS alert and server log</td>
+</tr>
+<tr>
+<td>DNS <code>NXDOMAIN</code></td>
+<td>name does not exist in queried view</td>
+<td>resolver and authoritative answer</td>
+</tr>
+<tr>
+<td>HTTP <code>401</code></td>
+<td>authentication required or failed</td>
+<td>response headers and auth log</td>
+</tr>
+<tr>
+<td>HTTP <code>403</code></td>
+<td>understood but denied</td>
+<td>authorisation policy and app log</td>
+</tr>
+</tbody>
+</table>
+<p>These are starting hypotheses, not automatic findings.</p>
+<h2 id="timing-and-capture-location">Timing and capture location</h2>
+<p>A capture sees only its observation point. Offloading can make endpoint captures show apparently invalid checksums or unusually large segments; the network adapter may complete that work after capture. Asymmetric routing can show only half a flow. NAT means the same connection has different tuples on each side of the translator.</p>
+<p>Record where the capture was taken and synchronise clocks before correlating evidence.</p>
+<h2 id="lab-a-controlled-failure-matrix">Lab: a controlled failure matrix</h2>
+<p>Run a local web server on port <code>8000</code>, then create these one at a time:</p>
+<ol>
+<li>service running, correct address and port;</li>
+<li>service stopped;</li>
+<li>service running, client uses port <code>8001</code>;</li>
+<li>hostname maps to the wrong loopback address in a temporary lab hosts file; and</li>
+<li>if your lab permits it, a narrowly scoped local firewall drop for port <code>8000</code>.</li>
+</ol>
+<p>For every case, save the client error, relevant socket state, a short filtered capture, the first packet that proves where behaviour diverges, and the corrective action. Remove the temporary firewall or hosts-file change when finished.</p>
+<h2 id="evidence-note-template">Evidence note template</h2>
+<div class="highlight"><pre><span></span><code>Question:
+Expected behaviour:
+Observed behaviour:
+Time and timezone:
+Capture point/interface:
+Display filter:
+Key packets or stream:
+Corroborating host/application evidence:
+Conclusion:
+Limitations / alternate explanations:
+Recommended next step:
+</code></pre></div>
+<h2 id="final-assessment">Final assessment</h2>
+<p>You receive a capture in which DNS returns the expected IP, the client completes a TCP handshake to port 443, the server sends a TLS certificate for a different hostname, and the client sends an alert. Write a concise explanation for a system owner. Include what works, what fails, what evidence proves it, and a likely remediation.</p>
+<p>Return to the <a href="../">Networking track</a> or practise the interface with the <a href="../../tools/wireshark/">Wireshark guide</a>.</p>
+
+<div class="pager">
+<a href="../protocols-services/">← Protocols &amp; Services</a>
+<a href="../../linux/">Overview →</a>
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../../study-guide/">Study guide</a><a href="../../resources/">Resources</a><a href="../../visitor-counter/">Visits</a><a href="../../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="../..">Chirag Menariya <small>.</small></a><a href="../../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../../study-guide/">Study Guide <small>study-guide/</small></a><a href="../../glossary/">Glossary <small>glossary/</small></a><a href="../../resources/">Official Resources <small>resources/</small></a><a href="../../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../../portfolio/">Portfolio <small>portfolio/</small></a><a href="../../assessments/">Assessments <small>assessments/</small></a><a href="../../about/">About <small>about/</small></a><a href="../../learning-path/">Path <small>learning-path/</small></a><a href="../">Networking <small>networking/</small></a><a href="../fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="./">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../../linux/">Linux <small>linux/</small></a><a href="../../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../../web-security/">Web Security <small>web-security/</small></a><a href="../../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../../api-security/">API Security <small>api-security/</small></a><a href="../../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../../active-directory/">Active Directory <small>active-directory/</small></a><a href="../../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../../tools/">Tools <small>tools/</small></a><a href="../../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../../labs/">Labs <small>labs/</small></a><a href="../../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

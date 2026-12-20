@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How Chirag Menariya built a human review step into an MSc security assessment tool and documented its limits.">
+<title>PTAS case study · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/assessments/">
+<link rel="stylesheet" href="../stylesheets/security.css">
+<script defer src="../javascripts/security.js"></script>
+<script defer src="../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href=".."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href=".." >Home</a>
+
+<a href="../portfolio/" >Projects</a>
+
+<a href="./" aria-current="page">Case study</a>
+
+<a href="../about/" >Experience</a>
+
+<a href="../labs/dashboard/" >Labs</a>
+
+<a href="../knowledge/" >Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>On this page</small>
+
+<a href="#ptas-keeping-a-reviewer-in-control">PTAS — keeping a reviewer in control</a>
+
+<a href="#review-a-sample-observation">Review a sample observation</a>
+
+<a href="#what-the-evidence-supports">What the evidence supports</a>
+
+<a href="#practice-materials">Practice materials</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="..">cj@portfolio</a> <span>~/assessments</span></div><h1 id="security-assessments">Security assessments</h1>
+<h2 id="ptas-keeping-a-reviewer-in-control">PTAS — keeping a reviewer in control</h2>
+<p><strong>MSc project · University of Hertfordshire · Authorised lab</strong></p>
+<p>I built the AI-Powered Penetration Testing Assist System (PTAS) to answer a reporting question. When a tool flags a service, how can the reviewer tell what the scanner actually observed and what a language model inferred?</p>
+<p><a class="md-button md-button--primary" href="https://github.com/ChiragMenariyaCJ/AI-Powered-Penetration-Testing-Assist-System">Review the project on GitHub</a></p>
+<h3 id="what-i-built">What I built</h3>
+<p>I used FastAPI and SQLAlchemy with MariaDB to organise lab results. Nmap supplied the observations. A local Qwen model running through Ollama suggested follow-up questions for the reviewer.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Evidence and decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scope</td>
+<td>Check that the requested target belongs to the permitted lab.</td>
+</tr>
+<tr>
+<td>Observation</td>
+<td>Preserve the scanner result so the reviewer can compare it with the suggestion.</td>
+</tr>
+<tr>
+<td>Review</td>
+<td>Apply scope and safety rules. Recommendations remain <code>PENDING_APPROVAL</code> and never run automatically.</td>
+</tr>
+<tr>
+<td>Reporting</td>
+<td>Produce HTML for human review and JSON for further analysis.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="review-a-sample-observation">Review a sample observation</h2>
+<p>This interactive example uses synthetic data. It runs entirely in your browser.</p>
+<div id="review">
+<p><strong>LAB-01 · Service inventory</strong></p>
+<p>The scanner recorded a service version. The lab inventory contains no patch records. An AI suggestion flags a possible issue.</p>
+</div>
+<h2 id="what-the-evidence-supports">What the evidence supports</h2>
+<p>A reported service version can justify further investigation. It cannot establish the patch history of that particular installation. I would record the observation, the unanswered question and the evidence needed to resolve it before assigning impact.</p>
+<p>This case study covers the design of an assessment tool. A completed penetration test would also need manually validated findings, evidence of impact and retest results.</p>
+<h2 id="practice-materials">Practice materials</h2>
+<p>These are reusable resources for authorised labs.</p>
+<ul>
+<li><a href="../labs/guided-labs/">Guided exercises</a></li>
+<li><a href="../labs/report-template/">Assessment report template</a></li>
+<li><a href="../penetration-testing/validation-reporting/">Validation and reporting guide</a></li>
+</ul>
+<p><a download href="../Chirag-Menariya-CV.pdf">Download CV (PDF)</a> · <a href="../portfolio/#selected-work">More projects</a> · <a href="https://www.linkedin.com/in/chirag-menariya/">Contact me on LinkedIn</a></p>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../study-guide/">Study guide</a><a href="../resources/">Resources</a><a href="../visitor-counter/">Visits</a><a href="../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="..">Chirag Menariya <small>.</small></a><a href="../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../study-guide/">Study Guide <small>study-guide/</small></a><a href="../glossary/">Glossary <small>glossary/</small></a><a href="../resources/">Official Resources <small>resources/</small></a><a href="../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../portfolio/">Portfolio <small>portfolio/</small></a><a href="./">Assessments <small>assessments/</small></a><a href="../about/">About <small>about/</small></a><a href="../learning-path/">Path <small>learning-path/</small></a><a href="../networking/">Networking <small>networking/</small></a><a href="../networking/fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../networking/addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../networking/protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../networking/packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../linux/">Linux <small>linux/</small></a><a href="../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../web-security/">Web Security <small>web-security/</small></a><a href="../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../api-security/">API Security <small>api-security/</small></a><a href="../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../active-directory/">Active Directory <small>active-directory/</small></a><a href="../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../tools/">Tools <small>tools/</small></a><a href="../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../labs/">Labs <small>labs/</small></a><a href="../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

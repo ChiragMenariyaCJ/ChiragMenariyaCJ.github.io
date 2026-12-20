@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>Path · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/learning-path/">
+<link rel="stylesheet" href="../stylesheets/security.css">
+<script defer src="../javascripts/security.js"></script>
+<script defer src="../javascripts/visitor-counter.js"></script>
+
+<script type="module" src="../javascripts/site.bundle.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href=".."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href=".." >Home</a>
+
+<a href="../portfolio/" >Projects</a>
+
+<a href="../assessments/" >Case study</a>
+
+<a href="../about/" >Experience</a>
+
+<a href="../labs/dashboard/" >Labs</a>
+
+<a href="../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../knowledge/">All topics</a>
+<a href="./">Learning path</a>
+<a href="../labs/dashboard/">Lab dashboard</a>
+<a href="../glossary/">Glossary</a>
+
+
+<small>On this page</small>
+
+<a href="#beginner-to-advanced-roadmap">Beginner-to-advanced roadmap</a>
+
+<a href="#choose-your-pace">Choose your pace</a>
+
+<a href="#before-week-one">Before week one</a>
+
+<a href="#the-weekly-learning-loop">The weekly learning loop</a>
+
+<a href="#four-week-starter">Four-week starter</a>
+
+<a href="#six-month-programme">Six-month programme</a>
+
+<a href="#assessments-without-answer-memorisation">Assessments without answer memorisation</a>
+
+<a href="#portfolio-safe-outputs">Portfolio-safe outputs</a>
+
+<a href="#continue-from-here">Continue from here</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="..">cj@portfolio</a> <span>~/learning-path</span></div><h1 id="learning-path">Learning Path</h1>
+<p>This path turns the site into a guided programme rather than a collection of disconnected notes. The full route is designed for <strong>26 weeks at 6-8 hours per week</strong> (roughly 156-208 hours). Every phase combines reading, observation, practice, evidence, and reflection.</p>
+<div class="admonition warning">
+<p class="admonition-title">Authorised environments only</p>
+<p>Practise only on systems you own or have explicit written permission to assess. Use isolated local machines, purpose-built training targets, or a platform whose rules clearly permit the activity. A lesson is never permission to test a public host.</p>
+</div>
+<h2 id="beginner-to-advanced-roadmap">Beginner-to-advanced roadmap</h2>
+<p>No previous security experience is assumed. Start with the base topics at the beginning of the journey, move forward only when you can produce the checkpoint evidence, and use the detailed weekly programme below when you are ready to go deeper.</p>
+<div data-path-explorer hidden></div>
+
+<div class="learning-roadmap-shell" id="learning-roadmap-details">
+  <div class="learning-roadmap-shell__header">
+    <p class="learning-roadmap-shell__eyebrow">BEGINNER <span aria-hidden="true">→</span> ADVANCED</p>
+    <p class="learning-roadmap-shell__lead">Build each layer in order: understand how systems work, observe them safely, practise in an authorised lab, and prove what you learned.</p>
+  </div>
+
+  <ol class="learning-roadmap" role="list" aria-label="Cybersecurity learning path from beginner to advanced">
+    <li class="learning-roadmap__step">
+      <span class="learning-roadmap__marker" aria-hidden="true"></span>
+      <article class="learning-roadmap__card">
+        <p class="learning-roadmap__level">BEGINNER · START HERE</p>
+        <h3>Safety and computing basics</h3>
+        <p>Learn the language of security and create a lab where mistakes stay contained.</p>
+        <ul class="learning-roadmap__topics">
+          <li>Files, processes, operating systems, clients and servers</li>
+          <li>Assets, threats, vulnerabilities, risk and controls</li>
+          <li>Ethics, written authorisation, scope and stop conditions</li>
+          <li>Virtual machines, snapshots, lab isolation and evidence folders</li>
+        </ul>
+        <p class="learning-roadmap__checkpoint"><strong>Checkpoint:</strong> explain the allowed boundary and restore your lab safely.</p>
+        <p class="learning-roadmap__links"><a href="#before-week-one">Prepare for week one</a> · <a href="../labs/lab-build-guide/">Build a safe lab</a></p>
+      </article>
+    </li>
+
+    <li class="learning-roadmap__step">
+      <span class="learning-roadmap__marker" aria-hidden="true"></span>
+      <article class="learning-roadmap__card">
+        <p class="learning-roadmap__level">FOUNDATION</p>
+        <h3>Networking fundamentals</h3>
+        <p>Understand normal traffic before interpreting scanner output or investigating unusual behaviour.</p>
+        <ul class="learning-roadmap__topics">
+          <li>OSI and TCP/IP models, frames, packets and ports</li>
+          <li>IPv4, IPv6, CIDR and subnetting</li>
+          <li>TCP, UDP, DNS, DHCP, ARP, routing and NAT</li>
+          <li>Common services, packet capture and traffic baselines</li>
+        </ul>
+        <p class="learning-roadmap__checkpoint"><strong>Checkpoint:</strong> explain who is communicating, over which protocol, and what remains unknown.</p>
+        <p class="learning-roadmap__links"><a href="#phase-1-network-foundations-weeks-1-5">Open this phase</a> · <a href="../networking/">Networking notes</a></p>
+      </article>
+    </li>
+
+    <li class="learning-roadmap__step">
+      <span class="learning-roadmap__marker" aria-hidden="true"></span>
+      <article class="learning-roadmap__card">
+        <p class="learning-roadmap__level">CORE SKILLS</p>
+        <h3>Linux and automation</h3>
+        <p>Become comfortable observing a host, following evidence and automating repeatable checks.</p>
+        <ul class="learning-roadmap__topics">
+          <li>Shell, filesystem, paths, streams and text processing</li>
+          <li>Users, groups, ownership, permissions and <code>sudo</code></li>
+          <li>Processes, services, packages, logs and network sockets</li>
+          <li>SSH, Git and introductory Bash automation</li>
+        </ul>
+        <p class="learning-roadmap__checkpoint"><strong>Checkpoint:</strong> map a port to its service and logs, then script a safe host inventory.</p>
+        <p class="learning-roadmap__links"><a href="#phase-2-linux-operations-weeks-6-9">Open this phase</a> · <a href="../linux/">Linux notes</a></p>
+      </article>
+    </li>
+
+    <li class="learning-roadmap__step">
+      <span class="learning-roadmap__marker" aria-hidden="true"></span>
+      <article class="learning-roadmap__card">
+        <p class="learning-roadmap__level">PRACTITIONER</p>
+        <h3>Assessment method and tools</h3>
+        <p>Use a question-led process where tools support the assessment instead of driving it.</p>
+        <ul class="learning-roadmap__topics">
+          <li>Rules of engagement, test planning and threat modelling</li>
+          <li>Passive reconnaissance and service enumeration</li>
+          <li>Nmap, Wireshark and careful manual verification</li>
+          <li>False-positive review, evidence quality and remediation</li>
+        </ul>
+        <p class="learning-roadmap__checkpoint"><strong>Checkpoint:</strong> another learner can reproduce your authorised test without guessing.</p>
+        <p class="learning-roadmap__links"><a href="#phase-3-assessment-method-and-tools-weeks-10-13">Open this phase</a> · <a href="../penetration-testing/">Testing method</a></p>
+      </article>
+    </li>
+
+    <li class="learning-roadmap__step">
+      <span class="learning-roadmap__marker" aria-hidden="true"></span>
+      <article class="learning-roadmap__card">
+        <p class="learning-roadmap__level">APPLICATION SECURITY</p>
+        <h3>Web and API security</h3>
+        <p>Follow data and identity across browser, application and API trust boundaries.</p>
+        <ul class="learning-roadmap__topics">
+          <li>HTTP, proxies, browser state and request mapping</li>
+          <li>Authentication, sessions, access control and tokens</li>
+          <li>Injection, XSS, CSRF, SSRF, uploads and path handling</li>
+          <li>API inventory, object- and function-level authorisation, rate limits and business logic</li>
+        </ul>
+        <p class="learning-roadmap__checkpoint"><strong>Checkpoint:</strong> map an attack surface and write evidence-backed findings with retest steps.</p>
+        <p class="learning-roadmap__links"><a href="#phase-4-web-application-security-weeks-14-18">Web phase</a> · <a href="#phase-5-api-security-weeks-19-21">API phase</a></p>
+      </article>
+    </li>
+
+    <li class="learning-roadmap__step">
+      <span class="learning-roadmap__marker" aria-hidden="true"></span>
+      <article class="learning-roadmap__card">
+        <p class="learning-roadmap__level">ENTERPRISE IDENTITY</p>
+        <h3>Enterprise identity</h3>
+        <p>Apply the same evidence-led method to Windows domains and identity relationships.</p>
+        <ul class="learning-roadmap__topics">
+          <li>Windows domain and directory-service foundations</li>
+          <li>Forests, domains, controllers, users, groups and DNS</li>
+          <li>Kerberos, NTLM, LDAP, SMB and Group Policy</li>
+          <li>Identity attack paths, least privilege, hardening and detection</li>
+        </ul>
+        <p class="learning-roadmap__checkpoint"><strong>Checkpoint:</strong> diagram a user-to-resource path, its controls, logs and safest fix.</p>
+        <p class="learning-roadmap__links"><a href="#phase-6-active-directory-weeks-22-24">Open this phase</a> · <a href="../active-directory/">Active Directory notes</a></p>
+      </article>
+    </li>
+
+    <li class="learning-roadmap__step learning-roadmap__step--capstone">
+      <span class="learning-roadmap__marker" aria-hidden="true"></span>
+      <article class="learning-roadmap__card">
+        <p class="learning-roadmap__level">ADVANCED PRACTICE</p>
+        <h3>Integrated assessment and reporting</h3>
+        <p>Bring the full workflow together on a fresh authorised target and communicate what matters.</p>
+        <ul class="learning-roadmap__topics">
+          <li>Bounded assessment planning and activity logging</li>
+          <li>Evidence chains, risk in context and defensible conclusions</li>
+          <li>Technical reporting, remediation and retesting</li>
+          <li>Sanitised portfolio artefacts and a next-specialism plan</li>
+        </ul>
+        <p class="learning-roadmap__checkpoint"><strong>Checkpoint:</strong> deliver a reproducible capstone report and verify the proposed fixes.</p>
+        <p class="learning-roadmap__links"><a href="#phase-7-capstone-and-reporting-weeks-25-26">Open the capstone</a> · <a href="../labs/report-template/">Report template</a></p>
+      </article>
+    </li>
+  </ol>
+
+  <p class="learning-roadmap-shell__note"><strong>Progress by evidence, not speed.</strong> “Advanced” here means working independently and responsibly in a bounded lab—not that the learning is finished.</p>
+</div>
+
+<h2 id="choose-your-pace">Choose your pace</h2>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th style="text-align: right;">Time</th>
+<th>Best for</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Four-week starter</td>
+<td style="text-align: right;">8-10 hours each week</td>
+<td>A new learner who wants a structured trial</td>
+<td>One small lab, a network map, a command notebook, and a short report</td>
+</tr>
+<tr>
+<td>Six-month programme</td>
+<td style="text-align: right;">6-8 hours each week</td>
+<td>A learner building practical junior penetration-testing skills</td>
+<td>Repeatable assessment workflow, evidence from several labs, and a defensible capstone report</td>
+</tr>
+<tr>
+<td>Reference route</td>
+<td style="text-align: right;">Self-paced</td>
+<td>Someone filling a specific knowledge gap</td>
+<td>Use a section hub, complete its exercises, and record the result</td>
+</tr>
+</tbody>
+</table>
+<p>The four-week route is an introduction, not a compressed replacement for the six-month programme.</p>
+<h2 id="before-week-one">Before week one</h2>
+<p>Prepare an isolated learning environment before running security tools:</p>
+<ol>
+<li>Read the <a href="../labs/">Labs</a> rules and choose a local or purpose-built training target.</li>
+<li>Create separate folders for notes, captures, screenshots, command output, and reports.</li>
+<li>Record the systems that are in scope, the allowed hours, and any prohibited actions.</li>
+<li>Take a virtual-machine snapshot before exercises that change a target.</li>
+<li>Learn how to stop the lab, restore it, and confirm that it cannot reach unrelated networks.</li>
+<li>Open the <a href="../study-guide/">Study Guide</a> and copy its session and evidence templates.</li>
+</ol>
+<p>Use documentation address ranges such as <code>192.0.2.0/24</code>, <code>198.51.100.0/24</code>, and <code>203.0.113.0/24</code> in written examples. Replace them only with the address of an authorised lab target when practising.</p>
+<h2 id="the-weekly-learning-loop">The weekly learning loop</h2>
+<p>Each week follows the same five-part loop:</p>
+<ol>
+<li><strong>Understand</strong> -- explain the concept in your own words.</li>
+<li><strong>Observe</strong> -- inspect a real request, packet, process, log, or directory object.</li>
+<li><strong>Practise</strong> -- complete a bounded exercise inside the lab.</li>
+<li><strong>Prove</strong> -- save commands, output, screenshots, and timestamps that support the result.</li>
+<li><strong>Improve</strong> -- describe the defensive control and one way to verify the fix.</li>
+</ol>
+<p>A week is complete only when its deliverable exists. Reading every page without producing evidence does not complete the week.</p>
+<h2 id="four-week-starter">Four-week starter</h2>
+<p>This starter gives a new student a safe view of the whole workflow before committing to the deeper programme.</p>
+<h3 id="week-1-safety-networking-and-a-lab-map">Week 1: Safety, networking, and a lab map</h3>
+<ul>
+<li>Read <a href="../networking/">Networking</a>, then identify addresses, routes, DNS, and listening services in the lab.</li>
+<li>Learn the difference between a host, service, port, protocol, and application.</li>
+<li>Draw a simple diagram showing the learner machine, target, gateway, and allowed network boundary.</li>
+<li>Write a one-paragraph scope statement and a stop condition.</li>
+</ul>
+<p><strong>Deliverable:</strong> <code>scope.md</code> plus a labelled network diagram and a table of known lab assets.</p>
+<h3 id="week-2-linux-observation-and-evidence">Week 2: Linux observation and evidence</h3>
+<ul>
+<li>Work through <a href="../linux/">Linux</a>.</li>
+<li>Navigate the filesystem, inspect permissions, identify running services, and read logs without changing them.</li>
+<li>Build a small command notebook: command, purpose, expected output, and one common mistake.</li>
+<li>Practise saving terminal output to a timestamped evidence file.</li>
+</ul>
+<p><strong>Deliverable:</strong> a ten-command Linux reference and an annotated service inventory from the learner VM.</p>
+<h3 id="week-3-follow-a-web-request">Week 3: Follow a web request</h3>
+<ul>
+<li>Read <a href="../web-security/">Web Security</a> and <a href="../api-security/">API Security</a>.</li>
+<li>Capture one normal request to an intentionally vulnerable local application.</li>
+<li>Label its method, path, headers, cookies or token, body, status code, and response type.</li>
+<li>Write down where authentication, authorization, validation, and logging should happen.</li>
+</ul>
+<p><strong>Deliverable:</strong> one redacted request/response pair with a trust-boundary explanation.</p>
+<h3 id="week-4-mini-assessment-and-report">Week 4: Mini assessment and report</h3>
+<ul>
+<li>Follow the workflow in <a href="../penetration-testing/">Penetration Testing</a>.</li>
+<li>Use the <a href="../tools/">Tools</a> pages to inventory only the approved lab target.</li>
+<li>Validate one low-risk observation, explain its impact, and propose a fix.</li>
+<li>Use <a href="../cheatsheets/">Cheatsheets</a> for recall, not as a substitute for understanding.</li>
+</ul>
+<p><strong>Deliverable:</strong> a two-page report containing scope, method, evidence, one finding, remediation, limitations, and a retest plan.</p>
+<h2 id="six-month-programme">Six-month programme</h2>
+<h3 id="phase-1-network-foundations-weeks-1-5">Phase 1: Network foundations (weeks 1-5)</h3>
+<p>Start at <a href="../networking/">Networking</a>. The aim is to understand what normal traffic should look like before interpreting security-tool output.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Week</th>
+<th>Focus</th>
+<th>Guided practice</th>
+<th>Weekly deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Ethics, scope, lab isolation, and evidence</td>
+<td>Define an authorised boundary; verify snapshots and network isolation; rehearse a stop condition</td>
+<td>Signed-off scope sheet, rules of engagement, and lab asset register</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>OSI/TCP-IP models and encapsulation</td>
+<td>Trace a browser request from application data to frames and back; label source and destination at each layer</td>
+<td>One-page annotated traffic journey</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>IPv4, IPv6, CIDR, and subnetting</td>
+<td>Calculate network, broadcast, usable range, and host count for sample networks; verify with local tools</td>
+<td>Completed subnet worksheet with explanations</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>ARP, routing, NAT, DNS, DHCP, and common services</td>
+<td>Inspect the local route table and DNS resolution; compare TCP and UDP exchanges</td>
+<td>Service-to-protocol matrix and a labelled network map</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Packet capture and traffic baselining</td>
+<td>Capture an authorised DNS lookup and TCP/TLS connection; apply display filters; distinguish observation from inference</td>
+<td>Redacted packet capture plus a five-point baseline</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Phase gate:</strong> Given an unfamiliar packet or connection table, explain who is communicating, over which protocol, and what remains unknown.</p>
+<h3 id="phase-2-linux-operations-weeks-6-9">Phase 2: Linux operations (weeks 6-9)</h3>
+<p>Use <a href="../linux/">Linux</a> to build the operating-system fluency required for both testing and remediation.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Week</th>
+<th>Focus</th>
+<th>Guided practice</th>
+<th>Weekly deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Shell, filesystem, paths, streams, and text processing</td>
+<td>Navigate without a graphical file manager; search files; combine safe read-only commands with pipes</td>
+<td>Command journal with input, output, and error cases</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Users, groups, ownership, and permissions</td>
+<td>Explain effective access for several files; compare numeric and symbolic modes; inspect <code>sudo</code> policy safely</td>
+<td>Permission review table with least-privilege recommendations</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Processes, services, packages, and logs</td>
+<td>Map a listening port to a process and service; inspect recent service logs; identify startup behaviour</td>
+<td>Annotated service inventory and troubleshooting timeline</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Networking, SSH, and Bash automation</td>
+<td>Inspect interfaces and sockets; use SSH keys in the lab; write a script that inventories the local host without changing it</td>
+<td>Commented inventory script, sample output, and limitations</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Phase gate:</strong> Start with an observed port, identify its process and configuration, find relevant logs, and explain how permissions affect it.</p>
+<h3 id="phase-3-assessment-method-and-tools-weeks-10-13">Phase 3: Assessment method and tools (weeks 10-13)</h3>
+<p>Move through <a href="../penetration-testing/">Penetration Testing</a> and use <a href="../tools/">Tools</a> only where a question requires a tool.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Week</th>
+<th>Focus</th>
+<th>Guided practice</th>
+<th>Weekly deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Scoping, rules of engagement, threat modelling, and test planning</td>
+<td>Turn a fictional client brief into in-scope assets, exclusions, assumptions, contacts, and stop conditions</td>
+<td>Assessment plan and risk-aware test matrix</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>Passive reconnaissance and asset hypotheses</td>
+<td>Collect only information intentionally exposed by the lab; separate fact, hypothesis, and unknown</td>
+<td>Source log and evidence-backed asset map</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>Host, port, service, and application enumeration</td>
+<td>Compare tool output with manual protocol checks; record scan settings and timestamps</td>
+<td>Reproducible enumeration workbook</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>Vulnerability analysis, safe validation, and evidence quality</td>
+<td>Triage findings; eliminate one false positive; validate one issue with the least intrusive method</td>
+<td>Finding draft with evidence chain and remediation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Phase gate:</strong> Another student can repeat your authorised test from the notes and reach the same conclusion without guessing.</p>
+<h3 id="phase-4-web-application-security-weeks-14-18">Phase 4: Web application security (weeks 14-18)</h3>
+<p>Study <a href="../web-security/">Web Security</a> with a deliberately vulnerable local application or an approved web academy.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Week</th>
+<th>Focus</th>
+<th>Guided practice</th>
+<th>Weekly deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">14</td>
+<td>HTTP, browsers, proxies, state, and trust boundaries</td>
+<td>Intercept a normal workflow; map requests to application features; identify client- and server-controlled data</td>
+<td>Request map and application attack-surface inventory</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>Identity, authentication, sessions, and account recovery</td>
+<td>Compare anonymous and authenticated behaviour; inspect cookie attributes; document session lifecycle</td>
+<td>Authentication flow diagram and test checklist</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>Authorization and access control</td>
+<td>Build a user-role-resource matrix; test only lab accounts; distinguish horizontal and vertical access</td>
+<td>Access-control matrix and one evidence-backed observation</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td>Input handling, injection, and output encoding</td>
+<td>Trace controlled input to its sink using harmless markers; compare server validation with client validation</td>
+<td>Input-to-sink table and defensive control notes</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td>Browser-side and server-side weaknesses</td>
+<td>Study XSS, CSRF, SSRF, uploads, and path handling in guided labs; focus on root cause and fix verification</td>
+<td>Two finding write-ups with safe reproduction and retest steps</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Phase gate:</strong> For a web feature, identify assets, actors, entry points, trust boundaries, likely failure modes, and suitable tests before opening a scanner.</p>
+<h3 id="phase-5-api-security-weeks-19-21">Phase 5: API security (weeks 19-21)</h3>
+<p>Use <a href="../api-security/">API Security</a> to apply web fundamentals to data- and action-oriented interfaces.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Week</th>
+<th>Focus</th>
+<th>Guided practice</th>
+<th>Weekly deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">19</td>
+<td>API styles, schemas, inventory, and data classification</td>
+<td>Build an endpoint inventory from approved documentation and observed traffic; label sensitive fields</td>
+<td>Endpoint-method-role-data matrix</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td>API authentication, tokens, and object/function authorization</td>
+<td>Inspect token lifecycle without exposing secrets; compare object access across two lab roles</td>
+<td>Token-handling review and authorization test table</td>
+</tr>
+<tr>
+<td style="text-align: right;">21</td>
+<td>Validation, mass assignment, rate limits, and business logic</td>
+<td>Test boundary conditions with small controlled inputs; reason about workflow abuse and resource consumption</td>
+<td>API test collection and risk-ranked findings summary</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Phase gate:</strong> Explain the difference between authentication, object-level authorization, function-level authorization, and property-level authorization using one lab workflow.</p>
+<h3 id="phase-6-active-directory-weeks-22-24">Phase 6: Active Directory (weeks 22-24)</h3>
+<p>Work only in an isolated domain created for training. Start with <a href="../active-directory/">Active Directory</a>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Week</th>
+<th>Focus</th>
+<th>Guided practice</th>
+<th>Weekly deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">22</td>
+<td>Forests, domains, controllers, objects, groups, and DNS</td>
+<td>Diagram a small lab domain; trace where identity, policy, and name resolution live</td>
+<td>Domain architecture diagram and object inventory</td>
+</tr>
+<tr>
+<td style="text-align: right;">23</td>
+<td>Kerberos, NTLM, LDAP, SMB, and Group Policy</td>
+<td>Trace a normal domain sign-in; inspect approved directory attributes and applied policy; map protocol purpose</td>
+<td>Authentication sequence and protocol reference</td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td>Delegation, permissions, attack paths, hardening, and detection</td>
+<td>Review a deliberately misconfigured lab path; identify preventive and detective controls; avoid real credentials</td>
+<td>Attack-path narrative with remediation and detection ideas</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Phase gate:</strong> Explain an identity path from user to resource, including authentication, authorization, inherited permissions, relevant logs, and the least disruptive fix.</p>
+<h3 id="phase-7-capstone-and-reporting-weeks-25-26">Phase 7: Capstone and reporting (weeks 25-26)</h3>
+<p>Return to <a href="../labs/">Labs</a>, combine the methods, and treat communication as part of the technical work.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Week</th>
+<th>Focus</th>
+<th>Guided practice</th>
+<th>Weekly deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">25</td>
+<td>Integrated assessment</td>
+<td>Plan and perform a bounded assessment of a fresh authorised target; maintain a live activity log; stop at the agreed limit</td>
+<td>Complete evidence pack, asset map, and draft findings register</td>
+</tr>
+<tr>
+<td style="text-align: right;">26</td>
+<td>Analysis, reporting, remediation, and retest</td>
+<td>Remove unsupported claims; rank risk in context; write executive and technical sections; peer-review and retest</td>
+<td>Final report, remediation tracker, and personal skills retrospective</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Programme gate:</strong> A reviewer can distinguish verified facts from hypotheses, reproduce each finding, understand the business impact, and verify the proposed fix.</p>
+<h2 id="assessments-without-answer-memorisation">Assessments without answer memorisation</h2>
+<p>At the end of every phase, choose a new example rather than replaying the exact walkthrough. Assess yourself in four dimensions:</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Beginner evidence</th>
+<th>Ready-to-progress evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explain</td>
+<td>Repeat a definition</td>
+<td>Explain the concept with a new example and a limitation</td>
+</tr>
+<tr>
+<td>Observe</td>
+<td>Run a command</td>
+<td>Select the right source of evidence and interpret it</td>
+</tr>
+<tr>
+<td>Apply</td>
+<td>Follow copied steps</td>
+<td>Adapt the method safely to a changed lab</td>
+</tr>
+<tr>
+<td>Communicate</td>
+<td>Save raw output</td>
+<td>Write a concise, reproducible conclusion and remediation</td>
+</tr>
+</tbody>
+</table>
+<p>If two dimensions remain at beginner level, repeat targeted exercises before moving on. The calendar is a guide; evidence decides progress.</p>
+<h2 id="portfolio-safe-outputs">Portfolio-safe outputs</h2>
+<p>Useful public artefacts include a generic network diagram, a sanitised report template, a harmless automation script, a methodology checklist, or a reflection on a purpose-built lab. Before publishing:</p>
+<ul>
+<li>remove names, tokens, cookies, keys, internal addresses, and unique identifiers;</li>
+<li>do not publish live-target steps, client evidence, or platform-prohibited solutions;</li>
+<li>separate what you observed from what the training material told you;</li>
+<li>credit external references and images;</li>
+<li>explain both the weakness and the defensive improvement.</li>
+</ul>
+<h2 id="continue-from-here">Continue from here</h2>
+<ul>
+<li>Use the <a href="../study-guide/">Study Guide</a> to plan sessions and judge evidence.</li>
+<li>Look up unfamiliar terms in the <a href="../glossary/">Glossary</a>.</li>
+<li>Keep <a href="../cheatsheets/">Cheatsheets</a> nearby during practice.</li>
+<li>Return to <a href="../labs/">Labs</a> whenever a lesson calls for hands-on work.</li>
+</ul>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../study-guide/">Study guide</a><a href="../resources/">Resources</a><a href="../visitor-counter/">Visits</a><a href="../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="..">Chirag Menariya <small>.</small></a><a href="../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../study-guide/">Study Guide <small>study-guide/</small></a><a href="../glossary/">Glossary <small>glossary/</small></a><a href="../resources/">Official Resources <small>resources/</small></a><a href="../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../portfolio/">Portfolio <small>portfolio/</small></a><a href="../assessments/">Assessments <small>assessments/</small></a><a href="../about/">About <small>about/</small></a><a href="./">Path <small>learning-path/</small></a><a href="../networking/">Networking <small>networking/</small></a><a href="../networking/fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../networking/addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../networking/protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../networking/packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../linux/">Linux <small>linux/</small></a><a href="../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../web-security/">Web Security <small>web-security/</small></a><a href="../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../api-security/">API Security <small>api-security/</small></a><a href="../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../active-directory/">Active Directory <small>active-directory/</small></a><a href="../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../tools/">Tools <small>tools/</small></a><a href="../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../labs/">Labs <small>labs/</small></a><a href="../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

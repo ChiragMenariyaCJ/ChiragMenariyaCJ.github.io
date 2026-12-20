@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>Linux · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/cheatsheets/linux/">
+<link rel="stylesheet" href="../../stylesheets/security.css">
+<script defer src="../../javascripts/security.js"></script>
+<script defer src="../../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="../.."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href="../.." >Home</a>
+
+<a href="../../portfolio/" >Projects</a>
+
+<a href="../../assessments/" >Case study</a>
+
+<a href="../../about/" >Experience</a>
+
+<a href="../../labs/dashboard/" >Labs</a>
+
+<a href="../../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../../knowledge/">All topics</a>
+<a href="../../learning-path/">Learning path</a>
+<a href="../../labs/dashboard/">Lab dashboard</a>
+<a href="../../glossary/">Glossary</a>
+
+<details><summary>Cheatsheets</summary>
+<a href="../">Overview</a><a href="./">Linux</a><a href="../networking/">Networking</a><a href="../http/">HTTP</a><a href="../windows-powershell/">Windows &amp; PowerShell</a>
+</details>
+
+
+<small>On this page</small>
+
+<a href="#identity-and-system">Identity and system</a>
+
+<a href="#files-and-paths">Files and paths</a>
+
+<a href="#text-and-logs">Text and logs</a>
+
+<a href="#permissions">Permissions</a>
+
+<a href="#processes-and-services">Processes and services</a>
+
+<a href="#network">Network</a>
+
+<a href="#packages">Packages</a>
+
+<a href="#bash-safety-reminders">Bash safety reminders</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="../..">cj@portfolio</a> <span>~/cheatsheets/linux</span></div><h1 id="linux-command-reference">Linux command reference</h1>
+<p>Use this after completing the <a href="../../linux/">Linux track</a>. Read-only inspection is grouped separately from changes so you can choose deliberately.</p>
+<h2 id="identity-and-system">Identity and system</h2>
+<div class="highlight"><pre><span></span><code>id<span class="w">                                  </span><span class="c1"># current identity and groups</span>
+whoami<span class="w">                              </span><span class="c1"># effective username</span>
+hostnamectl<span class="w">                         </span><span class="c1"># host and OS summary (systemd)</span>
+uname<span class="w"> </span>-a<span class="w">                            </span><span class="c1"># kernel/system information</span>
+date<span class="w"> </span>--iso-8601<span class="o">=</span>seconds<span class="w">             </span><span class="c1"># timestamp with offset</span>
+uptime<span class="w">                              </span><span class="c1"># uptime and load averages</span>
+</code></pre></div>
+<h2 id="files-and-paths">Files and paths</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">pwd</span>
+ls<span class="w"> </span>-la<span class="w"> </span>--<span class="w"> </span>/path
+stat<span class="w"> </span>--<span class="w"> </span>/path/file
+file<span class="w"> </span>--<span class="w"> </span>/path/file
+readlink<span class="w"> </span>-f<span class="w"> </span>--<span class="w"> </span>/path/link
+find<span class="w"> </span>/path<span class="w"> </span>-xdev<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s1">'*.conf'</span><span class="w"> </span>-print
+du<span class="w"> </span>-sh<span class="w"> </span>--<span class="w"> </span>/path
+df<span class="w"> </span>-hT
+sha256sum<span class="w"> </span>--<span class="w"> </span>file
+</code></pre></div>
+<h2 id="text-and-logs">Text and logs</h2>
+<div class="highlight"><pre><span></span><code>less<span class="w"> </span>--<span class="w"> </span>file
+head<span class="w"> </span>-n<span class="w"> </span><span class="m">20</span><span class="w"> </span>--<span class="w"> </span>file
+tail<span class="w"> </span>-n<span class="w"> </span><span class="m">50</span><span class="w"> </span>--<span class="w"> </span>file
+grep<span class="w"> </span>-nF<span class="w"> </span>--<span class="w"> </span><span class="s1">'literal text'</span><span class="w"> </span>file
+grep<span class="w"> </span>-nE<span class="w"> </span>--<span class="w"> </span><span class="s1">'regex'</span><span class="w"> </span>file
+cut<span class="w"> </span>-d:<span class="w"> </span>-f1<span class="w"> </span>/etc/passwd
+sort<span class="w"> </span>file<span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq<span class="w"> </span>-c<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-nr
+awk<span class="w"> </span><span class="s1">'{print $1}'</span><span class="w"> </span>file
+sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'10,20p'</span><span class="w"> </span>file
+journalctl<span class="w"> </span>-u<span class="w"> </span>service<span class="w"> </span>--since<span class="w"> </span><span class="s1">'-1 hour'</span>
+</code></pre></div>
+<h2 id="permissions">Permissions</h2>
+<div class="highlight"><pre><span></span><code>namei<span class="w"> </span>-l<span class="w"> </span>--<span class="w"> </span>/full/path/file<span class="w">          </span><span class="c1"># permissions at every path component</span>
+stat<span class="w"> </span>-c<span class="w"> </span><span class="s1">'%A %a %U %G %n'</span><span class="w"> </span>--<span class="w"> </span>file
+getfacl<span class="w"> </span>--<span class="w"> </span>file
+<span class="nb">umask</span><span class="w"> </span>-S
+sudo<span class="w"> </span>-l
+getcap<span class="w"> </span>--<span class="w"> </span>/path/binary
+</code></pre></div>
+<p>Changes (use in a disposable lab and verify):</p>
+<div class="highlight"><pre><span></span><code>chmod<span class="w"> </span><span class="nv">u</span><span class="o">=</span>rw,g<span class="o">=</span>r,o<span class="o">=</span><span class="w"> </span>--<span class="w"> </span>file
+chown<span class="w"> </span>user:group<span class="w"> </span>--<span class="w"> </span>file
+setfacl<span class="w"> </span>-m<span class="w"> </span>u:reviewer:r--<span class="w"> </span>--<span class="w"> </span>file
+setfacl<span class="w"> </span>-x<span class="w"> </span>u:reviewer<span class="w"> </span>--<span class="w"> </span>file
+</code></pre></div>
+<h2 id="processes-and-services">Processes and services</h2>
+<div class="highlight"><pre><span></span><code>ps<span class="w"> </span>-eo<span class="w"> </span>user,pid,ppid,lstart,cmd<span class="w"> </span>--forest
+pgrep<span class="w"> </span>-a<span class="w"> </span>process-name
+pstree<span class="w"> </span>-ap
+systemctl<span class="w"> </span>--no-pager<span class="w"> </span>--full<span class="w"> </span>status<span class="w"> </span>service
+systemctl<span class="w"> </span>cat<span class="w"> </span>service
+systemctl<span class="w"> </span>is-enabled<span class="w"> </span>service
+journalctl<span class="w"> </span>-u<span class="w"> </span>service<span class="w"> </span>--since<span class="w"> </span>today
+</code></pre></div>
+<p>Lab service changes:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>service
+sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>service
+sudo<span class="w"> </span>systemctl<span class="w"> </span>disable<span class="w"> </span>--now<span class="w"> </span>service
+</code></pre></div>
+<h2 id="network">Network</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-brief<span class="w"> </span>address
+ip<span class="w"> </span>route
+ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">192</span>.0.2.10
+ip<span class="w"> </span>neighbour
+ss<span class="w"> </span>-lntup
+ss<span class="w"> </span>-ntp
+resolvectl<span class="w"> </span>status
+dig<span class="w"> </span>example.com<span class="w"> </span>A
+curl<span class="w"> </span>-vI<span class="w"> </span>https://example.com/
+</code></pre></div>
+<h2 id="packages">Packages</h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Debian/Ubuntu</label><label for="__tabbed_1_2">Fedora/RHEL</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>dpkg<span class="w"> </span>-S<span class="w"> </span>/path/file
+dpkg<span class="w"> </span>-l
+apt-cache<span class="w"> </span>policy<span class="w"> </span>package
+apt<span class="w"> </span>list<span class="w"> </span>--upgradable
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>rpm<span class="w"> </span>-qf<span class="w"> </span>/path/file
+rpm<span class="w"> </span>-qa
+dnf<span class="w"> </span>info<span class="w"> </span>installed<span class="w"> </span>package
+dnf<span class="w"> </span>check-update
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="bash-safety-reminders">Bash safety reminders</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">set</span><span class="w"> </span>-Eeuo<span class="w"> </span>pipefail
+<span class="nb">printf</span><span class="w"> </span><span class="s1">'%s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$variable</span><span class="s2">"</span>
+<span class="nb">command</span><span class="w"> </span>--<span class="w"> </span><span class="s2">"</span><span class="nv">$possibly_unusual_filename</span><span class="s2">"</span>
+<span class="nv">temporary_directory</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span>
+</code></pre></div>
+<ul>
+<li>Quote variable expansions.</li>
+<li>Prefer arrays to command strings; avoid <code>eval</code>.</li>
+<li>Inspect a list before applying a bulk change.</li>
+<li>Never recursively delete an unchecked or empty path.</li>
+<li>Preserve and hash original evidence before transforming it.</li>
+</ul>
+<p>Return to <a href="../">Cheatsheets</a> or study <a href="../../linux/bash-automation/">Bash automation</a>.</p>
+
+<div class="pager">
+<a href="../">← Overview</a>
+<a href="../networking/">Networking →</a>
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../../study-guide/">Study guide</a><a href="../../resources/">Resources</a><a href="../../visitor-counter/">Visits</a><a href="../../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="../..">Chirag Menariya <small>.</small></a><a href="../../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../../study-guide/">Study Guide <small>study-guide/</small></a><a href="../../glossary/">Glossary <small>glossary/</small></a><a href="../../resources/">Official Resources <small>resources/</small></a><a href="../../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../../portfolio/">Portfolio <small>portfolio/</small></a><a href="../../assessments/">Assessments <small>assessments/</small></a><a href="../../about/">About <small>about/</small></a><a href="../../learning-path/">Path <small>learning-path/</small></a><a href="../../networking/">Networking <small>networking/</small></a><a href="../../networking/fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../../networking/addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../../networking/protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../../networking/packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../../linux/">Linux <small>linux/</small></a><a href="../../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../../web-security/">Web Security <small>web-security/</small></a><a href="../../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../../api-security/">API Security <small>api-security/</small></a><a href="../../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../../active-directory/">Active Directory <small>active-directory/</small></a><a href="../../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../../tools/">Tools <small>tools/</small></a><a href="../../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../">Cheatsheets <small>cheatsheets/</small></a><a href="./">Linux <small>cheatsheets/linux/</small></a><a href="../networking/">Networking <small>cheatsheets/networking/</small></a><a href="../http/">HTTP <small>cheatsheets/http/</small></a><a href="../windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../../labs/">Labs <small>labs/</small></a><a href="../../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

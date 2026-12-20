@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>Validation &amp; Reporting · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/penetration-testing/validation-reporting/">
+<link rel="stylesheet" href="../../stylesheets/security.css">
+<script defer src="../../javascripts/security.js"></script>
+<script defer src="../../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="../.."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href="../.." >Home</a>
+
+<a href="../../portfolio/" >Projects</a>
+
+<a href="../../assessments/" >Case study</a>
+
+<a href="../../about/" >Experience</a>
+
+<a href="../../labs/dashboard/" >Labs</a>
+
+<a href="../../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../../knowledge/">All topics</a>
+<a href="../../learning-path/">Learning path</a>
+<a href="../../labs/dashboard/">Lab dashboard</a>
+<a href="../../glossary/">Glossary</a>
+
+<details><summary>Penetration Testing</summary>
+<a href="../">Overview</a><a href="../methodology/">Methodology &amp; Rules of Engagement</a><a href="../reconnaissance-enumeration/">Reconnaissance &amp; Enumeration</a><a href="./">Validation &amp; Reporting</a>
+</details>
+
+
+<small>On this page</small>
+
+<a href="#learning-objectives">Learning objectives</a>
+
+<a href="#1-define-the-claim-before-testing">1. Define the claim before testing</a>
+
+<a href="#2-choose-the-least-harmful-proof">2. Choose the least harmful proof</a>
+
+<a href="#3-validate-in-layers">3. Validate in layers</a>
+
+<a href="#4-handle-negative-and-uncertain-results">4. Handle negative and uncertain results</a>
+
+<a href="#5-rate-risk-transparently">5. Rate risk transparently</a>
+
+<a href="#6-write-a-finding">6. Write a finding</a>
+
+<a href="#7-write-the-report-around-audiences">7. Write the report around audiences</a>
+
+<a href="#8-retest-remediation">8. Retest remediation</a>
+
+<a href="#practical-exercise-produce-one-complete-finding">Practical exercise: produce one complete finding</a>
+
+<a href="#knowledge-check">Knowledge check</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="../..">cj@portfolio</a> <span>~/penetration-testing/validation-reporting</span></div><h1 id="validation-and-reporting">Validation and Reporting</h1>
+<p>Validation determines whether an observation is real, reproducible, and meaningful. Reporting turns that evidence into a decision: what must be fixed, why it matters, and how the organisation can confirm the fix.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul>
+<li>design a minimal and reversible proof;</li>
+<li>separate prerequisites, behaviour, and impact;</li>
+<li>classify false positives and environmental limitations;</li>
+<li>rate risk transparently;</li>
+<li>write reproducible findings and verify remediation.</li>
+</ul>
+<h2 id="1-define-the-claim-before-testing">1. Define the claim before testing</h2>
+<p>A testable claim contains four parts:</p>
+<div class="highlight"><pre><span></span><code>Given [preconditions and identity],
+when [a specific action occurs],
+the system [observed behaviour],
+which permits [bounded security impact].
+</code></pre></div>
+<p>Example for a two-user training application:</p>
+<div class="highlight"><pre><span></span><code>Given learner A is signed in,
+when A requests learner B's synthetic profile identifier,
+the API returns B's canary nickname,
+which demonstrates missing object ownership enforcement.
+</code></pre></div>
+<p>This is stronger than "the app has IDOR" because the evidence, boundary, and impact are explicit.</p>
+<h2 id="2-choose-the-least-harmful-proof">2. Choose the least harmful proof</h2>
+<p>Before performing a validation step, ask:</p>
+<ol>
+<li>Can configuration, code review, or logs answer the question without exploitation?</li>
+<li>Can a synthetic account or canary object demonstrate the boundary?</li>
+<li>Can the action be read-only?</li>
+<li>Can the request be limited to one object and one attempt?</li>
+<li>Is there a clean rollback?</li>
+<li>Does the rules-of-engagement document permit it?</li>
+</ol>
+<p>Write the stop point in advance. "Stop after one cross-account canary value is returned" is much safer than "see how much data is accessible."</p>
+<h2 id="3-validate-in-layers">3. Validate in layers</h2>
+<h3 id="layer-1-prerequisite">Layer 1: prerequisite</h3>
+<p>Confirm the component and condition exist. Examples: a route is reachable, a role can make the request, or a configuration value is active.</p>
+<h3 id="layer-2-control-behaviour">Layer 2: control behaviour</h3>
+<p>Compare expected and observed decisions. Use paired tests:</p>
+<ul>
+<li>permitted identity versus non-permitted identity;</li>
+<li>valid object versus another account's synthetic object;</li>
+<li>intended method versus unsupported method;</li>
+<li>normal input versus a harmless boundary case.</li>
+</ul>
+<h3 id="layer-3-security-impact">Layer 3: security impact</h3>
+<p>Show the smallest consequence needed to establish confidentiality, integrity, or availability impact. Do not automatically escalate to persistence, broad collection, or lateral movement.</p>
+<h3 id="layer-4-root-cause">Layer 4: root cause</h3>
+<p>Where access permits, correlate the result with code, configuration, logs, or architecture. Root cause makes remediation precise and reduces recurrence.</p>
+<h2 id="4-handle-negative-and-uncertain-results">4. Handle negative and uncertain results</h2>
+<p>A failed proof does not necessarily mean the system is secure. Record limitations:</p>
+<ul>
+<li>required role or state was unavailable;</li>
+<li>a protective gateway masked application behaviour;</li>
+<li>environment differed from production;</li>
+<li>time or safety limits prevented a test;</li>
+<li>evidence was inconsistent or could not be repeated.</li>
+</ul>
+<p>Use clear states:</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verified</td>
+<td>Reproduced with direct evidence and bounded impact</td>
+</tr>
+<tr>
+<td>Not reproduced</td>
+<td>Tested as planned but expected weakness was not observed</td>
+</tr>
+<tr>
+<td>Inconclusive</td>
+<td>Evidence or preconditions were insufficient</td>
+</tr>
+<tr>
+<td>Informational</td>
+<td>Useful hardening or inventory observation without demonstrated impact</td>
+</tr>
+<tr>
+<td>Out of scope</td>
+<td>Not assessed because asset or technique was not authorised</td>
+</tr>
+</tbody>
+</table>
+<p>Never turn "not tested" into "secure."</p>
+<h2 id="5-rate-risk-transparently">5. Rate risk transparently</h2>
+<p>Risk is context, not just a scanner score. Explain likelihood factors (access, exposure, complexity, reliability, and detection) and impact factors (data, privilege, affected users, operations, and realistic chaining). State assumptions instead of hiding them inside a numeric score.</p>
+<h2 id="6-write-a-finding">6. Write a finding</h2>
+<p>A useful finding contains:</p>
+<ol>
+<li><strong>Title:</strong> behaviour plus affected component.</li>
+<li><strong>Severity and confidence:</strong> rating with a short rationale.</li>
+<li><strong>Affected assets:</strong> exact environment, route, service, or role.</li>
+<li><strong>Summary:</strong> control failure and bounded consequence.</li>
+<li><strong>Preconditions:</strong> access, identity, configuration, and state.</li>
+<li><strong>Reproduction:</strong> minimal numbered steps with redacted evidence.</li>
+<li><strong>Observed versus expected:</strong> the failed security decision.</li>
+<li><strong>Impact:</strong> realistic scenario, not maximum imagination.</li>
+<li><strong>Root cause:</strong> where known, distinguish from symptom.</li>
+<li><strong>Remediation:</strong> specific change, owner, and verification idea.</li>
+<li><strong>References:</strong> internal standard or authoritative external guidance.</li>
+</ol>
+<h3 id="example-structure">Example structure</h3>
+<div class="highlight"><pre><span></span><code><span class="gu">## Cross-account access to synthetic profile names</span>
+
+Severity: Medium | Confidence: Confirmed
+
+Learner accounts can read the display name of another learner's lab profile
+because the object lookup verifies authentication but not ownership.
+
+Affected route: GET /api/profiles/{profile_id}
+Required role: learner
+
+Expected: the API returns 403 or a non-revealing 404 for another learner's ID.
+Observed: it returns 200 with the other account's canary display name.
+
+Remediation: enforce object-level authorisation in the service layer using the
+authenticated subject and object owner; add positive and negative integration tests.
+</code></pre></div>
+<p>Do not include working tokens, private records, or unnecessary payload detail in the report.</p>
+<h2 id="7-write-the-report-around-audiences">7. Write the report around audiences</h2>
+<ul>
+<li><strong>Executive summary:</strong> goal, scope, exposure, themes, priority actions, and limitations in plain language.</li>
+<li><strong>Technical findings:</strong> reproducible evidence, affected components, root cause, and repair guidance.</li>
+<li><strong>Appendices:</strong> methodology, scope, roles, inventory, evidence index, and unresolved limitations.</li>
+</ul>
+<p>Keep secrets and raw sensitive data in a protected evidence store, not the general report.</p>
+<h2 id="8-retest-remediation">8. Retest remediation</h2>
+<ol>
+<li>Confirm the intended fix and deployed version.</li>
+<li>Reproduce the original preconditions.</li>
+<li>Repeat the original negative test.</li>
+<li>Run a positive control to ensure legitimate behaviour still works.</li>
+<li>Check nearby roles, routes, methods, or object types for the same root cause.</li>
+<li>Record: resolved, partially resolved, not resolved, or unable to retest.</li>
+</ol>
+<h2 id="practical-exercise-produce-one-complete-finding">Practical exercise: produce one complete finding</h2>
+<p>Use a deliberately vulnerable local application with two synthetic users.</p>
+<ol>
+<li>Write the testable claim and one-object stop point.</li>
+<li>Capture a permitted request as a positive control.</li>
+<li>Capture a denied or vulnerable cross-account request.</li>
+<li>Redact secrets and unrelated data.</li>
+<li>Describe the failed control in plain language.</li>
+<li>Rate likelihood and impact with assumptions.</li>
+<li>Recommend a root-cause fix and two regression tests.</li>
+<li>Ask another learner to reproduce the result from your write-up.</li>
+</ol>
+<h3 id="quality-gate">Quality gate</h3>
+<p>The finding is ready only if every claim is supported, the steps use no hidden knowledge, the impact does not exceed what was proven, remediation addresses the control, and a retest can produce an unambiguous result.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol>
+<li>What distinguishes a prerequisite from impact?</li>
+<li>Why should a validation test have a pre-written stop point?</li>
+<li>When is a result inconclusive rather than not vulnerable?</li>
+<li>What makes remediation root-cause focused?</li>
+<li>Why does a retest need both negative and positive controls?</li>
+</ol>
+<p>Continue with the <a href="../../labs/guided-labs/">guided labs</a> or use the <a href="../../labs/report-template/">report template</a>.</p>
+
+<div class="pager">
+<a href="../reconnaissance-enumeration/">← Reconnaissance &amp; Enumeration</a>
+<a href="../../web-security/">Overview →</a>
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../../study-guide/">Study guide</a><a href="../../resources/">Resources</a><a href="../../visitor-counter/">Visits</a><a href="../../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="../..">Chirag Menariya <small>.</small></a><a href="../../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../../study-guide/">Study Guide <small>study-guide/</small></a><a href="../../glossary/">Glossary <small>glossary/</small></a><a href="../../resources/">Official Resources <small>resources/</small></a><a href="../../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../../portfolio/">Portfolio <small>portfolio/</small></a><a href="../../assessments/">Assessments <small>assessments/</small></a><a href="../../about/">About <small>about/</small></a><a href="../../learning-path/">Path <small>learning-path/</small></a><a href="../../networking/">Networking <small>networking/</small></a><a href="../../networking/fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../../networking/addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../../networking/protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../../networking/packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../../linux/">Linux <small>linux/</small></a><a href="../../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../">Penetration Testing <small>penetration-testing/</small></a><a href="../methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="./">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../../web-security/">Web Security <small>web-security/</small></a><a href="../../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../../api-security/">API Security <small>api-security/</small></a><a href="../../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../../active-directory/">Active Directory <small>active-directory/</small></a><a href="../../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../../tools/">Tools <small>tools/</small></a><a href="../../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../../labs/">Labs <small>labs/</small></a><a href="../../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

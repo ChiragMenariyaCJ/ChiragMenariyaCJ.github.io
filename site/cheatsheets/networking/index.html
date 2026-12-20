@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>Networking · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/cheatsheets/networking/">
+<link rel="stylesheet" href="../../stylesheets/security.css">
+<script defer src="../../javascripts/security.js"></script>
+<script defer src="../../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="../.."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href="../.." >Home</a>
+
+<a href="../../portfolio/" >Projects</a>
+
+<a href="../../assessments/" >Case study</a>
+
+<a href="../../about/" >Experience</a>
+
+<a href="../../labs/dashboard/" >Labs</a>
+
+<a href="../../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../../knowledge/">All topics</a>
+<a href="../../learning-path/">Learning path</a>
+<a href="../../labs/dashboard/">Lab dashboard</a>
+<a href="../../glossary/">Glossary</a>
+
+<details><summary>Cheatsheets</summary>
+<a href="../">Overview</a><a href="../linux/">Linux</a><a href="./">Networking</a><a href="../http/">HTTP</a><a href="../windows-powershell/">Windows &amp; PowerShell</a>
+</details>
+
+
+<small>On this page</small>
+
+<a href="#layers-and-units">Layers and units</a>
+
+<a href="#private-and-documentation-ranges">Private and documentation ranges</a>
+
+<a href="#cidr-quick-table">CIDR quick table</a>
+
+<a href="#common-ports">Common ports</a>
+
+<a href="#linux-inspection">Linux inspection</a>
+
+<a href="#windows-powershell-inspection">Windows PowerShell inspection</a>
+
+<a href="#tcpdump-capture-filters">tcpdump capture filters</a>
+
+<a href="#wireshark-display-filters">Wireshark display filters</a>
+
+<a href="#diagnostic-order">Diagnostic order</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="../..">cj@portfolio</a> <span>~/cheatsheets/networking</span></div><h1 id="networking-and-packet-reference">Networking and packet reference</h1>
+<p>Use this alongside the <a href="../../networking/">Networking track</a>.</p>
+<h2 id="layers-and-units">Layers and units</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Unit</th>
+<th>Address/identifier</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application</td>
+<td>data</td>
+<td>names, URLs, resource IDs</td>
+<td>HTTP, DNS, SSH</td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>TCP segment / UDP datagram</td>
+<td>port</td>
+<td>TCP, UDP</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>packet</td>
+<td>IPv4/IPv6 address</td>
+<td>IP, ICMP</td>
+</tr>
+<tr>
+<td>Data link</td>
+<td>frame</td>
+<td>MAC address</td>
+<td>Ethernet, Wi-Fi, ARP</td>
+</tr>
+</tbody>
+</table>
+<h2 id="private-and-documentation-ranges">Private and documentation ranges</h2>
+<table>
+<thead>
+<tr>
+<th>Range</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>10.0.0.0/8</code></td>
+<td>private IPv4</td>
+</tr>
+<tr>
+<td><code>172.16.0.0/12</code></td>
+<td>private IPv4</td>
+</tr>
+<tr>
+<td><code>192.168.0.0/16</code></td>
+<td>private IPv4</td>
+</tr>
+<tr>
+<td><code>127.0.0.0/8</code></td>
+<td>IPv4 loopback</td>
+</tr>
+<tr>
+<td><code>169.254.0.0/16</code></td>
+<td>IPv4 link-local</td>
+</tr>
+<tr>
+<td><code>192.0.2.0/24</code>, <code>198.51.100.0/24</code>, <code>203.0.113.0/24</code></td>
+<td>documentation</td>
+</tr>
+<tr>
+<td><code>::1/128</code></td>
+<td>IPv6 loopback</td>
+</tr>
+<tr>
+<td><code>fe80::/10</code></td>
+<td>IPv6 link-local</td>
+</tr>
+<tr>
+<td><code>2001:db8::/32</code></td>
+<td>IPv6 documentation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cidr-quick-table">CIDR quick table</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Prefix</th>
+<th>Mask</th>
+<th style="text-align: right;">Addresses</th>
+<th style="text-align: right;">Traditional hosts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><code>/24</code></td>
+<td><code>255.255.255.0</code></td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">254</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>/25</code></td>
+<td><code>255.255.255.128</code></td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">126</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>/26</code></td>
+<td><code>255.255.255.192</code></td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">62</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>/27</code></td>
+<td><code>255.255.255.224</code></td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>/28</code></td>
+<td><code>255.255.255.240</code></td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>/29</code></td>
+<td><code>255.255.255.248</code></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>/30</code></td>
+<td><code>255.255.255.252</code></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="common-ports">Common ports</h2>
+<p>Ports are conventions, not proof of service identity.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Port</th>
+<th>Transport</th>
+<th>Common service</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">22</td>
+<td>TCP</td>
+<td>SSH</td>
+</tr>
+<tr>
+<td style="text-align: right;">25</td>
+<td>TCP</td>
+<td>SMTP</td>
+</tr>
+<tr>
+<td style="text-align: right;">53</td>
+<td>TCP/UDP</td>
+<td>DNS</td>
+</tr>
+<tr>
+<td style="text-align: right;">67/68</td>
+<td>UDP</td>
+<td>DHCP server/client</td>
+</tr>
+<tr>
+<td style="text-align: right;">80</td>
+<td>TCP</td>
+<td>HTTP</td>
+</tr>
+<tr>
+<td style="text-align: right;">123</td>
+<td>UDP</td>
+<td>NTP</td>
+</tr>
+<tr>
+<td style="text-align: right;">389</td>
+<td>TCP/UDP</td>
+<td>LDAP</td>
+</tr>
+<tr>
+<td style="text-align: right;">443</td>
+<td>TCP/UDP</td>
+<td>HTTPS / HTTP/3</td>
+</tr>
+<tr>
+<td style="text-align: right;">445</td>
+<td>TCP</td>
+<td>SMB</td>
+</tr>
+<tr>
+<td style="text-align: right;">636</td>
+<td>TCP</td>
+<td>LDAP over TLS</td>
+</tr>
+<tr>
+<td style="text-align: right;">3389</td>
+<td>TCP/UDP</td>
+<td>RDP</td>
+</tr>
+</tbody>
+</table>
+<h2 id="linux-inspection">Linux inspection</h2>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-brief<span class="w"> </span>address
+ip<span class="w"> </span>route
+ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">198</span>.51.100.20
+ip<span class="w"> </span>neighbour
+ss<span class="w"> </span>-lntup
+dig<span class="w"> </span>example.com<span class="w"> </span>A
+curl<span class="w"> </span>-vI<span class="w"> </span>https://example.com/
+traceroute<span class="w"> </span><span class="m">192</span>.0.2.10
+</code></pre></div>
+<h2 id="windows-powershell-inspection">Windows PowerShell inspection</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">Get-NetIPConfiguration</span>
+<span class="nb">Get-NetRoute</span> <span class="n">-AddressFamily</span> <span class="n">IPv4</span>
+<span class="nb">Get-NetNeighbor</span>
+<span class="nb">Get-NetTCPConnection</span> <span class="n">-State</span> <span class="n">Listen</span>
+<span class="nb">Resolve-DnsName</span> <span class="n">example</span><span class="p">.</span><span class="n">com</span>
+<span class="nb">Test-NetConnection</span> <span class="n">192</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">2</span><span class="p">.</span><span class="n">10</span> <span class="n">-Port</span> <span class="n">443</span>
+</code></pre></div>
+<h2 id="tcpdump-capture-filters">tcpdump capture filters</h2>
+<div class="highlight"><pre><span></span><code>tcpdump<span class="w"> </span>-D
+tcpdump<span class="w"> </span>-i<span class="w"> </span>eth0<span class="w"> </span>-nn<span class="w"> </span><span class="s1">'host 192.0.2.10'</span>
+tcpdump<span class="w"> </span>-i<span class="w"> </span>eth0<span class="w"> </span>-nn<span class="w"> </span><span class="s1">'tcp port 443'</span>
+tcpdump<span class="w"> </span>-i<span class="w"> </span>eth0<span class="w"> </span>-s<span class="w"> </span><span class="m">0</span><span class="w"> </span>-w<span class="w"> </span>capture.pcap<span class="w"> </span><span class="s1">'net 192.0.2.0/24'</span>
+tcpdump<span class="w"> </span>-nn<span class="w"> </span>-r<span class="w"> </span>capture.pcap<span class="w"> </span><span class="s1">'port 53'</span>
+</code></pre></div>
+<h2 id="wireshark-display-filters">Wireshark display filters</h2>
+<div class="highlight"><pre><span></span><code>ip.addr == 192.0.2.10
+tcp.port == 443
+dns
+tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 0
+tcp.flags.reset == 1
+tcp.analysis.retransmission
+http.request
+tls.handshake
+</code></pre></div>
+<h2 id="diagnostic-order">Diagnostic order</h2>
+<ol>
+<li>Interface and address.</li>
+<li>Route and gateway.</li>
+<li>Neighbour resolution.</li>
+<li>DNS answer.</li>
+<li>TCP/UDP behaviour.</li>
+<li>TLS negotiation.</li>
+<li>Application response.</li>
+</ol>
+<p>Return to <a href="../">Cheatsheets</a> or study <a href="../../networking/packet-analysis/">Packet analysis</a>.</p>
+
+<div class="pager">
+<a href="../linux/">← Linux</a>
+<a href="../http/">HTTP →</a>
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../../study-guide/">Study guide</a><a href="../../resources/">Resources</a><a href="../../visitor-counter/">Visits</a><a href="../../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="../..">Chirag Menariya <small>.</small></a><a href="../../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../../study-guide/">Study Guide <small>study-guide/</small></a><a href="../../glossary/">Glossary <small>glossary/</small></a><a href="../../resources/">Official Resources <small>resources/</small></a><a href="../../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../../portfolio/">Portfolio <small>portfolio/</small></a><a href="../../assessments/">Assessments <small>assessments/</small></a><a href="../../about/">About <small>about/</small></a><a href="../../learning-path/">Path <small>learning-path/</small></a><a href="../../networking/">Networking <small>networking/</small></a><a href="../../networking/fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../../networking/addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../../networking/protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../../networking/packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../../linux/">Linux <small>linux/</small></a><a href="../../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../../web-security/">Web Security <small>web-security/</small></a><a href="../../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../../api-security/">API Security <small>api-security/</small></a><a href="../../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../../active-directory/">Active Directory <small>active-directory/</small></a><a href="../../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../../tools/">Tools <small>tools/</small></a><a href="../../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../">Cheatsheets <small>cheatsheets/</small></a><a href="../linux/">Linux <small>cheatsheets/linux/</small></a><a href="./">Networking <small>cheatsheets/networking/</small></a><a href="../http/">HTTP <small>cheatsheets/http/</small></a><a href="../windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../../labs/">Labs <small>labs/</small></a><a href="../../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

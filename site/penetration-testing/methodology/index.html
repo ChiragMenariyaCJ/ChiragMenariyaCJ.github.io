@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>Methodology &amp; Rules of Engagement · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/penetration-testing/methodology/">
+<link rel="stylesheet" href="../../stylesheets/security.css">
+<script defer src="../../javascripts/security.js"></script>
+<script defer src="../../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="../.."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href="../.." >Home</a>
+
+<a href="../../portfolio/" >Projects</a>
+
+<a href="../../assessments/" >Case study</a>
+
+<a href="../../about/" >Experience</a>
+
+<a href="../../labs/dashboard/" >Labs</a>
+
+<a href="../../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../../knowledge/">All topics</a>
+<a href="../../learning-path/">Learning path</a>
+<a href="../../labs/dashboard/">Lab dashboard</a>
+<a href="../../glossary/">Glossary</a>
+
+<details><summary>Penetration Testing</summary>
+<a href="../">Overview</a><a href="./">Methodology &amp; Rules of Engagement</a><a href="../reconnaissance-enumeration/">Reconnaissance &amp; Enumeration</a><a href="../validation-reporting/">Validation &amp; Reporting</a>
+</details>
+
+
+<small>On this page</small>
+
+<a href="#learning-objectives">Learning objectives</a>
+
+<a href="#1-translate-authorisation-into-boundaries">1. Translate authorisation into boundaries</a>
+
+<a href="#2-write-rules-of-engagement">2. Write rules of engagement</a>
+
+<a href="#3-model-the-environment">3. Model the environment</a>
+
+<a href="#4-build-a-test-plan">4. Build a test plan</a>
+
+<a href="#5-manage-evidence">5. Manage evidence</a>
+
+<a href="#6-track-decisions">6. Track decisions</a>
+
+<a href="#practical-exercise-write-a-mini-engagement-pack">Practical exercise: write a mini engagement pack</a>
+
+<a href="#common-mistakes">Common mistakes</a>
+
+<a href="#knowledge-check">Knowledge check</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="../..">cj@portfolio</a> <span>~/penetration-testing/methodology</span></div><h1 id="methodology-and-rules-of-engagement">Methodology and Rules of Engagement</h1>
+<p>A methodology prevents tools and curiosity from pulling an assessment outside its purpose. It makes the work repeatable, reviewable, and safer for everyone involved.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<p>After this module you should be able to:</p>
+<ul>
+<li>extract testable boundaries from an engagement scope;</li>
+<li>write useful rules of engagement;</li>
+<li>create stop conditions and an escalation path;</li>
+<li>plan evidence handling and cleanup;</li>
+<li>organise an assessment around assets, questions, and risk.</li>
+</ul>
+<h2 id="1-translate-authorisation-into-boundaries">1. Translate authorisation into boundaries</h2>
+<p>Written authorisation should identify the asset owner, tester, dates, targets, and permitted activity. Convert it into a working scope matrix before touching the environment.</p>
+<table>
+<thead>
+<tr>
+<th>Scope field</th>
+<th>Questions to resolve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assets</td>
+<td>Which hosts, domains, applications, tenants, APIs, and physical locations?</td>
+</tr>
+<tr>
+<td>Identities</td>
+<td>Which supplied accounts and roles? May new accounts be created?</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>Start/end time, time zone, maintenance windows, blackout periods?</td>
+</tr>
+<tr>
+<td>Techniques</td>
+<td>Are automated scans, social engineering, password testing, or denial-of-service excluded?</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>May records be viewed, downloaded, changed, or only proven with a canary?</td>
+</tr>
+<tr>
+<td>Third parties</td>
+<td>Which cloud, CDN, SaaS, or shared-hosting systems are not owned by the client?</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>Who is the operational contact and who owns incident escalation?</td>
+</tr>
+<tr>
+<td>Cleanup</td>
+<td>Which accounts, files, logs, or configuration changes must be removed?</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Treat ambiguity as out of scope</p>
+<p>If ownership or permission is unclear, pause that line of testing and ask the engagement contact. Do not infer permission from technical reachability.</p>
+</div>
+<h2 id="2-write-rules-of-engagement">2. Write rules of engagement</h2>
+<p>Rules of engagement turn the scope into operating instructions.</p>
+<h3 id="contacts-and-cadence">Contacts and cadence</h3>
+<ul>
+<li>named primary and backup contacts;</li>
+<li>normal check-in schedule;</li>
+<li>urgent communication channel;</li>
+<li>required notice before high-risk tests;</li>
+<li>reporting expectations for critical findings.</li>
+</ul>
+<h3 id="traffic-identification">Traffic identification</h3>
+<p>Document tester source addresses, user-agent conventions, test account names, and unique markers. This lets defenders distinguish authorised work from unrelated activity.</p>
+<h3 id="safety-limits">Safety limits</h3>
+<p>Define rate limits, concurrency, request volume, maximum file size, and any fragile services. State prohibited actions explicitly. Common exclusions include availability testing, phishing, persistence, destructive payloads, and access to production customer data.</p>
+<h3 id="stop-conditions">Stop conditions</h3>
+<p>Stop and contact the owner when any of these occur:</p>
+<ul>
+<li>unexpected service degradation or instability;</li>
+<li>evidence of a real compromise or unrelated intruder;</li>
+<li>access to sensitive data beyond the minimum proof;</li>
+<li>a target resolves to an unlisted third party;</li>
+<li>testing begins to affect other tenants or environments;</li>
+<li>an action would exceed the authorised technique set;</li>
+<li>the emergency contact requests a pause.</li>
+</ul>
+<h2 id="3-model-the-environment">3. Model the environment</h2>
+<p>Before scanning, sketch the system at a useful level:</p>
+<div class="highlight"><pre><span></span><code>User -&gt; reverse proxy -&gt; web application -&gt; API -&gt; database
+                         |              -&gt; identity provider
+                         -&gt; background worker -&gt; object storage
+</code></pre></div>
+<p>For each trust boundary, ask:</p>
+<ul>
+<li>What identity crosses it?</li>
+<li>What data changes format or owner?</li>
+<li>What enforces authorisation?</li>
+<li>What is logged?</li>
+<li>What fails open or closed?</li>
+<li>Which component is internet-facing, privileged, or shared?</li>
+</ul>
+<p>This model produces targeted test questions and reduces noisy, indiscriminate scanning.</p>
+<h2 id="4-build-a-test-plan">4. Build a test plan</h2>
+<p>Organise the plan by security question rather than by tool.</p>
+<table>
+<thead>
+<tr>
+<th>Security question</th>
+<th>Evidence source</th>
+<th>Safe test idea</th>
+<th>Stop point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Are services limited to the intended network?</td>
+<td>Port and firewall inventory</td>
+<td>Compare exposure from approved lab segments</td>
+<td>Inventory complete</td>
+</tr>
+<tr>
+<td>Does each role see only its own records?</td>
+<td>Two synthetic accounts</td>
+<td>Request one canary object across accounts</td>
+<td>One object proves allow/deny</td>
+</tr>
+<tr>
+<td>Are administrative actions protected?</td>
+<td>Role matrix and request logs</td>
+<td>Replay a harmless read-only admin request as a lower role</td>
+<td>Clear authorisation decision</td>
+</tr>
+<tr>
+<td>Is input handled as data?</td>
+<td>Validation response and server log</td>
+<td>Submit benign boundary characters in a local lab</td>
+<td>Behaviour classified</td>
+</tr>
+</tbody>
+</table>
+<p>Prioritise by exposure, privilege, data sensitivity, change history, and known threat paths. Keep a backlog for interesting but lower-value observations.</p>
+<h2 id="5-manage-evidence">5. Manage evidence</h2>
+<p>Good evidence is sufficient, reproducible, minimal, and protected.</p>
+<h3 id="evidence-naming">Evidence naming</h3>
+<p>Use a predictable structure:</p>
+<div class="highlight"><pre><span></span><code>ENGAGEMENT/
+  notes/
+  screenshots/
+  requests/
+  tool-output/
+  findings/
+</code></pre></div>
+<p>Name files with UTC date, asset, and purpose, for example:</p>
+<div class="highlight"><pre><span></span><code>2026-11-19T1422Z_training-api_object-auth-response.txt
+</code></pre></div>
+<h3 id="evidence-record">Evidence record</h3>
+<p>For every important result, capture:</p>
+<ul>
+<li>asset and environment;</li>
+<li>tester identity and source;</li>
+<li>UTC timestamp;</li>
+<li>exact preconditions;</li>
+<li>redacted request and response;</li>
+<li>expected versus observed behaviour;</li>
+<li>hash or filename of supporting artefacts;</li>
+<li>any state change and cleanup status.</li>
+</ul>
+<p>Never place live secrets in a report. Redact tokens, cookies, passwords, personal data, internal keys, and unrelated records. Store raw evidence only where the engagement agreement permits it.</p>
+<h2 id="6-track-decisions">6. Track decisions</h2>
+<p>A decision log explains why the tester changed direction or stopped.</p>
+<table>
+<thead>
+<tr>
+<th>Time (UTC)</th>
+<th>Decision</th>
+<th>Reason</th>
+<th>Owner/approval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10:15</td>
+<td>Reduced request rate</td>
+<td>Lab became slow at five concurrent requests</td>
+<td>Tester; within RoE</td>
+</tr>
+<tr>
+<td>11:40</td>
+<td>Did not test shared upload bucket</td>
+<td>Ownership was not documented</td>
+<td>Awaiting client contact</td>
+</tr>
+<tr>
+<td>14:05</td>
+<td>Stopped after one canary object</td>
+<td>Impact proven; further access unnecessary</td>
+<td>Test plan stop point</td>
+</tr>
+</tbody>
+</table>
+<h2 id="practical-exercise-write-a-mini-engagement-pack">Practical exercise: write a mini engagement pack</h2>
+<p>Use only a local application or intentionally vulnerable training platform.</p>
+<ol>
+<li>Name one target, one test account, and a two-hour testing window.</li>
+<li>Write five in-scope and five out-of-scope actions.</li>
+<li>Define request-rate and data-access limits.</li>
+<li>Add three stop conditions and an escalation contact placeholder.</li>
+<li>Draw a four-component data-flow diagram.</li>
+<li>Create five security questions and one minimal test for each.</li>
+<li>Prepare the evidence folder structure and decision-log table.</li>
+</ol>
+<h3 id="completion-criteria">Completion criteria</h3>
+<p>You are finished when another student can read the pack and correctly explain:</p>
+<ul>
+<li>what they may touch;</li>
+<li>what they must not do;</li>
+<li>when they must stop;</li>
+<li>how to record evidence;</li>
+<li>how success will be judged.</li>
+</ul>
+<h2 id="common-mistakes">Common mistakes</h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Why it matters</th>
+<th>Better habit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Copying a generic checklist</td>
+<td>It misses the system's actual trust boundaries</td>
+<td>Derive questions from the architecture and risk</td>
+</tr>
+<tr>
+<td>Treating a domain as permission for every subdomain</td>
+<td>Assets may have different owners</td>
+<td>Confirm exact names, ranges, tenants, and third parties</td>
+</tr>
+<tr>
+<td>Capturing excessive data</td>
+<td>Proof becomes a privacy incident</td>
+<td>Use synthetic canaries and stop at minimum evidence</td>
+</tr>
+<tr>
+<td>No operational contact</td>
+<td>A safe pause becomes a prolonged incident</td>
+<td>Test the contact path before starting</td>
+</tr>
+<tr>
+<td>Tool-first planning</td>
+<td>Produces noise without answering security questions</td>
+<td>Map each command to a hypothesis and stop point</td>
+</tr>
+</tbody>
+</table>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol>
+<li>Why is a public hostname not proof of authorisation?</li>
+<li>What information belongs in a stop condition?</li>
+<li>How does a test plan differ from a list of tools?</li>
+<li>What makes evidence minimal but sufficient?</li>
+<li>When should an ambiguous asset be tested?</li>
+</ol>
+<p>Next: <a href="../reconnaissance-enumeration/">Reconnaissance and enumeration</a>.</p>
+
+<div class="pager">
+<a href="../">← Overview</a>
+<a href="../reconnaissance-enumeration/">Reconnaissance &amp; Enumeration →</a>
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../../study-guide/">Study guide</a><a href="../../resources/">Resources</a><a href="../../visitor-counter/">Visits</a><a href="../../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="../..">Chirag Menariya <small>.</small></a><a href="../../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../../study-guide/">Study Guide <small>study-guide/</small></a><a href="../../glossary/">Glossary <small>glossary/</small></a><a href="../../resources/">Official Resources <small>resources/</small></a><a href="../../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../../portfolio/">Portfolio <small>portfolio/</small></a><a href="../../assessments/">Assessments <small>assessments/</small></a><a href="../../about/">About <small>about/</small></a><a href="../../learning-path/">Path <small>learning-path/</small></a><a href="../../networking/">Networking <small>networking/</small></a><a href="../../networking/fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../../networking/addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../../networking/protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../../networking/packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../../linux/">Linux <small>linux/</small></a><a href="../../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../">Penetration Testing <small>penetration-testing/</small></a><a href="./">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../../web-security/">Web Security <small>web-security/</small></a><a href="../../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../../api-security/">API Security <small>api-security/</small></a><a href="../../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../../active-directory/">Active Directory <small>active-directory/</small></a><a href="../../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../../tools/">Tools <small>tools/</small></a><a href="../../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../../labs/">Labs <small>labs/</small></a><a href="../../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

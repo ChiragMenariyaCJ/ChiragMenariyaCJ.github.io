@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>Identity Attack Paths · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/active-directory/identity-attack-paths/">
+<link rel="stylesheet" href="../../stylesheets/security.css">
+<script defer src="../../javascripts/security.js"></script>
+<script defer src="../../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="../.."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href="../.." >Home</a>
+
+<a href="../../portfolio/" >Projects</a>
+
+<a href="../../assessments/" >Case study</a>
+
+<a href="../../about/" >Experience</a>
+
+<a href="../../labs/dashboard/" >Labs</a>
+
+<a href="../../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../../knowledge/">All topics</a>
+<a href="../../learning-path/">Learning path</a>
+<a href="../../labs/dashboard/">Lab dashboard</a>
+<a href="../../glossary/">Glossary</a>
+
+<details><summary>Active Directory</summary>
+<a href="../">Overview</a><a href="../ad-foundations/">AD Foundations</a><a href="../ad-assessment/">AD Assessment Workflow</a><a href="./">Identity Attack Paths</a>
+</details>
+
+
+<small>On this page</small>
+
+<a href="#learning-objectives">Learning objectives</a>
+
+<a href="#1-think-in-edges-not-labels">1. Think in edges, not labels</a>
+
+<a href="#2-privileged-group-paths">2. Privileged group paths</a>
+
+<a href="#3-account-control-paths">3. Account-control paths</a>
+
+<a href="#4-service-account-paths">4. Service account paths</a>
+
+<a href="#5-local-administrator-and-session-paths">5. Local administrator and session paths</a>
+
+<a href="#6-group-policy-control-paths">6. Group Policy control paths</a>
+
+<a href="#7-delegation-paths">7. Delegation paths</a>
+
+<a href="#8-certificate-and-key-based-identity-paths">8. Certificate and key-based identity paths</a>
+
+<a href="#9-trust-paths">9. Trust paths</a>
+
+<a href="#10-legacy-protocol-and-relay-paths">10. Legacy protocol and relay paths</a>
+
+<a href="#11-prioritise-paths">11. Prioritise paths</a>
+
+<a href="#12-break-and-detect-paths">12. Break and detect paths</a>
+
+<a href="#practical-exercise-graph-and-remediate">Practical exercise: graph and remediate</a>
+
+<a href="#knowledge-check">Knowledge check</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="../..">cj@portfolio</a> <span>~/active-directory/identity-attack-paths</span></div><h1 id="identity-attack-paths">Identity Attack Paths</h1>
+<p>An identity attack path is a chain of permissions, sessions, configurations, and trust relationships that lets one principal influence a more privileged target. Studying paths helps defenders remove high-leverage weaknesses without relying on dramatic exploitation.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul>
+<li>represent identity control as a graph of principals, objects, and rights;</li>
+<li>recognise common path families;</li>
+<li>distinguish direct privilege from control over a credential or policy path;</li>
+<li>choose safe validation and high-leverage remediation;</li>
+<li>define detection around both path creation and path use.</li>
+</ul>
+<h2 id="1-think-in-edges-not-labels">1. Think in edges, not labels</h2>
+<p>Nodes can be users, groups, computers, OUs, GPOs, services, shares, certificate templates, or domains. Edges describe verified control:</p>
+<div class="highlight"><pre><span></span><code>User -&gt; member of -&gt; Group
+Group -&gt; can modify -&gt; Service Account
+Service Account -&gt; administrator on -&gt; Server
+Server -&gt; holds privileged session for -&gt; Administrator
+</code></pre></div>
+<p>Record source, target, right, prerequisites, inheritance, evidence time, and confidence for every edge. Graph tools can visualise data, but they do not replace permission interpretation or owner confirmation.</p>
+<h2 id="2-privileged-group-paths">2. Privileged group paths</h2>
+<p>Risk patterns include:</p>
+<ul>
+<li>unnecessary direct membership;</li>
+<li>deeply nested groups whose privilege is not obvious;</li>
+<li>role groups used for both resource access and administration;</li>
+<li>group owners or delegated managers who can change membership;</li>
+<li>stale accounts remaining in privileged groups;</li>
+<li>cross-domain membership through trusts.</li>
+</ul>
+<p><strong>Safe validation:</strong> resolve nested membership and ACLs read-only; compare to the approved role register.</p>
+<p><strong>Remediation:</strong> remove unjustified membership, separate role/resource groups, narrow membership-management rights, use time-bound elevation, and alert on changes.</p>
+<h2 id="3-account-control-paths">3. Account-control paths</h2>
+<p>Rights to reset a password, write authentication-related attributes, modify group membership, change an account's owner, or alter its ACL can provide control over the account.</p>
+<p><strong>Safe validation:</strong> show the exact access control entry and calculate effective access on a disposable lab account. Avoid changing a real user's credential.</p>
+<p><strong>Remediation:</strong> delegate only the exact attributes/tasks needed, separate privileged accounts into protected OUs, review inheritance, and monitor ACL plus sensitive attribute changes.</p>
+<h2 id="4-service-account-paths">4. Service account paths</h2>
+<p>Service identities often connect applications, hosts, and data. Risk grows when they are shared, highly privileged, interactive, long-lived, or managed by broad groups.</p>
+<p>Review:</p>
+<ul>
+<li>owner and business purpose;</li>
+<li>systems and services using the identity;</li>
+<li>SPNs and delegation settings;</li>
+<li>group membership and local rights;</li>
+<li>where credentials are stored;</li>
+<li>rotation and managed-account options;</li>
+<li>interactive logon restrictions;</li>
+<li>dependency and decommission plan.</li>
+</ul>
+<p><strong>Remediation:</strong> use managed service accounts where supported, unique identities per service, least privilege, automated rotation, restricted logon, and monitored use.</p>
+<h2 id="5-local-administrator-and-session-paths">5. Local administrator and session paths</h2>
+<p>A principal with local administrative control may be able to influence software, services, tasks, or users on that computer. If a higher-privileged identity uses the same system, the trust boundary collapses.</p>
+<p><strong>Safe validation:</strong> compare local group/policy configuration with privileged logon telemetry and administration design. Do not extract credentials.</p>
+<p><strong>Remediation:</strong> separate administration tiers, use dedicated privileged access workstations, control local admin membership, deploy unique managed local passwords, restrict privileged logons, and reduce standing privilege.</p>
+<h2 id="6-group-policy-control-paths">6. Group Policy control paths</h2>
+<p>Control may come from the ability to:</p>
+<ul>
+<li>edit a GPO;</li>
+<li>change a GPO link or filtering;</li>
+<li>write a referenced script, package, or share;</li>
+<li>manage the group used for security filtering;</li>
+<li>alter the OU/object receiving policy.</li>
+</ul>
+<p><strong>Safe validation:</strong> document permissions and use a non-production test OU/GPO if a behavioural demonstration is required.</p>
+<p><strong>Remediation:</strong> narrow editing/link rights, protect referenced content, separate authoring from approval, monitor changes, and keep tested backups.</p>
+<h2 id="7-delegation-paths">7. Delegation paths</h2>
+<p>Kerberos delegation lets a service act in another identity context for defined workflows. Risk depends on delegation type, allowed services, account sensitivity, and who controls the delegating principal/computer.</p>
+<p>Review whether delegation is required, narrowly targeted, protected from lower-tier control, and monitored. Prefer modern constrained designs supported by the application and mark sensitive privileged accounts so they are not delegated where appropriate.</p>
+<p><strong>Safe validation:</strong> inspect configuration and service flow with lab accounts; do not impersonate real privileged users.</p>
+<h2 id="8-certificate-and-key-based-identity-paths">8. Certificate and key-based identity paths</h2>
+<p>Enterprise certificate services can issue credentials used for authentication. Important controls include template enrolment rights, subject construction, intended purposes, approval/signature requirements, issuance policy, CA administration, private-key protection, and revocation.</p>
+<p>A dangerous path can exist when a low-privileged subject can obtain a certificate representing a higher-privileged identity or can alter the template/CA policy that permits it.</p>
+<p><strong>Safe validation:</strong> configuration review and a certificate for a disposable lab identity. Avoid requesting a certificate as another real user.</p>
+<p><strong>Remediation:</strong> restrict enrolment/template control, require appropriate approval, constrain subject and usages, secure CA roles and keys, monitor issuance/configuration, and retire unsafe templates.</p>
+<h2 id="9-trust-paths">9. Trust paths</h2>
+<p>Trusts allow authentication relationships between domains or forests, but resource authorisation remains a separate decision. Review direction, transitivity, filtering/protection settings, privileged cross-boundary groups, selective authentication where suitable, and operational ownership.</p>
+<p><strong>Safe validation:</strong> inspect trust configuration and approved group/resource assignments. Do not assume every reachable domain is in assessment scope.</p>
+<h2 id="10-legacy-protocol-and-relay-paths">10. Legacy protocol and relay paths</h2>
+<p>Legacy authentication combined with missing signing or channel protections can allow an identity exchange to be redirected or misused in some architectures. Because active validation can affect systems and credentials, begin with audit/configuration evidence and only use a purpose-built isolated lab for behavioural demonstrations.</p>
+<p><strong>Remediation programme:</strong> inventory dependencies, enable auditing, require protections on supported services, remove legacy protocols, segment administration, and monitor anomalous authentication paths.</p>
+<h2 id="11-prioritise-paths">11. Prioritise paths</h2>
+<p>Rate the path using:</p>
+<ul>
+<li>starting access and exposure;</li>
+<li>number and reliability of edges;</li>
+<li>privilege and systems reached;</li>
+<li>use of protected credentials or user interaction;</li>
+<li>existing detection and containment;</li>
+<li>prevalence of the same edge across the environment;</li>
+<li>remediation leverage.</li>
+</ul>
+<p>A long path with a low-privileged start and strong final control can matter more than an isolated misconfiguration. Conversely, do not call a theoretical edge exploitable until prerequisites are verified.</p>
+<h2 id="12-break-and-detect-paths">12. Break and detect paths</h2>
+<p>Prefer fixes that remove multiple routes:</p>
+<ul>
+<li>separate privileged identities and logon locations;</li>
+<li>remove broad ACL inheritance on high-value objects;</li>
+<li>narrow service and GPO administration;</li>
+<li>reduce standing group membership;</li>
+<li>manage local and service credentials uniquely;</li>
+<li>retire legacy authentication dependencies;</li>
+<li>protect certificate and trust configuration.</li>
+</ul>
+<p>Monitor both <strong>path creation</strong> (group/ACL/GPO/delegation/template changes) and <strong>path use</strong> (unexpected privileged logon, service ticket, certificate authentication, remote administration, or cross-tier access).</p>
+<h2 id="practical-exercise-graph-and-remediate">Practical exercise: graph and remediate</h2>
+<p>In a private lab:</p>
+<ol>
+<li>Select eight nodes: users, groups, computers, one GPO, and one service identity.</li>
+<li>Add only edges supported by configuration evidence.</li>
+<li>Mark intended versus unintended control.</li>
+<li>Find two paths from a normal user to a privileged target.</li>
+<li>State the prerequisite and uncertainty for every edge.</li>
+<li>Choose one safe canary validation.</li>
+<li>propose two remediations and identify which breaks more paths.</li>
+<li>define one creation alert and one use alert.</li>
+<li>retest the graph after the configuration change.</li>
+</ol>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol>
+<li>Why is group membership only one form of privilege?</li>
+<li>How can control of a GPO script path become a privilege path?</li>
+<li>Why do privileged sessions matter on locally controlled systems?</li>
+<li>What distinguishes path creation from path use detection?</li>
+<li>What makes a remediation high leverage?</li>
+</ol>
+<p>Return to the <a href="../">AD learning path</a> or practise in the <a href="../../labs/guided-labs/#active-directory-labs">guided AD labs</a>.</p>
+
+<div class="pager">
+<a href="../ad-assessment/">← AD Assessment Workflow</a>
+<a href="../../tools/">Overview →</a>
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../../study-guide/">Study guide</a><a href="../../resources/">Resources</a><a href="../../visitor-counter/">Visits</a><a href="../../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="../..">Chirag Menariya <small>.</small></a><a href="../../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../../study-guide/">Study Guide <small>study-guide/</small></a><a href="../../glossary/">Glossary <small>glossary/</small></a><a href="../../resources/">Official Resources <small>resources/</small></a><a href="../../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../../portfolio/">Portfolio <small>portfolio/</small></a><a href="../../assessments/">Assessments <small>assessments/</small></a><a href="../../about/">About <small>about/</small></a><a href="../../learning-path/">Path <small>learning-path/</small></a><a href="../../networking/">Networking <small>networking/</small></a><a href="../../networking/fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../../networking/addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../../networking/protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../../networking/packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../../linux/">Linux <small>linux/</small></a><a href="../../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../../web-security/">Web Security <small>web-security/</small></a><a href="../../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../../api-security/">API Security <small>api-security/</small></a><a href="../../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../">Active Directory <small>active-directory/</small></a><a href="../ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="./">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../../tools/">Tools <small>tools/</small></a><a href="../../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../../labs/">Labs <small>labs/</small></a><a href="../../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

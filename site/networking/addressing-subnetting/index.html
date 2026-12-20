@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>Addressing &amp; Subnetting · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/networking/addressing-subnetting/">
+<link rel="stylesheet" href="../../stylesheets/security.css">
+<script defer src="../../javascripts/security.js"></script>
+<script defer src="../../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="../.."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href="../.." >Home</a>
+
+<a href="../../portfolio/" >Projects</a>
+
+<a href="../../assessments/" >Case study</a>
+
+<a href="../../about/" >Experience</a>
+
+<a href="../../labs/dashboard/" >Labs</a>
+
+<a href="../../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../../knowledge/">All topics</a>
+<a href="../../learning-path/">Learning path</a>
+<a href="../../labs/dashboard/">Lab dashboard</a>
+<a href="../../glossary/">Glossary</a>
+
+<details><summary>Networking</summary>
+<a href="../">Overview</a><a href="../fundamentals/">Models &amp; Routing</a><a href="./">Addressing &amp; Subnetting</a><a href="../protocols-services/">Protocols &amp; Services</a><a href="../packet-analysis/">Packet Analysis</a>
+</details>
+
+
+<small>On this page</small>
+
+<a href="#ipv4-structure">IPv4 structure</a>
+
+<a href="#a-reliable-calculation-method">A reliable calculation method</a>
+
+<a href="#special-use-ranges">Special-use ranges</a>
+
+<a href="#variable-length-subnetting">Variable-length subnetting</a>
+
+<a href="#ipv6-essentials">IPv6 essentials</a>
+
+<a href="#scope-safety">Scope safety</a>
+
+<a href="#lab-plan-an-isolated-range">Lab: plan an isolated range</a>
+
+<a href="#lab-predict-the-route">Lab: predict the route</a>
+
+<a href="#checkpoint">Checkpoint</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="../..">cj@portfolio</a> <span>~/networking/addressing-subnetting</span></div><h1 id="addressing-and-subnetting">Addressing and subnetting</h1>
+<p>Subnetting determines which addresses are local, how many endpoints fit in a segment, and which route wins. A tester uses it to respect scope; a defender uses it to understand trust boundaries.</p>
+<h2 id="ipv4-structure">IPv4 structure</h2>
+<p>An IPv4 address has 32 bits. A prefix length states how many leading bits identify the network. In <code>192.0.2.37/27</code>, 27 bits are network bits and 5 are host bits.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Prefix</th>
+<th>Mask</th>
+<th style="text-align: right;">Total addresses</th>
+<th style="text-align: right;">Traditional usable hosts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><code>/24</code></td>
+<td><code>255.255.255.0</code></td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">254</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>/25</code></td>
+<td><code>255.255.255.128</code></td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">126</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>/26</code></td>
+<td><code>255.255.255.192</code></td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">62</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>/27</code></td>
+<td><code>255.255.255.224</code></td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>/28</code></td>
+<td><code>255.255.255.240</code></td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>/29</code></td>
+<td><code>255.255.255.248</code></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>/30</code></td>
+<td><code>255.255.255.252</code></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p>Cloud and point-to-point networks can reserve addresses differently. Verify the platform rather than assuming the traditional count.</p>
+<h2 id="a-reliable-calculation-method">A reliable calculation method</h2>
+<p>For <code>192.0.2.37/27</code>:</p>
+<ol>
+<li>Host bits: <code>32 - 27 = 5</code>.</li>
+<li>Block size: <code>2^5 = 32</code> addresses.</li>
+<li>Last-octet boundaries: <code>0, 32, 64, 96, ...</code>.</li>
+<li><code>37</code> falls in the block beginning at <code>32</code>.</li>
+<li>Network: <code>192.0.2.32</code>.</li>
+<li>Broadcast: <code>192.0.2.63</code>.</li>
+<li>Traditional host range: <code>192.0.2.33-192.0.2.62</code>.</li>
+</ol>
+<p>To verify calculations in a lab:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">ipaddress</span>
+
+<span class="n">network</span> <span class="o">=</span> <span class="n">ipaddress</span><span class="o">.</span><span class="n">ip_interface</span><span class="p">(</span><span class="s2">"192.0.2.37/27"</span><span class="p">)</span><span class="o">.</span><span class="n">network</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"network:"</span><span class="p">,</span> <span class="n">network</span><span class="o">.</span><span class="n">network_address</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"broadcast:"</span><span class="p">,</span> <span class="n">network</span><span class="o">.</span><span class="n">broadcast_address</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"addresses:"</span><span class="p">,</span> <span class="n">network</span><span class="o">.</span><span class="n">num_addresses</span><span class="p">)</span>
+</code></pre></div>
+<p>Calculate first; use a tool only to check your reasoning.</p>
+<h2 id="special-use-ranges">Special-use ranges</h2>
+<table>
+<thead>
+<tr>
+<th>Range</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>10.0.0.0/8</code></td>
+<td>Private IPv4</td>
+</tr>
+<tr>
+<td><code>172.16.0.0/12</code></td>
+<td>Private IPv4</td>
+</tr>
+<tr>
+<td><code>192.168.0.0/16</code></td>
+<td>Private IPv4</td>
+</tr>
+<tr>
+<td><code>127.0.0.0/8</code></td>
+<td>IPv4 loopback</td>
+</tr>
+<tr>
+<td><code>169.254.0.0/16</code></td>
+<td>IPv4 link-local</td>
+</tr>
+<tr>
+<td><code>192.0.2.0/24</code></td>
+<td>Documentation and examples</td>
+</tr>
+<tr>
+<td><code>198.51.100.0/24</code></td>
+<td>Documentation and examples</td>
+</tr>
+<tr>
+<td><code>203.0.113.0/24</code></td>
+<td>Documentation and examples</td>
+</tr>
+</tbody>
+</table>
+<p>Private does not mean trusted. It means the address is not globally routed as public Internet space.</p>
+<h2 id="variable-length-subnetting">Variable-length subnetting</h2>
+<p>Allocate the largest requirement first. Suppose a lab <code>/24</code> needs segments for 100, 50, 20, and 10 hosts:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Need</th>
+<th style="text-align: right;">Smallest fit</th>
+<th>Example allocation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;"><code>/25</code></td>
+<td><code>10.20.0.0/25</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;"><code>/26</code></td>
+<td><code>10.20.0.128/26</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;"><code>/27</code></td>
+<td><code>10.20.0.192/27</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;"><code>/28</code></td>
+<td><code>10.20.0.224/28</code></td>
+</tr>
+</tbody>
+</table>
+<p>The remaining <code>10.20.0.240/28</code> can be reserved. Check for overlap before deploying routes, firewall rules, or test scopes.</p>
+<h2 id="ipv6-essentials">IPv6 essentials</h2>
+<p>IPv6 addresses are 128 bits and written in hexadecimal. One contiguous run of zero groups may be compressed with <code>::</code>.</p>
+<ul>
+<li><code>::1/128</code>: loopback</li>
+<li><code>fe80::/10</code>: link-local</li>
+<li><code>2001:db8::/32</code>: documentation</li>
+<li><code>/64</code>: normal LAN prefix size</li>
+</ul>
+<p>IPv6 uses neighbour discovery through ICMPv6 rather than ARP. Disabling ICMPv6 broadly can break path MTU and neighbour discovery.</p>
+<h2 id="scope-safety">Scope safety</h2>
+<p>Before an authorised assessment, turn written scope into exact CIDR ranges. Watch for:</p>
+<ul>
+<li>an address that belongs to a vendor or shared hosting provider;</li>
+<li>overlapping private ranges reachable through different VPNs;</li>
+<li>cloud load balancers whose resolved addresses change;</li>
+<li>IPv6 records omitted from an IPv4-only scope; and</li>
+<li>exclusions inside an otherwise approved range.</li>
+</ul>
+<p>If scope is ambiguous, stop and obtain written clarification.</p>
+<h2 id="lab-plan-an-isolated-range">Lab: plan an isolated range</h2>
+<p>You have <code>10.50.0.0/24</code> for an isolated practice environment. Create networks for 60 student workstations, 30 servers, 12 security appliances, and a point-to-point router link. Record prefix, mask, network, first host, last host, and broadcast for every network.</p>
+<h2 id="lab-predict-the-route">Lab: predict the route</h2>
+<p>Given these routes:</p>
+<div class="highlight"><pre><span></span><code>10.0.0.0/8        via 192.0.2.1
+10.50.0.0/16      via 192.0.2.2
+10.50.20.0/24     via 192.0.2.3
+0.0.0.0/0         via 192.0.2.254
+</code></pre></div>
+<p>Predict the gateway for <code>10.50.20.9</code>, <code>10.50.99.9</code>, <code>10.99.1.9</code>, and <code>203.0.113.9</code>. Explain each choice using longest-prefix match.</p>
+<h2 id="checkpoint">Checkpoint</h2>
+<p>Without a calculator, find the network, broadcast, and host range for <code>198.51.100.173/28</code>. Then describe why an incorrect prefix can appear as an intermittent security-control failure.</p>
+<p>Next: <a href="../protocols-services/">Protocols and services</a>.</p>
+
+<div class="pager">
+<a href="../fundamentals/">← Models &amp; Routing</a>
+<a href="../protocols-services/">Protocols &amp; Services →</a>
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../../study-guide/">Study guide</a><a href="../../resources/">Resources</a><a href="../../visitor-counter/">Visits</a><a href="../../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="../..">Chirag Menariya <small>.</small></a><a href="../../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../../study-guide/">Study Guide <small>study-guide/</small></a><a href="../../glossary/">Glossary <small>glossary/</small></a><a href="../../resources/">Official Resources <small>resources/</small></a><a href="../../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../../portfolio/">Portfolio <small>portfolio/</small></a><a href="../../assessments/">Assessments <small>assessments/</small></a><a href="../../about/">About <small>about/</small></a><a href="../../learning-path/">Path <small>learning-path/</small></a><a href="../">Networking <small>networking/</small></a><a href="../fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="./">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../../linux/">Linux <small>linux/</small></a><a href="../../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../../web-security/">Web Security <small>web-security/</small></a><a href="../../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../../api-security/">API Security <small>api-security/</small></a><a href="../../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../../active-directory/">Active Directory <small>active-directory/</small></a><a href="../../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../../tools/">Tools <small>tools/</small></a><a href="../../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../../labs/">Labs <small>labs/</small></a><a href="../../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

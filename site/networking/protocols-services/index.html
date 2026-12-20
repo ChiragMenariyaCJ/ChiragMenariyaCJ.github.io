@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>Protocols &amp; Services · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/networking/protocols-services/">
+<link rel="stylesheet" href="../../stylesheets/security.css">
+<script defer src="../../javascripts/security.js"></script>
+<script defer src="../../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="../.."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href="../.." >Home</a>
+
+<a href="../../portfolio/" >Projects</a>
+
+<a href="../../assessments/" >Case study</a>
+
+<a href="../../about/" >Experience</a>
+
+<a href="../../labs/dashboard/" >Labs</a>
+
+<a href="../../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../../knowledge/">All topics</a>
+<a href="../../learning-path/">Learning path</a>
+<a href="../../labs/dashboard/">Lab dashboard</a>
+<a href="../../glossary/">Glossary</a>
+
+<details><summary>Networking</summary>
+<a href="../">Overview</a><a href="../fundamentals/">Models &amp; Routing</a><a href="../addressing-subnetting/">Addressing &amp; Subnetting</a><a href="./">Protocols &amp; Services</a><a href="../packet-analysis/">Packet Analysis</a>
+</details>
+
+
+<small>On this page</small>
+
+<a href="#arp-and-neighbour-discovery">ARP and neighbour discovery</a>
+
+<a href="#dhcp">DHCP</a>
+
+<a href="#dns">DNS</a>
+
+<a href="#tcp">TCP</a>
+
+<a href="#udp">UDP</a>
+
+<a href="#http-and-tls">HTTP and TLS</a>
+
+<a href="#firewalls-state-and-nat">Firewalls, state, and NAT</a>
+
+<a href="#lab-observe-protocol-dependencies">Lab: observe protocol dependencies</a>
+
+<a href="#lab-read-a-tcp-capture">Lab: read a TCP capture</a>
+
+<a href="#checkpoint">Checkpoint</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="../..">cj@portfolio</a> <span>~/networking/protocols-services</span></div><h1 id="protocols-and-services">Protocols and services</h1>
+<p>A service is more than an open port. It is a sequence of dependencies: address configuration, name resolution, transport setup, optional encryption, authentication, and application behaviour.</p>
+<h2 id="arp-and-neighbour-discovery">ARP and neighbour discovery</h2>
+<p>IPv4 ARP maps a local IP address to a MAC address. A host broadcasts a request and the owner replies. Entries are cached for a limited time.</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>neighbour<span class="w"> </span>show
+</code></pre></div>
+<p>Unexpected changes can be benign (failover, DHCP reuse, virtual machines) or suspicious. Correlate them with switch, DHCP, endpoint, and timing evidence before drawing a conclusion.</p>
+<p>IPv6 uses ICMPv6 neighbour discovery. The security question is the same: which link-layer endpoint is claiming the next-hop address, and what corroborates that claim?</p>
+<h2 id="dhcp">DHCP</h2>
+<p>The classic IPv4 exchange is often remembered as DORA:</p>
+<ol>
+<li><strong>Discover:</strong> a client looks for servers.</li>
+<li><strong>Offer:</strong> a server proposes configuration.</li>
+<li><strong>Request:</strong> the client requests an offered lease.</li>
+<li><strong>Acknowledge:</strong> the server confirms it.</li>
+</ol>
+<p>Leases can include gateway, DNS servers, search domains, and other options. A wrong DHCP option can redirect or break many clients at once.</p>
+<h2 id="dns">DNS</h2>
+<p>DNS is a distributed database, not just a hostname lookup.</p>
+<table>
+<thead>
+<tr>
+<th>Record</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A</code> / <code>AAAA</code></td>
+<td>IPv4 / IPv6 address</td>
+</tr>
+<tr>
+<td><code>CNAME</code></td>
+<td>Alias to another name</td>
+</tr>
+<tr>
+<td><code>MX</code></td>
+<td>Mail exchanger</td>
+</tr>
+<tr>
+<td><code>NS</code></td>
+<td>Authoritative name server</td>
+</tr>
+<tr>
+<td><code>TXT</code></td>
+<td>Text policy or verification data</td>
+</tr>
+<tr>
+<td><code>PTR</code></td>
+<td>Reverse lookup</td>
+</tr>
+<tr>
+<td><code>SOA</code></td>
+<td>Zone authority and timing</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>example.com<span class="w"> </span>A
+dig<span class="w"> </span>example.com<span class="w"> </span>AAAA
+dig<span class="w"> </span>+trace<span class="w"> </span>example.com
+</code></pre></div>
+<p>Use a public domain only for ordinary DNS queries; keep active service testing in your own lab. Record the resolver used, response code, answer, TTL, and whether the response was authoritative.</p>
+<h2 id="tcp">TCP</h2>
+<p>TCP provides an ordered byte stream. A normal connection begins:</p>
+<div class="highlight"><pre><span></span><code>Client -&gt; Server  SYN      seq=x
+Server -&gt; Client  SYN,ACK  seq=y ack=x+1
+Client -&gt; Server  ACK      ack=y+1
+</code></pre></div>
+<p>Common observations:</p>
+<ul>
+<li><strong>RST after SYN:</strong> the host is reachable but nothing accepts that port, or a device actively rejects it.</li>
+<li><strong>Repeated SYN with no reply:</strong> loss or filtering is possible; corroborate before concluding.</li>
+<li><strong>Handshake then immediate FIN/RST:</strong> transport worked; investigate TLS or application behaviour.</li>
+<li><strong>Retransmissions:</strong> may indicate loss, congestion, capture artefacts, or an unresponsive receiver.</li>
+</ul>
+<p>TCP flags are context, not a verdict.</p>
+<h2 id="udp">UDP</h2>
+<p>UDP has no handshake and no built-in delivery guarantee. A missing response is ambiguous: the request or response might be lost, a firewall may drop it, or the service may intentionally remain silent. ICMP errors can help, but they may also be filtered.</p>
+<p>Typical UDP services include DNS, DHCP, NTP, and parts of modern HTTP/3. Applications add their own retry and state logic.</p>
+<h2 id="http-and-tls">HTTP and TLS</h2>
+<p>For HTTPS, separate these stages:</p>
+<ol>
+<li>DNS resolves the name.</li>
+<li>TCP connects (or QUIC uses UDP for HTTP/3).</li>
+<li>TLS negotiates parameters and authenticates the server.</li>
+<li>HTTP sends a method, path, headers, and optional body.</li>
+<li>The server returns a status, headers, and optional body.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-vI<span class="w"> </span>https://example.com/
+openssl<span class="w"> </span>s_client<span class="w"> </span>-connect<span class="w"> </span>example.com:443<span class="w"> </span>-servername<span class="w"> </span>example.com<span class="w"> </span>&lt;/dev/null
+</code></pre></div>
+<p>The TLS server name is important on shared hosting. Connecting only by IP can select the wrong certificate or virtual host.</p>
+<h2 id="firewalls-state-and-nat">Firewalls, state, and NAT</h2>
+<p>A stateless rule looks at individual packets. A stateful firewall tracks flows and can allow return traffic related to an approved connection. NAT records translations so replies can be mapped back to the original socket.</p>
+<p>Document rules with direction, interface or zone, source, destination, protocol, port, state, action, logging, and business reason. Broad rules such as “any to any” hide design mistakes.</p>
+<h2 id="lab-observe-protocol-dependencies">Lab: observe protocol dependencies</h2>
+<p>On a machine you control:</p>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>example.com<span class="w"> </span>A
+curl<span class="w"> </span>-vI<span class="w"> </span>https://example.com/
+</code></pre></div>
+<p>Then repeat with a nonexistent local name and with a closed local port such as <code>127.0.0.1:65534</code>. Compare which stage failed, how long failure took, whether an IP packet was sent, and the exact error reported by the client.</p>
+<h2 id="lab-read-a-tcp-capture">Lab: read a TCP capture</h2>
+<p>Start a loopback web server as described in <a href="../fundamentals/">network fundamentals</a>, then capture only its port:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>lo<span class="w"> </span>-nn<span class="w"> </span><span class="s1">'tcp port 8000'</span>
+</code></pre></div>
+<p>Make one request and identify the handshake, request data, response data, and connection close. Do not rely solely on colour or a tool's “info” column; point to flags, ports, and sequence/acknowledgement behaviour.</p>
+<h2 id="checkpoint">Checkpoint</h2>
+<p>A browser reports <code>ERR_NAME_NOT_RESOLVED</code>; a second reports <code>connection refused</code>; a third reports a certificate name mismatch. Place each failure in the dependency chain and name one command that would confirm it.</p>
+<p>Next: <a href="../packet-analysis/">Packet analysis and troubleshooting</a>.</p>
+
+<div class="pager">
+<a href="../addressing-subnetting/">← Addressing &amp; Subnetting</a>
+<a href="../packet-analysis/">Packet Analysis →</a>
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../../study-guide/">Study guide</a><a href="../../resources/">Resources</a><a href="../../visitor-counter/">Visits</a><a href="../../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="../..">Chirag Menariya <small>.</small></a><a href="../../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../../study-guide/">Study Guide <small>study-guide/</small></a><a href="../../glossary/">Glossary <small>glossary/</small></a><a href="../../resources/">Official Resources <small>resources/</small></a><a href="../../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../../portfolio/">Portfolio <small>portfolio/</small></a><a href="../../assessments/">Assessments <small>assessments/</small></a><a href="../../about/">About <small>about/</small></a><a href="../../learning-path/">Path <small>learning-path/</small></a><a href="../">Networking <small>networking/</small></a><a href="../fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="./">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../../linux/">Linux <small>linux/</small></a><a href="../../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../../web-security/">Web Security <small>web-security/</small></a><a href="../../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../../api-security/">API Security <small>api-security/</small></a><a href="../../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../../active-directory/">Active Directory <small>active-directory/</small></a><a href="../../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../../tools/">Tools <small>tools/</small></a><a href="../../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../../labs/">Labs <small>labs/</small></a><a href="../../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

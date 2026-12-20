@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>Gobuster · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/tools/gobuster/">
+<link rel="stylesheet" href="../../stylesheets/security.css">
+<script defer src="../../javascripts/security.js"></script>
+<script defer src="../../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="../.."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href="../.." >Home</a>
+
+<a href="../../portfolio/" >Projects</a>
+
+<a href="../../assessments/" >Case study</a>
+
+<a href="../../about/" >Experience</a>
+
+<a href="../../labs/dashboard/" >Labs</a>
+
+<a href="../../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../../knowledge/">All topics</a>
+<a href="../../learning-path/">Learning path</a>
+<a href="../../labs/dashboard/">Lab dashboard</a>
+<a href="../../glossary/">Glossary</a>
+
+<details><summary>Tools</summary>
+<a href="../">Overview</a><a href="../nmap/">Nmap</a><a href="../wireshark/">Wireshark</a><a href="../burp-suite/">Burp Suite</a><a href="../netcat/">Netcat</a><a href="./">Gobuster</a>
+</details>
+
+
+<small>On this page</small>
+
+<a href="#establish-a-baseline">Establish a baseline</a>
+
+<a href="#directory-mode-in-a-local-lab">Directory mode in a local lab</a>
+
+<a href="#virtual-host-mode">Virtual-host mode</a>
+
+<a href="#interpreting-output">Interpreting output</a>
+
+<a href="#evidence-and-stop-conditions">Evidence and stop conditions</a>
+
+<a href="#lab">Lab</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="../..">cj@portfolio</a> <span>~/tools/gobuster</span></div><h1 id="gobuster">Gobuster</h1>
+<p>Gobuster makes many HTTP or DNS requests from a wordlist. Even against an authorised target it can create load, fill logs, trigger rate controls, or change state if the application handles unexpected methods badly. Start with a tiny, purpose-built list and low concurrency.</p>
+<h2 id="establish-a-baseline">Establish a baseline</h2>
+<p>Before enumeration, request:</p>
+<ul>
+<li>a known existing path;</li>
+<li>a random nonexistent path;</li>
+<li>the same path twice; and</li>
+<li>if relevant, the application with and without authentication.</li>
+</ul>
+<p>Record status, length, redirect location, content type, and a stable body marker. Some applications return <code>200</code> for every path or serve custom errors, so status alone is insufficient.</p>
+<h2 id="directory-mode-in-a-local-lab">Directory mode in a local lab</h2>
+<p>Create a small wordlist from expected application language, for example:</p>
+<div class="highlight"><pre><span></span><code>admin
+api
+assets
+health
+login
+</code></pre></div>
+<p>Then run against an application you own:</p>
+<div class="highlight"><pre><span></span><code>gobuster<span class="w"> </span>dir<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--url<span class="w"> </span>http://127.0.0.1:8000/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--wordlist<span class="w"> </span>./lab-paths.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--threads<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--delay<span class="w"> </span>250ms<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>gobuster-paths.txt
+</code></pre></div>
+<p>Flags vary by version; check <code>gobuster dir --help</code>. Add extensions only when the application's technology and scope justify them. Larger public wordlists are not automatically better.</p>
+<h2 id="virtual-host-mode">Virtual-host mode</h2>
+<p>Virtual-host testing changes the HTTP <code>Host</code> header. Use a lab domain that resolves to your own server and a small approved wordlist:</p>
+<div class="highlight"><pre><span></span><code>gobuster<span class="w"> </span>vhost<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--url<span class="w"> </span>http://lab.example.test/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--wordlist<span class="w"> </span>./lab-hosts.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--threads<span class="w"> </span><span class="m">2</span>
+</code></pre></div>
+<p>Wildcard behaviour and default virtual hosts can generate false positives. Compare each candidate with a random hostname and verify manually.</p>
+<h2 id="interpreting-output">Interpreting output</h2>
+<table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>Possible meaning</th>
+<th>Manual check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>200</code>, distinct content</td>
+<td>accessible resource</td>
+<td>request in browser or <code>curl -i</code></td>
+</tr>
+<tr>
+<td><code>301/302</code></td>
+<td>canonical path, auth flow, or redirect rule</td>
+<td>inspect <code>Location</code> and redirect chain</td>
+</tr>
+<tr>
+<td><code>401</code></td>
+<td>authentication required</td>
+<td>inspect challenge; do not guess credentials</td>
+</tr>
+<tr>
+<td><code>403</code></td>
+<td>access denied or generic block</td>
+<td>compare body, headers, and known paths</td>
+</tr>
+<tr>
+<td>identical lengths everywhere</td>
+<td>wildcard/custom error</td>
+<td>compare body hash and random names</td>
+</tr>
+<tr>
+<td>intermittent <code>429</code></td>
+<td>rate limit</td>
+<td>stop or reduce rate per rules of engagement</td>
+</tr>
+</tbody>
+</table>
+<p>Discovery is not automatically a vulnerability. Explain why the resource matters, what is exposed, and whether controls are missing.</p>
+<h2 id="evidence-and-stop-conditions">Evidence and stop conditions</h2>
+<p>Record Gobuster version, full command, exact wordlist and hash, scope, source IP, start/end time, and output. Stop for unexpected instability, <code>429</code> responses beyond the approved rate, account lockout warnings, or any sign of out-of-scope routing.</p>
+<h2 id="lab">Lab</h2>
+<p>Build a local static site with three known paths and a custom <code>404</code> page. Create a ten-word list containing three valid and seven invalid names. Predict results, run at two threads, and manually validate every hit. Then change the server to return <code>200</code> for missing paths and design a filter based on the baseline.</p>
+<p>Return to the <a href="../">Tools track</a> or apply the same evidence discipline in <a href="../../web-security/">Web Security</a>.</p>
+
+<div class="pager">
+<a href="../netcat/">← Netcat</a>
+<a href="../../cheatsheets/">Overview →</a>
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../../study-guide/">Study guide</a><a href="../../resources/">Resources</a><a href="../../visitor-counter/">Visits</a><a href="../../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="../..">Chirag Menariya <small>.</small></a><a href="../../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../../study-guide/">Study Guide <small>study-guide/</small></a><a href="../../glossary/">Glossary <small>glossary/</small></a><a href="../../resources/">Official Resources <small>resources/</small></a><a href="../../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../../portfolio/">Portfolio <small>portfolio/</small></a><a href="../../assessments/">Assessments <small>assessments/</small></a><a href="../../about/">About <small>about/</small></a><a href="../../learning-path/">Path <small>learning-path/</small></a><a href="../../networking/">Networking <small>networking/</small></a><a href="../../networking/fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../../networking/addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../../networking/protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../../networking/packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../../linux/">Linux <small>linux/</small></a><a href="../../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../../web-security/">Web Security <small>web-security/</small></a><a href="../../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../../api-security/">API Security <small>api-security/</small></a><a href="../../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../../active-directory/">Active Directory <small>active-directory/</small></a><a href="../../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../">Tools <small>tools/</small></a><a href="../nmap/">Nmap <small>tools/nmap/</small></a><a href="../wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../netcat/">Netcat <small>tools/netcat/</small></a><a href="./">Gobuster <small>tools/gobuster/</small></a><a href="../../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../../labs/">Labs <small>labs/</small></a><a href="../../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

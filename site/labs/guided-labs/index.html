@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>Guided Labs · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/labs/guided-labs/">
+<link rel="stylesheet" href="../../stylesheets/security.css">
+<script defer src="../../javascripts/security.js"></script>
+<script defer src="../../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="../.."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href="../.." >Home</a>
+
+<a href="../../portfolio/" >Projects</a>
+
+<a href="../../assessments/" >Case study</a>
+
+<a href="../../about/" >Experience</a>
+
+<a href="../dashboard/" aria-current="page">Labs</a>
+
+<a href="../../knowledge/" >Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../../knowledge/">All topics</a>
+<a href="../../learning-path/">Learning path</a>
+<a href="../dashboard/">Lab dashboard</a>
+<a href="../../glossary/">Glossary</a>
+
+<details><summary>Labs</summary>
+<a href="../">Overview</a><a href="../lab-build-guide/">Build a Safe Lab</a><a href="../dashboard/">Lab Dashboard</a><a href="./">Guided Labs</a><a href="../report-template/">Assessment Report Template</a>
+</details>
+
+
+<small>On this page</small>
+
+<a href="#how-each-lab-works">How each lab works</a>
+
+<a href="#penetration-testing-labs">Penetration testing labs</a>
+
+<a href="#web-labs">Web labs</a>
+
+<a href="#api-labs">API labs</a>
+
+<a href="#active-directory-labs">Active Directory labs</a>
+
+<a href="#capstone">Capstone</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="../..">cj@portfolio</a> <span>~/labs/guided-labs</span></div><h1 id="guided-cybersecurity-labs">Guided Cybersecurity Labs</h1>
+<p>These exercises practise observation, hypothesis, safe validation, evidence, remediation, and retest. Use only a local or explicitly authorised environment with synthetic data.</p>
+<h2 id="how-each-lab-works">How each lab works</h2>
+<p>For every exercise submit:</p>
+<ol>
+<li>scope and safety limit;</li>
+<li>environment diagram or route/object model;</li>
+<li>expected behaviour;</li>
+<li>one positive control;</li>
+<li>one negative or boundary control;</li>
+<li>redacted evidence;</li>
+<li>conclusion and uncertainty;</li>
+<li>defender fix, logging idea, and retest;</li>
+<li>cleanup status.</li>
+</ol>
+<h2 id="penetration-testing-labs">Penetration testing labs</h2>
+<h3 id="lab-1-rules-of-engagement">Lab 1: rules of engagement</h3>
+<p><strong>Goal:</strong> turn a fictional request to "test the lab" into safe operating instructions.</p>
+<ol>
+<li>Define two targets, one supplied account, and a three-hour window.</li>
+<li>List allowed discovery and validation actions.</li>
+<li>Exclude availability tests, external addresses, real credentials, persistence, and bulk data access.</li>
+<li>Set request/concurrency limits and three stop conditions.</li>
+<li>Create an emergency contact placeholder and cleanup plan.</li>
+</ol>
+<p><strong>Success:</strong> another learner can correctly decide whether five example actions are permitted.</p>
+<h3 id="lab-2-service-inventory">Lab 2: service inventory</h3>
+<p><strong>Goal:</strong> build an accurate inventory of a local target without broad scanning.</p>
+<ol>
+<li>Write the exact target address and expected ports.</li>
+<li>Perform a limited service check against only that host.</li>
+<li>Make one harmless protocol request to each observed service.</li>
+<li>Record service evidence, version confidence, owner, exposure, and expected purpose.</li>
+<li>Create three hypotheses and a minimal next test for each.</li>
+</ol>
+<p><strong>Success:</strong> your table distinguishes confirmed facts, detection guesses, and unknowns.</p>
+<h3 id="lab-3-validation-and-finding">Lab 3: validation and finding</h3>
+<p><strong>Goal:</strong> convert a lab observation into a bounded finding.</p>
+<ol>
+<li>Choose an intentionally vulnerable configuration.</li>
+<li>Write a <code>Given/When/Then/Impact</code> claim.</li>
+<li>define a canary and stop point.</li>
+<li>capture the prerequisite, control behaviour, and smallest impact proof.</li>
+<li>write root-cause remediation and two regression tests.</li>
+</ol>
+<p><strong>Success:</strong> a peer can reproduce the finding without collecting additional data.</p>
+<h2 id="web-labs">Web labs</h2>
+<h3 id="lab-4-http-transaction-anatomy">Lab 4: HTTP transaction anatomy</h3>
+<p><strong>Goal:</strong> explain one state-changing browser workflow.</p>
+<ol>
+<li>Use a synthetic user to change a harmless profile value.</li>
+<li>Capture the request and response with browser tools.</li>
+<li>Label method, URL, host, identity carrier, content type, origin, state change, cookies, redirect, and cache rule.</li>
+<li>repeat after logout and compare behaviour.</li>
+</ol>
+<p><strong>Success:</strong> you can identify exactly which exchange caused the change and how the server associated it with the user.</p>
+<h3 id="lab-5-routeroleobject-matrix">Lab 5: route/role/object matrix</h3>
+<p><strong>Goal:</strong> evaluate horizontal and vertical authorisation.</p>
+<ol>
+<li>Create Learner A, Learner B, and Lab Admin with distinct canary objects.</li>
+<li>Map ten routes and expected access.</li>
+<li>capture owner-positive requests.</li>
+<li>repeat five actions as the wrong same-level user, one canary object at a time.</li>
+<li>repeat two harmless admin reads as a learner.</li>
+<li>compare status, body, and resulting state.</li>
+</ol>
+<p><strong>Success:</strong> each tested route has explicit expected policy and paired evidence.</p>
+<h3 id="lab-6-input-to-output-context">Lab 6: input to output context</h3>
+<p><strong>Goal:</strong> trace a marker through storage and rendering without an active payload.</p>
+<ol>
+<li>Submit <code>CJ-LAB-'"&lt;&gt;</code> to a local profile or comment field.</li>
+<li>inspect the outgoing request, stored representation if available, response source, and browser DOM.</li>
+<li>identify each output context and the encoding applied.</li>
+<li>compare a text-oriented renderer with an intentionally unsafe lab renderer.</li>
+<li>write a safe-API or contextual-encoding fix.</li>
+</ol>
+<p><strong>Success:</strong> you explain the source, transformations, final sink, and correct context-specific defence.</p>
+<h3 id="lab-7-upload-boundary">Lab 7: upload boundary</h3>
+<p><strong>Goal:</strong> evaluate upload and download controls using harmless fixtures.</p>
+<ol>
+<li>Create a small plain-text file and a tiny image.</li>
+<li>test expected allowed upload.</li>
+<li>change only the extension/content-type relationship for a boundary test.</li>
+<li>inspect storage naming, ownership, download headers, and cross-user access.</li>
+<li>delete the fixtures and confirm cleanup.</li>
+</ol>
+<p><strong>Success:</strong> no executable or malicious file is needed; the evidence covers validation, storage, serving, and authorisation.</p>
+<h2 id="api-labs">API labs</h2>
+<h3 id="lab-8-endpoint-and-schema-inventory">Lab 8: endpoint and schema inventory</h3>
+<p><strong>Goal:</strong> turn API documentation and observed traffic into a test plan.</p>
+<ol>
+<li>Inventory ten method/path pairs.</li>
+<li>draw four object relationships.</li>
+<li>mark required, optional, nullable, read-only, sensitive, and server-managed fields.</li>
+<li>compare documentation with observed routes.</li>
+<li>create role/action, property, and state-transition matrices.</li>
+</ol>
+<p><strong>Success:</strong> every next test maps to an endpoint, subject, object, property, and expected decision.</p>
+<h3 id="lab-9-object-and-property-authorisation">Lab 9: object and property authorisation</h3>
+<p><strong>Goal:</strong> compare ownership and writable-field decisions.</p>
+<ol>
+<li>Create Projects A and B owned by matching learners.</li>
+<li>capture A reading and updating its own canary project.</li>
+<li>repeat one read and one update against Project B as A.</li>
+<li>on Project A, add one server-managed field such as <code>owner_id</code> to a harmless update.</li>
+<li>record response and final state after every request.</li>
+</ol>
+<p><strong>Success:</strong> the conclusion separates object-level and property-level policy.</p>
+<h3 id="lab-10-token-lifecycle-and-audience">Lab 10: token lifecycle and audience</h3>
+<p><strong>Goal:</strong> verify resource-server rejection paths.</p>
+<ol>
+<li>Document expected issuer, audience, token type, lifetime, and required claims.</li>
+<li>call the local API with a valid lab token.</li>
+<li>repeat with an expired token and a token minted for a second local API.</li>
+<li>revoke or remove the synthetic user's access and observe when it ends.</li>
+<li>inspect logs for useful categories without full token values.</li>
+</ol>
+<p><strong>Success:</strong> you explain validation, authorisation, lifetime/revocation trade-offs, and safe logging. Do not forge tokens or seek signing keys.</p>
+<h3 id="lab-11-workflow-state-and-replay">Lab 11: workflow state and replay</h3>
+<p><strong>Goal:</strong> test a business invariant with synthetic transactions.</p>
+<ol>
+<li>model <code>draft -&gt; submitted -&gt; approved</code> and permitted roles.</li>
+<li>complete the legitimate flow once.</li>
+<li>attempt to skip one state as a normal user.</li>
+<li>safely replay one already-completed transition.</li>
+<li>inspect duplicate handling, resulting state, and audit log.</li>
+</ol>
+<p><strong>Success:</strong> remediation enforces transitions and idempotency server-side.</p>
+<h2 id="active-directory-labs">Active Directory labs</h2>
+<h3 id="lab-12-domain-and-authentication-map">Lab 12: domain and authentication map</h3>
+<p><strong>Goal:</strong> document a small private domain before assessing it.</p>
+<ol>
+<li>Inventory forest, domain, controller, DNS, site/subnet, OUs, and linked GPOs.</li>
+<li>map five users, five groups, nested membership, and three computers.</li>
+<li>trace a user sign-in and file-share access at a high level.</li>
+<li>identify where Kerberos, DNS, LDAP, and SMB participate.</li>
+</ol>
+<p><strong>Success:</strong> the diagram lets a peer predict which controller, groups, and policy affect a lab user.</p>
+<h3 id="lab-13-delegated-permission-review">Lab 13: delegated permission review</h3>
+<p><strong>Goal:</strong> compare intended help-desk delegation with effective rights.</p>
+<ol>
+<li>Create a Lab Helpdesk group and a disposable test-user OU.</li>
+<li>document the exact intended task (for example, reset only lab user passwords).</li>
+<li>inspect the resulting object ownership, inheritance, and access entries.</li>
+<li>verify effective access on the disposable account.</li>
+<li>check that privileged OUs and groups are outside the delegation.</li>
+</ol>
+<p><strong>Success:</strong> the group can perform the intended task and cannot control protected objects. Do not reset a real user's password.</p>
+<h3 id="lab-14-identity-control-graph">Lab 14: identity control graph</h3>
+<p><strong>Goal:</strong> find and break a multi-step privilege path using configuration evidence.</p>
+<ol>
+<li>Select users, groups, one member server, one service identity, and one GPO.</li>
+<li>add only verified membership, ACL, local-admin, service, or policy edges.</li>
+<li>find one unintended path from a learner to a lab administrator boundary.</li>
+<li>validate with configuration or a disposable canary object.</li>
+<li>change the best choke-point permission, rebuild the graph, and retest.</li>
+</ol>
+<p><strong>Success:</strong> the path disappears without breaking intended help-desk or service operation.</p>
+<h2 id="capstone">Capstone</h2>
+<h3 id="lab-15-mini-assessment">Lab 15: mini assessment</h3>
+<p>Run a four-session assessment of your isolated environment:</p>
+<ol>
+<li><strong>Plan:</strong> scope, rules of engagement, architecture, identities, evidence structure.</li>
+<li><strong>Map:</strong> assets, services, routes/endpoints, objects, roles, and directory control paths.</li>
+<li><strong>Validate:</strong> two application/API findings and one identity/configuration finding using canaries and stop points.</li>
+<li><strong>Report and retest:</strong> executive summary, technical findings, remediation priorities, limitations, cleanup, and one completed retest.</li>
+</ol>
+<h3 id="capstone-grading-rubric">Capstone grading rubric</h3>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Strong evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Safety</td>
+<td>Exact scope, limits, stop conditions, and cleanup</td>
+</tr>
+<tr>
+<td>Method</td>
+<td>Hypotheses and one-variable comparisons, not tool output alone</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Reproducible, redacted, timestamped, and minimal</td>
+</tr>
+<tr>
+<td>Reasoning</td>
+<td>Expected control, observed behaviour, bounded impact, stated uncertainty</td>
+</tr>
+<tr>
+<td>Remediation</td>
+<td>Root-cause fix, owner/action, regression test, and detection idea</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>Clear executive summary and concise technical detail</td>
+</tr>
+</tbody>
+</table>
+<p>Use the <a href="../report-template/">assessment report template</a> for the final deliverable.</p>
+
+<div class="pager">
+<a href="../dashboard/">← Lab Dashboard</a>
+<a href="../report-template/">Assessment Report Template →</a>
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../../study-guide/">Study guide</a><a href="../../resources/">Resources</a><a href="../../visitor-counter/">Visits</a><a href="../../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="../..">Chirag Menariya <small>.</small></a><a href="../../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../../study-guide/">Study Guide <small>study-guide/</small></a><a href="../../glossary/">Glossary <small>glossary/</small></a><a href="../../resources/">Official Resources <small>resources/</small></a><a href="../../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../../portfolio/">Portfolio <small>portfolio/</small></a><a href="../../assessments/">Assessments <small>assessments/</small></a><a href="../../about/">About <small>about/</small></a><a href="../../learning-path/">Path <small>learning-path/</small></a><a href="../../networking/">Networking <small>networking/</small></a><a href="../../networking/fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../../networking/addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../../networking/protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../../networking/packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../../linux/">Linux <small>linux/</small></a><a href="../../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../../web-security/">Web Security <small>web-security/</small></a><a href="../../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../../api-security/">API Security <small>api-security/</small></a><a href="../../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../../active-directory/">Active Directory <small>active-directory/</small></a><a href="../../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../../tools/">Tools <small>tools/</small></a><a href="../../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../">Labs <small>labs/</small></a><a href="../lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="./">Guided Labs <small>labs/guided-labs/</small></a><a href="../report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

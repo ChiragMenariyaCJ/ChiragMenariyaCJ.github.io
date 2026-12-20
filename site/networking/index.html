@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>Networking · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/networking/">
+<link rel="stylesheet" href="../stylesheets/security.css">
+<script defer src="../javascripts/security.js"></script>
+<script defer src="../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href=".."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href=".." >Home</a>
+
+<a href="../portfolio/" >Projects</a>
+
+<a href="../assessments/" >Case study</a>
+
+<a href="../about/" >Experience</a>
+
+<a href="../labs/dashboard/" >Labs</a>
+
+<a href="../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../knowledge/">All topics</a>
+<a href="../learning-path/">Learning path</a>
+<a href="../labs/dashboard/">Lab dashboard</a>
+<a href="../glossary/">Glossary</a>
+
+<details><summary>Networking</summary>
+<a href="./">Overview</a><a href="fundamentals/">Models &amp; Routing</a><a href="addressing-subnetting/">Addressing &amp; Subnetting</a><a href="protocols-services/">Protocols &amp; Services</a><a href="packet-analysis/">Packet Analysis</a>
+</details>
+
+
+<small>On this page</small>
+
+<a href="#what-you-will-be-able-to-do">What you will be able to do</a>
+
+<a href="#four-week-route">Four-week route</a>
+
+<a href="#a-repeatable-way-to-reason-about-a-connection">A repeatable way to reason about a connection</a>
+
+<a href="#capstone">Capstone</a>
+
+<a href="#knowledge-check">Knowledge check</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="..">cj@portfolio</a> <span>~/networking</span></div><h1 id="networking">Networking</h1>
+<p>A network is where systems expose trust. This four-week track takes you from moving a packet across a LAN to explaining a capture, calculating a subnet, and deciding whether an observation is normal, misconfigured, or suspicious.</p>
+<div class="admonition warning">
+<p class="admonition-title">Use an isolated lab</p>
+<p>Run discovery and capture exercises only on systems and networks you own or are explicitly authorised to test. Examples use loopback, private lab ranges, or the documentation ranges <code>192.0.2.0/24</code>, <code>198.51.100.0/24</code>, and <code>203.0.113.0/24</code>.</p>
+</div>
+<h2 id="what-you-will-be-able-to-do">What you will be able to do</h2>
+<ul>
+<li>trace encapsulation from application data to a physical or wireless frame;</li>
+<li>calculate IPv4 networks, host ranges, broadcasts, and route matches;</li>
+<li>explain ARP, DHCP, DNS, TCP, UDP, HTTP, and TLS from packet evidence;</li>
+<li>distinguish switching, routing, NAT, and firewall decisions;</li>
+<li>capture traffic safely and use filters to answer a specific question; and</li>
+<li>write a short network finding with evidence and a practical fix.</li>
+</ul>
+<h2 id="four-week-route">Four-week route</h2>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Study</th>
+<th>Build</th>
+<th>Checkpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="fundamentals/">Models, frames, switches, and routes</a></td>
+<td>Draw your lab and follow one connection through every layer</td>
+<td>Explain what changes at each routed hop</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="addressing-subnetting/">Addressing and subnetting</a></td>
+<td>Divide a <code>/24</code> into four usable networks</td>
+<td>Calculate each range without a calculator</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="protocols-services/">Protocols and services</a></td>
+<td>Observe DNS and a TCP handshake in your own lab</td>
+<td>Reconstruct the conversation from a capture</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="packet-analysis/">Packet analysis and troubleshooting</a></td>
+<td>Investigate a deliberately broken local service</td>
+<td>Produce a one-page evidence note</td>
+</tr>
+</tbody>
+</table>
+<p>Spend 45-60 minutes reading, then at least the same amount of time doing the lab. Repeat the checkpoints from memory at the end of each week.</p>
+<h2 id="a-repeatable-way-to-reason-about-a-connection">A repeatable way to reason about a connection</h2>
+<p>When a service does not work, avoid random commands. Ask these questions in order:</p>
+<ol>
+<li><strong>Name:</strong> Did the hostname resolve to the expected address?</li>
+<li><strong>Route:</strong> Is the destination local, or which gateway will receive it?</li>
+<li><strong>Neighbour:</strong> Can the host resolve the next hop to a link-layer address?</li>
+<li><strong>Transport:</strong> Did the TCP handshake complete, or did a UDP response return?</li>
+<li><strong>Encryption:</strong> Did the TLS handshake succeed and present the expected identity?</li>
+<li><strong>Application:</strong> Did the server return a valid protocol response?</li>
+</ol>
+<p>That sequence is useful in operations, incident response, and authorised penetration tests because it turns a vague symptom into a falsifiable hypothesis.</p>
+<h2 id="capstone">Capstone</h2>
+<p>Create two small virtual machines on a host-only network. Run an HTTP service on one, access it from the other, and collect:</p>
+<ul>
+<li>interface addresses and routing tables;</li>
+<li>the ARP or neighbour-cache entry for the peer;</li>
+<li>a DNS lookup if you assign a local name;</li>
+<li>a filtered packet capture showing connection setup and teardown; and</li>
+<li>a diagram that labels the client socket, server socket, switch, and any gateway.</li>
+</ul>
+<p>Then break one thing at a time: stop the service, use the wrong port, remove the route, or deny the port with a local firewall. For each failure, record the symptom, the layer, the confirming command, and the repair.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<p>You are ready to move on when you can answer these without notes:</p>
+<ol>
+<li>Why does a switch learn MAC addresses but a router make decisions using IP prefixes?</li>
+<li>What is the difference between a closed port, a filtered port, and an unreachable host?</li>
+<li>Why can two hosts share the same subnet mask yet still fail to communicate?</li>
+<li>Which packet fields prove that a TCP handshake completed?</li>
+<li>What evidence separates a DNS problem from a TLS certificate problem?</li>
+</ol>
+<p>Continue with <a href="../linux/">Linux for security practitioners</a> or apply the workflow with <a href="../tools/nmap/">Nmap</a> and <a href="../tools/wireshark/">Wireshark</a>.</p>
+
+<div class="pager">
+<a href="../learning-path/">← Path</a>
+<a href="fundamentals/">Models &amp; Routing →</a>
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../study-guide/">Study guide</a><a href="../resources/">Resources</a><a href="../visitor-counter/">Visits</a><a href="../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="..">Chirag Menariya <small>.</small></a><a href="../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../study-guide/">Study Guide <small>study-guide/</small></a><a href="../glossary/">Glossary <small>glossary/</small></a><a href="../resources/">Official Resources <small>resources/</small></a><a href="../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../portfolio/">Portfolio <small>portfolio/</small></a><a href="../assessments/">Assessments <small>assessments/</small></a><a href="../about/">About <small>about/</small></a><a href="../learning-path/">Path <small>learning-path/</small></a><a href="./">Networking <small>networking/</small></a><a href="fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../linux/">Linux <small>linux/</small></a><a href="../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../web-security/">Web Security <small>web-security/</small></a><a href="../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../api-security/">API Security <small>api-security/</small></a><a href="../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../active-directory/">Active Directory <small>active-directory/</small></a><a href="../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../tools/">Tools <small>tools/</small></a><a href="../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../labs/">Labs <small>labs/</small></a><a href="../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

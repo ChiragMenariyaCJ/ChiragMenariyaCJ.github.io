@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>AD Assessment Workflow · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/active-directory/ad-assessment/">
+<link rel="stylesheet" href="../../stylesheets/security.css">
+<script defer src="../../javascripts/security.js"></script>
+<script defer src="../../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="../.."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href="../.." >Home</a>
+
+<a href="../../portfolio/" >Projects</a>
+
+<a href="../../assessments/" >Case study</a>
+
+<a href="../../about/" >Experience</a>
+
+<a href="../../labs/dashboard/" >Labs</a>
+
+<a href="../../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../../knowledge/">All topics</a>
+<a href="../../learning-path/">Learning path</a>
+<a href="../../labs/dashboard/">Lab dashboard</a>
+<a href="../../glossary/">Glossary</a>
+
+<details><summary>Active Directory</summary>
+<a href="../">Overview</a><a href="../ad-foundations/">AD Foundations</a><a href="./">AD Assessment Workflow</a><a href="../identity-attack-paths/">Identity Attack Paths</a>
+</details>
+
+
+<small>On this page</small>
+
+<a href="#learning-objectives">Learning objectives</a>
+
+<a href="#1-scope-the-identity-plane">1. Scope the identity plane</a>
+
+<a href="#2-collect-supplied-context-first">2. Collect supplied context first</a>
+
+<a href="#3-build-a-read-only-inventory">3. Build a read-only inventory</a>
+
+<a href="#4-review-privileged-identities">4. Review privileged identities</a>
+
+<a href="#5-review-account-hygiene">5. Review account hygiene</a>
+
+<a href="#6-review-delegation-and-directory-permissions">6. Review delegation and directory permissions</a>
+
+<a href="#7-review-authentication-and-protocol-policy">7. Review authentication and protocol policy</a>
+
+<a href="#8-review-group-policy">8. Review Group Policy</a>
+
+<a href="#9-build-control-paths">9. Build control paths</a>
+
+<a href="#10-validate-safely">10. Validate safely</a>
+
+<a href="#11-report-for-remediation">11. Report for remediation</a>
+
+<a href="#practical-exercise-read-only-lab-review">Practical exercise: read-only lab review</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="../..">cj@portfolio</a> <span>~/active-directory/ad-assessment</span></div><h1 id="active-directory-assessment-workflow">Active Directory Assessment Workflow</h1>
+<p>An AD assessment should explain where identity control differs from intended design. Begin with architecture and read-only inventory, form hypotheses, and validate only the minimum required in an isolated or explicitly authorised domain.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul>
+<li>define an AD-specific scope and safety plan;</li>
+<li>collect a structured inventory with built-in administrative tools;</li>
+<li>compare direct and transitive privilege;</li>
+<li>review authentication, delegation, policy, and operational hygiene;</li>
+<li>produce evidence that administrators can verify and fix.</li>
+</ul>
+<h2 id="1-scope-the-identity-plane">1. Scope the identity plane</h2>
+<p>Clarify:</p>
+<ul>
+<li>forest/domain names and trust relationships;</li>
+<li>in-scope controllers, servers, clients, and certificate services;</li>
+<li>supplied user and administrator lab identities;</li>
+<li>permitted queries and prohibited credential techniques;</li>
+<li>whether configuration changes or service restarts are allowed;</li>
+<li>sensitive accounts, systems, and business windows;</li>
+<li>log collection, traffic identification, and emergency contact;</li>
+<li>cleanup and snapshot/rollback plan.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">High-impact techniques need separate approval</p>
+<p>Password spraying, credential extraction, ticket abuse, relay, persistence, GPO modification, and domain-wide changes can cause harm. They are not implied by permission to perform read-only enumeration.</p>
+</div>
+<h2 id="2-collect-supplied-context-first">2. Collect supplied context first</h2>
+<p>Request diagrams, privileged-role lists, service-account register, trust inventory, GPO design, tiering standard, password/authentication policy, exception register, and previous findings.</p>
+<p>Write expected state before querying observed state. This prevents every complex configuration from being mislabeled as a vulnerability.</p>
+<h2 id="3-build-a-read-only-inventory">3. Build a read-only inventory</h2>
+<p>On a lab management host with the ActiveDirectory PowerShell module and an authorised account, start with narrow queries:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">Get-ADForest</span>
+<span class="nb">Get-ADDomain</span>
+<span class="nb">Get-ADDomainController</span> <span class="n">-Filter</span> <span class="p">*</span>
+<span class="nb">Get-ADTrust</span> <span class="n">-Filter</span> <span class="p">*</span>
+</code></pre></div>
+<p>Inventory OUs and GPO links with standard administration tooling. For accounts and computers, select only fields you need rather than exporting every attribute.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">Get-ADUser</span> <span class="n">-Filter</span> <span class="p">*</span> <span class="n">-Properties</span> <span class="n">Enabled</span><span class="p">,</span><span class="n">LastLogonDate</span> <span class="p">|</span>
+  <span class="nb">Select-Object</span> <span class="n">SamAccountName</span><span class="p">,</span><span class="n">Enabled</span><span class="p">,</span><span class="n">LastLogonDate</span>
+
+<span class="nb">Get-ADComputer</span> <span class="n">-Filter</span> <span class="p">*</span> <span class="n">-Properties</span> <span class="n">Enabled</span><span class="p">,</span><span class="n">OperatingSystem</span><span class="p">,</span><span class="n">LastLogonDate</span> <span class="p">|</span>
+  <span class="nb">Select-Object</span> <span class="n">Name</span><span class="p">,</span><span class="n">Enabled</span><span class="p">,</span><span class="n">OperatingSystem</span><span class="p">,</span><span class="n">LastLogonDate</span>
+</code></pre></div>
+<p>Treat <code>LastLogonDate</code> and similar replicated/convenience values as evidence with limitations, not a perfect activity record. Agree inactivity criteria with the system owner.</p>
+<h2 id="4-review-privileged-identities">4. Review privileged identities</h2>
+<p>Start from the organisation's privileged-role definition, then examine:</p>
+<ul>
+<li>direct and nested membership of privileged groups;</li>
+<li>accounts with delegated control over privileged objects;</li>
+<li>owners and ACL editors of privileged groups/OUs;</li>
+<li>identities that can edit or link influential GPOs;</li>
+<li>local administration on controllers and management hosts;</li>
+<li>service, scheduled task, backup, and automation identities;</li>
+<li>emergency/break-glass accounts and monitoring;</li>
+<li>separation between admin and everyday identities.</li>
+</ul>
+<p>Do not assume that a non-member is non-privileged. Control over an administrator's account, group, system, policy, or credential path can be equivalent.</p>
+<h2 id="5-review-account-hygiene">5. Review account hygiene</h2>
+<p>Evaluate against documented lifecycle policy:</p>
+<ul>
+<li>disabled versus removed accounts;</li>
+<li>stale users and computers;</li>
+<li>accounts without an owner;</li>
+<li>password-not-required or non-expiring exceptions;</li>
+<li>interactive sign-in rights for service identities;</li>
+<li>managed service-account adoption;</li>
+<li>joiner/mover/leaver timing;</li>
+<li>privileged account naming and use;</li>
+<li>lockout, recovery, and multi-factor controls in the wider identity design.</li>
+</ul>
+<p>Avoid dumping password-related material. Configuration and lifecycle evidence are sufficient for many findings.</p>
+<h2 id="6-review-delegation-and-directory-permissions">6. Review delegation and directory permissions</h2>
+<p>For high-value OUs, groups, accounts, computers, GPOs, and certificate-related objects, record:</p>
+<ul>
+<li>owner;</li>
+<li>explicit and inherited access entries;</li>
+<li>principal receiving the right;</li>
+<li>exact right and affected attributes;</li>
+<li>business justification;</li>
+<li>whether the path crosses a trust/tier boundary.</li>
+</ul>
+<p>Look for rights that permit membership change, password reset, attribute modification, child-object creation, ownership change, or ACL modification. Validate with the owner and configuration evidence before attempting a change.</p>
+<h2 id="7-review-authentication-and-protocol-policy">7. Review authentication and protocol policy</h2>
+<p>With administrators, examine:</p>
+<ul>
+<li>Kerberos encryption and delegation requirements;</li>
+<li>duplicate or unexpected SPNs;</li>
+<li>NTLM audit data and legacy dependencies;</li>
+<li>LDAP signing/channel-binding posture according to supported systems;</li>
+<li>SMB signing and legacy SMB usage;</li>
+<li>privileged logon locations;</li>
+<li>time synchronisation and DNS health;</li>
+<li>local administrator password management;</li>
+<li>remote administration restrictions.</li>
+</ul>
+<p>Avoid one-setting recommendations that break required legacy services. Provide a staged migration: inventory, audit, remediate dependencies, enforce, and monitor.</p>
+<h2 id="8-review-group-policy">8. Review Group Policy</h2>
+<p>For each high-impact GPO:</p>
+<ul>
+<li>purpose, owner, link location, precedence, and filtering;</li>
+<li>who can edit the GPO and who can change the link;</li>
+<li>permissions on referenced scripts, installers, or shares;</li>
+<li>security settings and preference items;</li>
+<li>whether it applies to controllers or privileged workstations;</li>
+<li>change monitoring, backup, and recovery.</li>
+</ul>
+<p>An apparently safe GPO can be controlled indirectly through a writable script path.</p>
+<h2 id="9-build-control-paths">9. Build control paths</h2>
+<p>Represent observations as edges:</p>
+<div class="highlight"><pre><span></span><code>Helpdesk Group --can reset password of--&gt; App Admin
+App Admin --local admin on--&gt; Management Server
+Management Server --used by--&gt; Domain Operator
+</code></pre></div>
+<p>For each path, ask:</p>
+<ul>
+<li>Is every edge verified and current?</li>
+<li>What prerequisite identity is required?</li>
+<li>Does the path cross an intended administrative tier?</li>
+<li>Which single remediation breaks the most risky paths?</li>
+<li>What audit event would show use or modification of the edge?</li>
+</ul>
+<h2 id="10-validate-safely">10. Validate safely</h2>
+<p>Prefer, in order:</p>
+<ol>
+<li>documented configuration and ACL evidence;</li>
+<li>effective-access calculation with administrators;</li>
+<li>a disposable canary object in a test OU;</li>
+<li>a reversible change in the isolated lab with a snapshot;</li>
+<li>more invasive proof only if specifically required and authorised.</li>
+</ol>
+<p>Never reset a real user's password, add yourself to a production group, or alter a live GPO simply to demonstrate a permission.</p>
+<h2 id="11-report-for-remediation">11. Report for remediation</h2>
+<p>A useful AD finding identifies:</p>
+<ul>
+<li>starting principal and required access;</li>
+<li>each verified control edge;</li>
+<li>target privilege or system;</li>
+<li>intended versus observed design;</li>
+<li>minimum proof and evidence source;</li>
+<li>realistic impact and constraints;</li>
+<li>root-cause remediation at the best choke point;</li>
+<li>monitoring and retest plan.</li>
+</ul>
+<h2 id="practical-exercise-read-only-lab-review">Practical exercise: read-only lab review</h2>
+<ol>
+<li>Define scope and prohibited techniques.</li>
+<li>Inventory forest, domain, controllers, trusts, OUs, and GPOs.</li>
+<li>Select only the necessary user/computer fields.</li>
+<li>Map nested membership for three role groups.</li>
+<li>Review owners/ACLs of five high-value objects.</li>
+<li>trace two control paths and mark every assumption.</li>
+<li>choose a configuration-based or canary validation.</li>
+<li>write remediation that breaks the path without disrupting legitimate delegation.</li>
+<li>define a detection signal and retest.</li>
+</ol>
+<p>Next: <a href="../identity-attack-paths/">Identity attack paths</a>.</p>
+
+<div class="pager">
+<a href="../ad-foundations/">← AD Foundations</a>
+<a href="../identity-attack-paths/">Identity Attack Paths →</a>
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../../study-guide/">Study guide</a><a href="../../resources/">Resources</a><a href="../../visitor-counter/">Visits</a><a href="../../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="../..">Chirag Menariya <small>.</small></a><a href="../../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../../study-guide/">Study Guide <small>study-guide/</small></a><a href="../../glossary/">Glossary <small>glossary/</small></a><a href="../../resources/">Official Resources <small>resources/</small></a><a href="../../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../../portfolio/">Portfolio <small>portfolio/</small></a><a href="../../assessments/">Assessments <small>assessments/</small></a><a href="../../about/">About <small>about/</small></a><a href="../../learning-path/">Path <small>learning-path/</small></a><a href="../../networking/">Networking <small>networking/</small></a><a href="../../networking/fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../../networking/addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../../networking/protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../../networking/packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../../linux/">Linux <small>linux/</small></a><a href="../../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../../web-security/">Web Security <small>web-security/</small></a><a href="../../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../../api-security/">API Security <small>api-security/</small></a><a href="../../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../">Active Directory <small>active-directory/</small></a><a href="../ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="./">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../../tools/">Tools <small>tools/</small></a><a href="../../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../../labs/">Labs <small>labs/</small></a><a href="../../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

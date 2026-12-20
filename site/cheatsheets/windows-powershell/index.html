@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>Windows &amp; PowerShell · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/cheatsheets/windows-powershell/">
+<link rel="stylesheet" href="../../stylesheets/security.css">
+<script defer src="../../javascripts/security.js"></script>
+<script defer src="../../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="../.."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href="../.." >Home</a>
+
+<a href="../../portfolio/" >Projects</a>
+
+<a href="../../assessments/" >Case study</a>
+
+<a href="../../about/" >Experience</a>
+
+<a href="../../labs/dashboard/" >Labs</a>
+
+<a href="../../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../../knowledge/">All topics</a>
+<a href="../../learning-path/">Learning path</a>
+<a href="../../labs/dashboard/">Lab dashboard</a>
+<a href="../../glossary/">Glossary</a>
+
+<details><summary>Cheatsheets</summary>
+<a href="../">Overview</a><a href="../linux/">Linux</a><a href="../networking/">Networking</a><a href="../http/">HTTP</a><a href="./">Windows &amp; PowerShell</a>
+</details>
+
+
+<small>On this page</small>
+
+<a href="#identity-and-host">Identity and host</a>
+
+<a href="#files-and-hashes">Files and hashes</a>
+
+<a href="#processes-and-services">Processes and services</a>
+
+<a href="#network">Network</a>
+
+<a href="#events">Events</a>
+
+<a href="#tasks-and-startup">Tasks and startup</a>
+
+<a href="#defender-and-firewall-state">Defender and firewall state</a>
+
+<a href="#powershell-habits">PowerShell habits</a>
+
+<a href="#evidence-export">Evidence export</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="../..">cj@portfolio</a> <span>~/cheatsheets/windows-powershell</span></div><h1 id="windows-and-powershell-reference">Windows and PowerShell reference</h1>
+<p>These commands support authorised administration and lab investigation. Start PowerShell without elevation; elevate only for a specific approved task.</p>
+<h2 id="identity-and-host">Identity and host</h2>
+<div class="highlight"><pre><span></span><code><span class="n">whoami</span>
+<span class="n">whoami</span> <span class="p">/</span><span class="n">groups</span>
+<span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="n">o</span>
+<span class="nb">Get-ComputerInfo</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">WindowsProductName</span><span class="p">,</span> <span class="n">WindowsVersion</span><span class="p">,</span> <span class="n">OsBuildNumber</span>
+<span class="nb">Get-CimInstance</span> <span class="n">Win32_OperatingSystem</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">Caption</span><span class="p">,</span> <span class="n">Version</span><span class="p">,</span> <span class="n">LastBootUpTime</span>
+<span class="nb">Get-TimeZone</span>
+</code></pre></div>
+<h2 id="files-and-hashes">Files and hashes</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">Get-Location</span>
+<span class="nb">Get-ChildItem</span> <span class="n">-Force</span> <span class="n">-LiteralPath</span> <span class="s1">'C:\Path'</span>
+<span class="nb">Get-Item</span> <span class="n">-Force</span> <span class="n">-LiteralPath</span> <span class="s1">'C:\Path\file.txt'</span> <span class="p">|</span> <span class="nb">Format-List</span> <span class="p">*</span>
+<span class="nb">Get-FileHash</span> <span class="n">-Algorithm</span> <span class="n">SHA256</span> <span class="n">-LiteralPath</span> <span class="s1">'C:\Path\file.txt'</span>
+<span class="nb">Get-Acl</span> <span class="n">-LiteralPath</span> <span class="s1">'C:\Path\file.txt'</span> <span class="p">|</span> <span class="nb">Format-List</span>
+<span class="nb">Get-AuthenticodeSignature</span> <span class="n">-LiteralPath</span> <span class="s1">'C:\Path\program.exe'</span>
+</code></pre></div>
+<p>Use <code>-LiteralPath</code> when input should not treat <code>*</code>, <code>?</code>, or brackets as wildcards.</p>
+<h2 id="processes-and-services">Processes and services</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">Get-Process</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">CPU</span> <span class="n">-Descending</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">20</span>
+<span class="nb">Get-CimInstance</span> <span class="n">Win32_Process</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">ProcessId</span><span class="p">,</span> <span class="n">ParentProcessId</span><span class="p">,</span> <span class="n">Name</span><span class="p">,</span> <span class="n">CommandLine</span>
+<span class="nb">Get-Service</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">Status</span><span class="p">,</span> <span class="n">Name</span>
+<span class="nb">Get-Service</span> <span class="n">-Name</span> <span class="s1">'Spooler'</span>
+<span class="nb">Get-CimInstance</span> <span class="n">Win32_Service</span> <span class="n">-Filter</span> <span class="s2">"Name='Spooler'"</span> <span class="p">|</span>
+  <span class="nb">Select-Object</span> <span class="n">Name</span><span class="p">,</span> <span class="n">State</span><span class="p">,</span> <span class="n">StartMode</span><span class="p">,</span> <span class="n">StartName</span><span class="p">,</span> <span class="n">PathName</span>
+</code></pre></div>
+<p>Command lines can contain sensitive values. Limit collection and redact exports.</p>
+<h2 id="network">Network</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">Get-NetIPConfiguration</span>
+<span class="nb">Get-NetIPAddress</span>
+<span class="nb">Get-NetRoute</span> <span class="n">-AddressFamily</span> <span class="n">IPv4</span>
+<span class="nb">Get-NetNeighbor</span>
+<span class="nb">Get-NetTCPConnection</span> <span class="n">-State</span> <span class="n">Listen</span>
+<span class="nb">Get-NetUDPEndpoint</span>
+<span class="nb">Resolve-DnsName</span> <span class="n">example</span><span class="p">.</span><span class="n">com</span>
+<span class="nb">Test-NetConnection</span> <span class="n">192</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">2</span><span class="p">.</span><span class="n">10</span> <span class="n">-Port</span> <span class="n">443</span> <span class="n">-InformationLevel</span> <span class="n">Detailed</span>
+</code></pre></div>
+<h2 id="events">Events</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">Get-WinEvent</span> <span class="n">-ListLog</span> <span class="p">*</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">LogName</span><span class="p">,</span> <span class="n">RecordCount</span><span class="p">,</span> <span class="n">IsEnabled</span>
+<span class="nb">Get-WinEvent</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span><span class="n">LogName</span><span class="p">=</span><span class="s1">'System'</span><span class="p">;</span> <span class="n">Level</span><span class="p">=</span><span class="n">1</span><span class="p">,</span><span class="n">2</span><span class="p">,</span><span class="n">3</span><span class="p">;</span> <span class="n">StartTime</span><span class="p">=(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddHours</span><span class="p">(-</span><span class="n">1</span><span class="p">)}</span>
+<span class="nb">Get-WinEvent</span> <span class="n">-FilterHashtable</span> <span class="p">@{</span><span class="n">LogName</span><span class="p">=</span><span class="s1">'Security'</span><span class="p">;</span> <span class="n">Id</span><span class="p">=</span><span class="n">4624</span><span class="p">;</span> <span class="n">StartTime</span><span class="p">=(</span><span class="nb">Get-Date</span><span class="p">).</span><span class="n">AddHours</span><span class="p">(-</span><span class="n">1</span><span class="p">)}</span> <span class="n">-MaxEvents</span> <span class="n">20</span>
+</code></pre></div>
+<p>Access to the Security log may require elevation. Event IDs have version- and context-specific fields; inspect the full event rather than relying only on the ID.</p>
+<h2 id="tasks-and-startup">Tasks and startup</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">Get-ScheduledTask</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">TaskPath</span><span class="p">,</span> <span class="n">TaskName</span><span class="p">,</span> <span class="n">State</span>
+<span class="nb">Get-CimInstance</span> <span class="n">Win32_StartupCommand</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Command</span><span class="p">,</span> <span class="n">Location</span><span class="p">,</span> <span class="n">User</span>
+<span class="nb">Get-ItemProperty</span> <span class="s1">'HKLM:\Software\Microsoft\Windows\CurrentVersion\Run'</span>
+<span class="nb">Get-ItemProperty</span> <span class="s1">'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'</span>
+</code></pre></div>
+<p>Review the execution identity, action path, arguments, triggers, and permissions on every referenced file and directory.</p>
+<h2 id="defender-and-firewall-state">Defender and firewall state</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">Get-NetFirewallProfile</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Enabled</span><span class="p">,</span> <span class="n">DefaultInboundAction</span><span class="p">,</span> <span class="n">DefaultOutboundAction</span>
+<span class="nb">Get-NetFirewallRule</span> <span class="n">-Enabled</span> <span class="n">True</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">DisplayName</span><span class="p">,</span> <span class="n">Direction</span><span class="p">,</span> <span class="n">Action</span><span class="p">,</span> <span class="n">Profile</span>
+<span class="nb">Get-MpComputerStatus</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">AntivirusEnabled</span><span class="p">,</span> <span class="n">RealTimeProtectionEnabled</span><span class="p">,</span> <span class="n">AntivirusSignatureLastUpdated</span>
+</code></pre></div>
+<p>Availability depends on edition, installed security product, policy, and permissions. Do not disable controls for troubleshooting; inspect their logs and policy.</p>
+<h2 id="powershell-habits">PowerShell habits</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">Get-Help</span> <span class="nb">Get-WinEvent</span> <span class="n">-Full</span>
+<span class="nb">Get-Command</span> <span class="nb">Get-NetTCPConnection</span> <span class="n">-Syntax</span>
+<span class="nb">Get-Member</span> <span class="n">-InputObject</span> <span class="p">(</span><span class="nb">Get-Process</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">1</span><span class="p">)</span>
+</code></pre></div>
+<ul>
+<li>Keep objects in the pipeline until final display or export.</li>
+<li>Prefer explicit parameter names in scripts.</li>
+<li>Use <code>-WhatIf</code> and <code>-Confirm</code> when a changing cmdlet supports them.</li>
+<li>Do not download and execute unreviewed scripts.</li>
+<li>Do not weaken execution policy as a substitute for understanding trust and signing.</li>
+<li>Export sensitive evidence only to an approved protected location.</li>
+</ul>
+<h2 id="evidence-export">Evidence export</h2>
+<div class="highlight"><pre><span></span><code><span class="nv">$casePath</span> <span class="p">=</span> <span class="s1">'C:\Lab\case-001'</span>
+<span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Path</span> <span class="nv">$casePath</span> <span class="n">-ErrorAction</span> <span class="n">Stop</span>
+<span class="nb">Get-NetTCPConnection</span> <span class="p">|</span> <span class="nb">Export-Csv</span> <span class="n">-NoTypeInformation</span> <span class="n">-LiteralPath</span> <span class="s2">"$casePath\tcp.csv"</span>
+<span class="nb">Get-FileHash</span> <span class="n">-Algorithm</span> <span class="n">SHA256</span> <span class="n">-LiteralPath</span> <span class="s2">"$casePath\tcp.csv"</span>
+</code></pre></div>
+<p>This example creates files. Use a lab path you own and record collection time, account, host, and timezone.</p>
+<p>Return to <a href="../">Cheatsheets</a> or continue to <a href="../../active-directory/">Active Directory</a>.</p>
+
+<div class="pager">
+<a href="../http/">← HTTP</a>
+<a href="../../labs/">Overview →</a>
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../../study-guide/">Study guide</a><a href="../../resources/">Resources</a><a href="../../visitor-counter/">Visits</a><a href="../../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="../..">Chirag Menariya <small>.</small></a><a href="../../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../../study-guide/">Study Guide <small>study-guide/</small></a><a href="../../glossary/">Glossary <small>glossary/</small></a><a href="../../resources/">Official Resources <small>resources/</small></a><a href="../../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../../portfolio/">Portfolio <small>portfolio/</small></a><a href="../../assessments/">Assessments <small>assessments/</small></a><a href="../../about/">About <small>about/</small></a><a href="../../learning-path/">Path <small>learning-path/</small></a><a href="../../networking/">Networking <small>networking/</small></a><a href="../../networking/fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../../networking/addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../../networking/protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../../networking/packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../../linux/">Linux <small>linux/</small></a><a href="../../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../../web-security/">Web Security <small>web-security/</small></a><a href="../../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../../api-security/">API Security <small>api-security/</small></a><a href="../../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../../active-directory/">Active Directory <small>active-directory/</small></a><a href="../../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../../tools/">Tools <small>tools/</small></a><a href="../../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../">Cheatsheets <small>cheatsheets/</small></a><a href="../linux/">Linux <small>cheatsheets/linux/</small></a><a href="../networking/">Networking <small>cheatsheets/networking/</small></a><a href="../http/">HTTP <small>cheatsheets/http/</small></a><a href="./">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../../labs/">Labs <small>labs/</small></a><a href="../../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

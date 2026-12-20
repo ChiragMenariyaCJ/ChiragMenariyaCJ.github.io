@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>HTTP &amp; Browser Foundations · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/web-security/http-foundations/">
+<link rel="stylesheet" href="../../stylesheets/security.css">
+<script defer src="../../javascripts/security.js"></script>
+<script defer src="../../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="../.."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href="../.." >Home</a>
+
+<a href="../../portfolio/" >Projects</a>
+
+<a href="../../assessments/" >Case study</a>
+
+<a href="../../about/" >Experience</a>
+
+<a href="../../labs/dashboard/" >Labs</a>
+
+<a href="../../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../../knowledge/">All topics</a>
+<a href="../../learning-path/">Learning path</a>
+<a href="../../labs/dashboard/">Lab dashboard</a>
+<a href="../../glossary/">Glossary</a>
+
+<details><summary>Web Security</summary>
+<a href="../">Overview</a><a href="./">HTTP &amp; Browser Foundations</a><a href="../testing-workflow/">Web Testing Workflow</a><a href="../vulnerability-classes/">Vulnerability Classes</a>
+</details>
+
+
+<small>On this page</small>
+
+<a href="#learning-objectives">Learning objectives</a>
+
+<a href="#1-anatomy-of-a-request">1. Anatomy of a request</a>
+
+<a href="#2-anatomy-of-a-response">2. Anatomy of a response</a>
+
+<a href="#3-urls-origins-and-sites">3. URLs, origins, and sites</a>
+
+<a href="#4-cookies-and-sessions">4. Cookies and sessions</a>
+
+<a href="#5-same-origin-policy-and-cors">5. Same-origin policy and CORS</a>
+
+<a href="#6-browser-security-controls">6. Browser security controls</a>
+
+<a href="#7-caching-and-intermediaries">7. Caching and intermediaries</a>
+
+<a href="#practical-exercise-annotate-one-transaction">Practical exercise: annotate one transaction</a>
+
+<a href="#knowledge-check">Knowledge check</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="../..">cj@portfolio</a> <span>~/web-security/http-foundations</span></div><h1 id="http-and-browser-foundations">HTTP and Browser Foundations</h1>
+<p>Web testing becomes much easier when every browser action can be translated into an HTTP exchange and every security control can be placed at a trust boundary.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul>
+<li>read and explain requests and responses;</li>
+<li>distinguish origin, site, host, and URL;</li>
+<li>understand cookies, sessions, caching, and redirects;</li>
+<li>explain the browser's same-origin model and CORS;</li>
+<li>capture clean baseline evidence in a local lab.</li>
+</ul>
+<h2 id="1-anatomy-of-a-request">1. Anatomy of a request</h2>
+<div class="highlight"><pre><span></span><code><span class="nf">POST</span> <span class="nn">/profile/display-name</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<span class="na">Host</span><span class="o">:</span> <span class="l">app.lab.test</span>
+<span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/x-www-form-urlencoded</span>
+<span class="na">Cookie</span><span class="o">:</span> <span class="l">session=[redacted]</span>
+<span class="na">Origin</span><span class="o">:</span> <span class="l">http://app.lab.test</span>
+<span class="na">Content-Length</span><span class="o">:</span> <span class="l">21</span>
+
+<span class="nt">display_name</span><span class="o">=</span><span class="s">Student</span>
+</code></pre></div>
+<p>Read it in layers:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Method</td>
+<td>Is this intended to read, create, replace, modify, or delete state?</td>
+</tr>
+<tr>
+<td>Path/query</td>
+<td>Which resource and identifiers are selected?</td>
+</tr>
+<tr>
+<td>Host</td>
+<td>Which virtual application should receive the request?</td>
+</tr>
+<tr>
+<td>Headers</td>
+<td>What representation, identity context, origin, and client behaviour are declared?</td>
+</tr>
+<tr>
+<td>Body</td>
+<td>What user-controlled fields cross the boundary?</td>
+</tr>
+</tbody>
+</table>
+<p>Methods describe intent, not permission. A <code>GET</code> can still change state in a poorly designed application, and a <code>POST</code> is not automatically protected.</p>
+<h2 id="2-anatomy-of-a-response">2. Anatomy of a response</h2>
+<div class="highlight"><pre><span></span><code><span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span> <span class="m">303</span> <span class="ne">See Other</span>
+<span class="na">Location</span><span class="o">:</span> <span class="l">/profile</span>
+<span class="na">Set-Cookie</span><span class="o">:</span> <span class="l">session=[redacted]; Path=/; HttpOnly; SameSite=Lax</span>
+<span class="na">Cache-Control</span><span class="o">:</span> <span class="l">no-store</span>
+<span class="na">Content-Length</span><span class="o">:</span> <span class="l">0</span>
+</code></pre></div>
+<p>Inspect:</p>
+<ul>
+<li>status and reason for it;</li>
+<li>redirect destination;</li>
+<li>cookies created or expired;</li>
+<li>caching rules;</li>
+<li>content type and character set;</li>
+<li>security policy headers;</li>
+<li>response body, including data not visible in the rendered page.</li>
+</ul>
+<p>Do not treat status codes as security controls. An application may return <code>200</code> with an error object, <code>404</code> to conceal a forbidden object, or <code>302</code> while still performing an action.</p>
+<h2 id="3-urls-origins-and-sites">3. URLs, origins, and sites</h2>
+<p>For <code>https://shop.lab.test:8443/account?id=7</code>:</p>
+<ul>
+<li>scheme: <code>https</code>;</li>
+<li>host: <code>shop.lab.test</code>;</li>
+<li>port: <code>8443</code>;</li>
+<li>path: <code>/account</code>;</li>
+<li>query: <code>id=7</code>;</li>
+<li>origin: scheme + host + port.</li>
+</ul>
+<p>Two resources are same-origin only when all three origin components match. "Site" is a different browser concept based broadly on the registrable domain plus scheme. This difference matters for cookie behaviour and cross-origin requests.</p>
+<h3 id="encoding-is-not-validation">Encoding is not validation</h3>
+<p>URL encoding, HTML entity encoding, Base64, and JSON escaping change representation. They do not make untrusted input safe for every context. Defence must match the final interpreter: SQL parameters for database queries, contextual output encoding for HTML, and strict allow-lists for server-side destinations.</p>
+<h2 id="4-cookies-and-sessions">4. Cookies and sessions</h2>
+<p>A cookie is a browser-managed name/value pair with scope and behaviour attributes.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Security purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Secure</code></td>
+<td>Send only over HTTPS</td>
+</tr>
+<tr>
+<td><code>HttpOnly</code></td>
+<td>Prevent ordinary script access; it does not stop all session abuse</td>
+</tr>
+<tr>
+<td><code>SameSite</code></td>
+<td>Restrict some cross-site sending; choose mode based on intended flows</td>
+</tr>
+<tr>
+<td><code>Path</code></td>
+<td>Limit path matching, not a strong isolation boundary</td>
+</tr>
+<tr>
+<td><code>Domain</code></td>
+<td>Control host/subdomain scope; narrow is usually safer</td>
+</tr>
+<tr>
+<td><code>Max-Age</code>/<code>Expires</code></td>
+<td>Persistent lifetime; absence normally creates a session cookie</td>
+</tr>
+</tbody>
+</table>
+<p>A session should be rotated after authentication and privilege changes, invalidated on logout or revocation, protected in transit, and bounded by idle and absolute lifetime. Test these behaviours with synthetic accounts, never by collecting another person's token.</p>
+<h2 id="5-same-origin-policy-and-cors">5. Same-origin policy and CORS</h2>
+<p>The same-origin policy limits how one origin can read another origin's resources in the browser. Cross-Origin Resource Sharing (CORS) is a server-declared relaxation of that read boundary.</p>
+<p>Important distinctions:</p>
+<ul>
+<li>CORS is not an authentication mechanism.</li>
+<li>A request may be sent even when the browser blocks script from reading the response.</li>
+<li>Preflight behaviour depends on method and headers.</li>
+<li>Credentialed cross-origin access needs an explicit allowed origin; broad reflection is risky.</li>
+<li>Server-side clients are not protected by browser CORS enforcement.</li>
+</ul>
+<p>When assessing a local lab, record the request <code>Origin</code>, response allow-origin value, whether credentials are included, and whether the browser permits the response to be read.</p>
+<h2 id="6-browser-security-controls">6. Browser security controls</h2>
+<h3 id="content-security-policy">Content Security Policy</h3>
+<p>CSP limits permitted script, style, frame, and connection sources. It can reduce the impact of some injection mistakes but should not replace output encoding or safe DOM APIs.</p>
+<h3 id="frame-protections">Frame protections</h3>
+<p><code>frame-ancestors</code> in CSP controls who may embed a page. This helps prevent interface redressing of sensitive actions.</p>
+<h3 id="transport-policy">Transport policy</h3>
+<p>HTTPS authenticates the server name (subject to certificate trust) and protects traffic in transit. Strict transport policy can instruct a browser to prefer HTTPS for later requests. It does not fix insecure application logic.</p>
+<h3 id="referrer-and-permissions-policy">Referrer and permissions policy</h3>
+<p>These policies reduce unintended metadata disclosure and constrain browser features. Evaluate them against application requirements rather than scoring headers by count.</p>
+<h2 id="7-caching-and-intermediaries">7. Caching and intermediaries</h2>
+<p>Browsers, reverse proxies, and CDNs may cache responses. Sensitive or user-specific content needs rules that prevent cross-user reuse. Ask:</p>
+<ul>
+<li>Which request values form the cache key?</li>
+<li>Does the response vary by authentication or content negotiation?</li>
+<li>Can private responses be stored by a shared cache?</li>
+<li>Do redirects or errors include sensitive query data?</li>
+<li>Does a logout remove browser-visible state?</li>
+</ul>
+<h2 id="practical-exercise-annotate-one-transaction">Practical exercise: annotate one transaction</h2>
+<p>Use browser developer tools against a local application you control.</p>
+<ol>
+<li>Sign in with a synthetic learner account.</li>
+<li>Clear the network panel and change a harmless profile field.</li>
+<li>Export or copy the request and response, redacting the session value.</li>
+<li>Label method, URL parts, identity carrier, content type, origin, state change, redirect, and cache policy.</li>
+<li>Repeat after logging out and compare the protected route's response.</li>
+<li>Write expected and observed behaviour in two sentences.</li>
+</ol>
+<h3 id="completion-criteria">Completion criteria</h3>
+<p>Another learner should be able to explain:</p>
+<ul>
+<li>which request caused the state change;</li>
+<li>how the server associated it with a user;</li>
+<li>which browser controls were relevant;</li>
+<li>what changed after logout;</li>
+<li>which details are observations rather than security conclusions.</li>
+</ul>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol>
+<li>Why is <code>POST</code> not itself a security control?</li>
+<li>Which URL components define an origin?</li>
+<li>What is the difference between CORS and authorisation?</li>
+<li>Why is encoding not the same as validation?</li>
+<li>Which cookie changes should follow a privilege increase?</li>
+</ol>
+<p>Next: <a href="../testing-workflow/">Web testing workflow</a>.</p>
+
+<div class="pager">
+<a href="../">← Overview</a>
+<a href="../testing-workflow/">Web Testing Workflow →</a>
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../../study-guide/">Study guide</a><a href="../../resources/">Resources</a><a href="../../visitor-counter/">Visits</a><a href="../../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="../..">Chirag Menariya <small>.</small></a><a href="../../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../../study-guide/">Study Guide <small>study-guide/</small></a><a href="../../glossary/">Glossary <small>glossary/</small></a><a href="../../resources/">Official Resources <small>resources/</small></a><a href="../../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../../portfolio/">Portfolio <small>portfolio/</small></a><a href="../../assessments/">Assessments <small>assessments/</small></a><a href="../../about/">About <small>about/</small></a><a href="../../learning-path/">Path <small>learning-path/</small></a><a href="../../networking/">Networking <small>networking/</small></a><a href="../../networking/fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../../networking/addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../../networking/protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../../networking/packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../../linux/">Linux <small>linux/</small></a><a href="../../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../">Web Security <small>web-security/</small></a><a href="./">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../../api-security/">API Security <small>api-security/</small></a><a href="../../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../../active-directory/">Active Directory <small>active-directory/</small></a><a href="../../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../../tools/">Tools <small>tools/</small></a><a href="../../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../../labs/">Labs <small>labs/</small></a><a href="../../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>Identity &amp; Authorization · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/api-security/identity-authorization/">
+<link rel="stylesheet" href="../../stylesheets/security.css">
+<script defer src="../../javascripts/security.js"></script>
+<script defer src="../../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="../.."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href="../.." >Home</a>
+
+<a href="../../portfolio/" >Projects</a>
+
+<a href="../../assessments/" >Case study</a>
+
+<a href="../../about/" >Experience</a>
+
+<a href="../../labs/dashboard/" >Labs</a>
+
+<a href="../../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../../knowledge/">All topics</a>
+<a href="../../learning-path/">Learning path</a>
+<a href="../../labs/dashboard/">Lab dashboard</a>
+<a href="../../glossary/">Glossary</a>
+
+<details><summary>API Security</summary>
+<a href="../">Overview</a><a href="../api-foundations/">API Foundations</a><a href="../api-testing-workflow/">API Testing Workflow</a><a href="./">Identity &amp; Authorization</a>
+</details>
+
+
+<small>On this page</small>
+
+<a href="#learning-objectives">Learning objectives</a>
+
+<a href="#1-identity-layers">1. Identity layers</a>
+
+<a href="#2-credential-types">2. Credential types</a>
+
+<a href="#3-oauth-roles-and-flow">3. OAuth roles and flow</a>
+
+<a href="#4-jwt-validation-checklist">4. JWT validation checklist</a>
+
+<a href="#5-scopes-roles-and-relationships">5. Scopes, roles, and relationships</a>
+
+<a href="#6-object-and-property-policy">6. Object and property policy</a>
+
+<a href="#7-token-lifecycle-tests">7. Token lifecycle tests</a>
+
+<a href="#8-failure-response-and-observability">8. Failure response and observability</a>
+
+<a href="#practical-exercise-policy-before-requests">Practical exercise: policy before requests</a>
+
+<a href="#knowledge-check">Knowledge check</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="../..">cj@portfolio</a> <span>~/api-security/identity-authorization</span></div><h1 id="api-identity-and-authorisation">API Identity and Authorisation</h1>
+<p>API security often fails when teams mix up the identity of the user, the identity of the client, and permission for a particular object or action. This module separates those decisions.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul>
+<li>distinguish API keys, sessions, access tokens, and service credentials;</li>
+<li>understand OAuth roles and token purpose at a conceptual level;</li>
+<li>review JWT validation requirements without trusting claims blindly;</li>
+<li>model scopes, roles, relationships, properties, and context;</li>
+<li>test token lifecycle and authorisation with synthetic identities.</li>
+</ul>
+<h2 id="1-identity-layers">1. Identity layers</h2>
+<p>A request may involve several principals:</p>
+<table>
+<thead>
+<tr>
+<th>Principal</th>
+<th>Example</th>
+<th>Security question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Human subject</td>
+<td>Learner A</td>
+<td>Which objects and actions belong to this person?</td>
+</tr>
+<tr>
+<td>Client</td>
+<td>Web app or CLI</td>
+<td>Is this client allowed to request this flow and audience?</td>
+</tr>
+<tr>
+<td>Workload</td>
+<td>Background service</td>
+<td>Which service identity and least privilege are required?</td>
+</tr>
+<tr>
+<td>Tenant</td>
+<td>Training organisation</td>
+<td>Is data isolated from other organisations?</td>
+</tr>
+<tr>
+<td>Delegator</td>
+<td>User granting access</td>
+<td>What consent, scope, and duration were granted?</td>
+</tr>
+</tbody>
+</table>
+<p>Log and enforce these separately where the architecture requires it.</p>
+<h2 id="2-credential-types">2. Credential types</h2>
+<h3 id="api-keys">API keys</h3>
+<p>API keys usually identify a client or project, not a human user. They should be scoped, rotated, stored as secrets, monitored, and transmitted only over protected channels. Do not place them in URLs, public client bundles, examples, or logs.</p>
+<h3 id="cookie-backed-sessions">Cookie-backed sessions</h3>
+<p>The browser holds an opaque session identifier while state lives server-side. Protect the cookie, rotate it at identity changes, and invalidate it on logout/revocation. When cookies are ambient, consider cross-site request protections for state changes.</p>
+<h3 id="bearer-access-tokens">Bearer access tokens</h3>
+<p>Possession is sufficient to use a bearer token, so storage, transport, audience, lifetime, and logging discipline matter. A resource server must validate the token for itself, not merely decode it.</p>
+<h3 id="service-credentials">Service credentials</h3>
+<p>Workloads should have distinct managed identities or short-lived credentials with a narrow audience and permissions. Shared, long-lived secrets make attribution and revocation difficult.</p>
+<h2 id="3-oauth-roles-and-flow">3. OAuth roles and flow</h2>
+<p>OAuth is a delegation framework. Keep these roles distinct:</p>
+<ul>
+<li><strong>resource owner:</strong> the subject granting access;</li>
+<li><strong>client:</strong> the application requesting access;</li>
+<li><strong>authorisation server:</strong> authenticates/grants and issues tokens;</li>
+<li><strong>resource server:</strong> the API that validates tokens and enforces permission.</li>
+</ul>
+<p>An access token is for a resource server. An ID token communicates authentication information to a client; it should not be substituted as an API access token unless the design explicitly defines that use.</p>
+<p>Review redirect URIs, client type, state/nonce where applicable, proof-key mechanisms for public clients, consent, scope, token audience, and revocation according to the selected flow.</p>
+<h2 id="4-jwt-validation-checklist">4. JWT validation checklist</h2>
+<p>A JWT is a format, not an automatic security control. A resource server should:</p>
+<ol>
+<li>use an approved algorithm configured by the server;</li>
+<li>verify the signature with the correct trusted key source;</li>
+<li>require and compare the expected issuer;</li>
+<li>require that the API is an intended audience;</li>
+<li>enforce expiry and not-before with a small documented clock tolerance;</li>
+<li>distinguish token type and purpose;</li>
+<li>validate required subject/client/tenant claims;</li>
+<li>apply key rotation and cache rules safely;</li>
+<li>enforce revocation or short lifetime according to risk;</li>
+<li>authorise the request using trusted policy, not merely token presence.</li>
+</ol>
+<p>Do not place secrets or unnecessary personal data inside JWT claims: signed tokens are commonly readable by the holder even when tamper-resistant.</p>
+<h3 id="safe-review-approach">Safe review approach</h3>
+<p>In a local lab, compare a valid supplied token with tokens that are expired, intended for another lab audience, or missing a required claim. Do not attempt to steal signing keys or forge tokens. The learning goal is to verify rejection paths and configuration.</p>
+<h2 id="5-scopes-roles-and-relationships">5. Scopes, roles, and relationships</h2>
+<ul>
+<li><strong>Scopes</strong> describe delegated capabilities granted to a token/client.</li>
+<li><strong>Roles</strong> group permissions associated with a subject in a system or tenant.</li>
+<li><strong>Relationships</strong> express ownership, membership, assignment, or management of a specific object.</li>
+<li><strong>Attributes/context</strong> include tenant, object state, device, network, time, or assurance level.</li>
+</ul>
+<p>A robust decision may require all of them:</p>
+<div class="highlight"><pre><span></span><code>token audience is training-api
+AND scope contains project:write
+AND subject is project owner
+AND project tenant equals subject tenant
+AND project state is draft
+</code></pre></div>
+<p>Possessing <code>project:write</code> should not automatically grant write access to every project.</p>
+<h2 id="6-object-and-property-policy">6. Object and property policy</h2>
+<p>For each route define:</p>
+<ul>
+<li>permitted subjects/roles;</li>
+<li>permitted objects and tenant relationship;</li>
+<li>permitted action and workflow state;</li>
+<li>writable and readable properties;</li>
+<li>required assurance or recent authentication;</li>
+<li>audit event and denial behaviour.</li>
+</ul>
+<p>Enforce policy in a shared server-side layer close to the data operation. UI hiding, gateway-only checks, and client-supplied owner/role fields are insufficient.</p>
+<h2 id="7-token-lifecycle-tests">7. Token lifecycle tests</h2>
+<p>With lab-issued synthetic identities, check:</p>
+<ul>
+<li>access before and after expiry;</li>
+<li>logout or revocation behaviour;</li>
+<li>refresh-token rotation and reuse handling where implemented;</li>
+<li>effect of password reset, role removal, or tenant removal;</li>
+<li>audience separation between two local APIs;</li>
+<li>session/token rotation after privilege increase;</li>
+<li>concurrent sessions and user-visible session management;</li>
+<li>log redaction and correlation.</li>
+</ul>
+<p>Record expected lifecycle before the test. A self-contained access token may remain valid until expiry by design; whether that is acceptable depends on lifetime, risk, and revocation strategy.</p>
+<h2 id="8-failure-response-and-observability">8. Failure response and observability</h2>
+<p>Clients need stable, non-sensitive errors. Defenders need enough context to investigate.</p>
+<p>Useful security events include:</p>
+<ul>
+<li>issuer/audience/type validation failure category (without logging the full token);</li>
+<li>subject, client, tenant, and route identifiers;</li>
+<li>policy rule and allow/deny outcome;</li>
+<li>administrative and ownership changes;</li>
+<li>refresh-token reuse or suspicious replay;</li>
+<li>correlation ID and trusted timestamp.</li>
+</ul>
+<p>Avoid logging credentials, full authorisation headers, reset tokens, or sensitive claims.</p>
+<h2 id="practical-exercise-policy-before-requests">Practical exercise: policy before requests</h2>
+<ol>
+<li>Draw the human, client, authorisation server, and resource server roles for a local API.</li>
+<li>Write policy for five actions using subject, scope, role, object, tenant, fields, and state.</li>
+<li>Create positive and negative examples for each policy.</li>
+<li>Verify expired and wrong-audience lab tokens are rejected.</li>
+<li>Remove a learner from a synthetic project and observe when access ends.</li>
+<li>Attempt one restricted property change on your own canary object.</li>
+<li>Specify the audit event and regression test for each denial.</li>
+</ol>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol>
+<li>Why does an API key not normally identify a human?</li>
+<li>What is the difference between an access token and an ID token?</li>
+<li>Why is decoding a JWT insufficient?</li>
+<li>How do scopes and object ownership complement each other?</li>
+<li>What trade-off exists between self-contained token lifetime and immediate revocation?</li>
+</ol>
+<p>Continue to <a href="../../active-directory/">Active Directory</a> to apply identity and policy thinking to Windows domains.</p>
+
+<div class="pager">
+<a href="../api-testing-workflow/">← API Testing Workflow</a>
+<a href="../../active-directory/">Overview →</a>
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../../study-guide/">Study guide</a><a href="../../resources/">Resources</a><a href="../../visitor-counter/">Visits</a><a href="../../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="../..">Chirag Menariya <small>.</small></a><a href="../../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../../study-guide/">Study Guide <small>study-guide/</small></a><a href="../../glossary/">Glossary <small>glossary/</small></a><a href="../../resources/">Official Resources <small>resources/</small></a><a href="../../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../../portfolio/">Portfolio <small>portfolio/</small></a><a href="../../assessments/">Assessments <small>assessments/</small></a><a href="../../about/">About <small>about/</small></a><a href="../../learning-path/">Path <small>learning-path/</small></a><a href="../../networking/">Networking <small>networking/</small></a><a href="../../networking/fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../../networking/addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../../networking/protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../../networking/packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../../linux/">Linux <small>linux/</small></a><a href="../../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../../web-security/">Web Security <small>web-security/</small></a><a href="../../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../">API Security <small>api-security/</small></a><a href="../api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="./">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../../active-directory/">Active Directory <small>active-directory/</small></a><a href="../../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../../tools/">Tools <small>tools/</small></a><a href="../../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../../labs/">Labs <small>labs/</small></a><a href="../../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

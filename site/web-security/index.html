@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>Web Security · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/web-security/">
+<link rel="stylesheet" href="../stylesheets/security.css">
+<script defer src="../javascripts/security.js"></script>
+<script defer src="../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href=".."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href=".." >Home</a>
+
+<a href="../portfolio/" >Projects</a>
+
+<a href="../assessments/" >Case study</a>
+
+<a href="../about/" >Experience</a>
+
+<a href="../labs/dashboard/" >Labs</a>
+
+<a href="../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../knowledge/">All topics</a>
+<a href="../learning-path/">Learning path</a>
+<a href="../labs/dashboard/">Lab dashboard</a>
+<a href="../glossary/">Glossary</a>
+
+<details><summary>Web Security</summary>
+<a href="./">Overview</a><a href="http-foundations/">HTTP &amp; Browser Foundations</a><a href="testing-workflow/">Web Testing Workflow</a><a href="vulnerability-classes/">Vulnerability Classes</a>
+</details>
+
+
+<small>On this page</small>
+
+<a href="#topics">Topics</a>
+
+<a href="#five-week-study-plan">Five-week study plan</a>
+
+<a href="#course-modules">Course modules</a>
+
+<a href="#a-useful-mental-model">A useful mental model</a>
+
+<a href="#testing-priorities">Testing priorities</a>
+
+<a href="#practice-standard">Practice standard</a>
+
+<a href="#readiness-checkpoint">Readiness checkpoint</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="..">cj@portfolio</a> <span>~/web-security</span></div><h1 id="web-security">Web Security</h1>
+<p>Understand how web applications handle requests, identity, and data, then learn how to identify and reduce common weaknesses.</p>
+<h2 id="topics">Topics</h2>
+<ul>
+<li>HTTP requests and responses</li>
+<li>Cookies and sessions</li>
+<li>Authentication and authorization</li>
+<li>SQL injection</li>
+<li>Cross-site scripting (XSS)</li>
+<li>Cross-site request forgery (CSRF)</li>
+<li>Server-side request forgery (SSRF)</li>
+<li>Secure file uploads</li>
+<li>Access control</li>
+<li>OWASP Top 10</li>
+</ul>
+<h2 id="five-week-study-plan">Five-week study plan</h2>
+<p>Allow <strong>6-8 hours per week</strong> and complete the practical deliverable before moving on.</p>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Theme</th>
+<th>Questions to answer</th>
+<th>Deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HTTP and browser model</td>
+<td>How are requests routed, state stored, and origins separated?</td>
+<td>Annotated request/response pair</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Application mapping</td>
+<td>Which pages, roles, inputs, and state changes exist?</td>
+<td>Route, role, and data-flow map</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Identity and access</td>
+<td>Where are authentication, session, and authorisation decisions made?</td>
+<td>Two-user access-control matrix</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Input and server behaviour</td>
+<td>Where can untrusted data reach interpreters, files, URLs, or templates?</td>
+<td>Source-to-sink worksheet</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Validation and defence</td>
+<td>Which issues are reproducible, what is their root cause, and how should they be fixed?</td>
+<td>Three lab findings with regression tests</td>
+</tr>
+</tbody>
+</table>
+<h2 id="course-modules">Course modules</h2>
+<ol>
+<li><a href="http-foundations/">HTTP and browser foundations</a> - understand the protocol, state, origins, cookies, and browser enforcement.</li>
+<li><a href="testing-workflow/">Web testing workflow</a> - map an application and test controls systematically.</li>
+<li><a href="vulnerability-classes/">Vulnerability classes</a> - study common root causes, safe lab tests, and durable mitigations.</li>
+<li><a href="../labs/guided-labs/#web-labs">Guided web labs</a> - turn each concept into evidence.</li>
+</ol>
+<h2 id="a-useful-mental-model">A useful mental model</h2>
+<p>A web application is a chain of trust decisions:</p>
+<div class="highlight"><pre><span></span><code>browser -&gt; edge/proxy -&gt; route -&gt; authentication -&gt; authorisation
+        -&gt; validation -&gt; business logic -&gt; data/service -&gt; response rendering
+</code></pre></div>
+<p>Ask four questions at every step:</p>
+<ol>
+<li>What input crosses this boundary?</li>
+<li>Which identity is attached to it?</li>
+<li>What decision should be enforced here?</li>
+<li>What evidence shows that the decision actually occurred?</li>
+</ol>
+<h2 id="testing-priorities">Testing priorities</h2>
+<p>Start with controls that protect real outcomes:</p>
+<ul>
+<li>Can one user read or change another user's objects?</li>
+<li>Can a lower role reach administrative functions?</li>
+<li>Can a logged-out or expired session repeat a protected action?</li>
+<li>Are state-changing actions bound to the intended user and origin?</li>
+<li>Does untrusted input reach a database, template, shell, file path, URL fetcher, or browser interpreter?</li>
+<li>Are uploads stored and served with safe type, name, and execution rules?</li>
+<li>Do errors, logs, and caches expose secrets or cross-user data?</li>
+</ul>
+<p>Headers and version strings matter, but they should not distract from broken trust boundaries and business logic.</p>
+<h2 id="practice-standard">Practice standard</h2>
+<p>Use a local application, a purposely vulnerable training target, or an explicitly authorised programme. Create synthetic users and canary data. Record both a positive control (what should work) and a negative control (what should be denied). Stop after the smallest proof of impact.</p>
+<h2 id="readiness-checkpoint">Readiness checkpoint</h2>
+<p>You are ready to move into API testing when you can:</p>
+<ul>
+<li>reconstruct a raw HTTP request from browser developer tools;</li>
+<li>explain origin, site, cookie scope, and session state;</li>
+<li>create a route/role/object matrix;</li>
+<li>trace one input from source to security-sensitive sink;</li>
+<li>write a finding that identifies the failed control and a regression test.</li>
+</ul>
+<p>Continue with <a href="../api-security/">API Security</a> when the application's primary interface is JSON, GraphQL, or another machine-consumed API.</p>
+
+<div class="pager">
+<a href="../penetration-testing/validation-reporting/">← Validation &amp; Reporting</a>
+<a href="http-foundations/">HTTP &amp; Browser Foundations →</a>
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../study-guide/">Study guide</a><a href="../resources/">Resources</a><a href="../visitor-counter/">Visits</a><a href="../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="..">Chirag Menariya <small>.</small></a><a href="../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../study-guide/">Study Guide <small>study-guide/</small></a><a href="../glossary/">Glossary <small>glossary/</small></a><a href="../resources/">Official Resources <small>resources/</small></a><a href="../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../portfolio/">Portfolio <small>portfolio/</small></a><a href="../assessments/">Assessments <small>assessments/</small></a><a href="../about/">About <small>about/</small></a><a href="../learning-path/">Path <small>learning-path/</small></a><a href="../networking/">Networking <small>networking/</small></a><a href="../networking/fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../networking/addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../networking/protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../networking/packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../linux/">Linux <small>linux/</small></a><a href="../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="./">Web Security <small>web-security/</small></a><a href="http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../api-security/">API Security <small>api-security/</small></a><a href="../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../active-directory/">Active Directory <small>active-directory/</small></a><a href="../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../tools/">Tools <small>tools/</small></a><a href="../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../labs/">Labs <small>labs/</small></a><a href="../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

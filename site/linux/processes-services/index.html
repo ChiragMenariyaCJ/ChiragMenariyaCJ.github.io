@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>Processes &amp; Services · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/linux/processes-services/">
+<link rel="stylesheet" href="../../stylesheets/security.css">
+<script defer src="../../javascripts/security.js"></script>
+<script defer src="../../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="../.."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href="../.." >Home</a>
+
+<a href="../../portfolio/" >Projects</a>
+
+<a href="../../assessments/" >Case study</a>
+
+<a href="../../about/" >Experience</a>
+
+<a href="../../labs/dashboard/" >Labs</a>
+
+<a href="../../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../../knowledge/">All topics</a>
+<a href="../../learning-path/">Learning path</a>
+<a href="../../labs/dashboard/">Lab dashboard</a>
+<a href="../../glossary/">Glossary</a>
+
+<details><summary>Linux</summary>
+<a href="../">Overview</a><a href="../fundamentals/">Shell &amp; Filesystem</a><a href="../identity-permissions/">Identity &amp; Permissions</a><a href="./">Processes &amp; Services</a><a href="../bash-automation/">Bash Automation</a>
+</details>
+
+
+<small>On this page</small>
+
+<a href="#processes">Processes</a>
+
+<a href="#signals-and-lifecycle">Signals and lifecycle</a>
+
+<a href="#systemd">systemd</a>
+
+<a href="#sockets-and-interfaces">Sockets and interfaces</a>
+
+<a href="#logs">Logs</a>
+
+<a href="#scheduled-execution">Scheduled execution</a>
+
+<a href="#packages-and-updates">Packages and updates</a>
+
+<a href="#lab-trace-one-service">Lab: trace one service</a>
+
+<a href="#checkpoint">Checkpoint</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="../..">cj@portfolio</a> <span>~/linux/processes-services</span></div><h1 id="processes-services-logs-and-packages">Processes, services, logs, and packages</h1>
+<p>A running service connects configuration on disk to a process, a user identity, one or more sockets, and logs. Trace all of them to understand exposure.</p>
+<h2 id="processes">Processes</h2>
+<div class="highlight"><pre><span></span><code>ps<span class="w"> </span>-eo<span class="w"> </span>user,pid,ppid,lstart,cmd<span class="w"> </span>--forest
+pgrep<span class="w"> </span>-a<span class="w"> </span>sshd
+pstree<span class="w"> </span>-ap
+top
+</code></pre></div>
+<p><code>/proc/&lt;pid&gt;</code> exposes the live process view:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">pid</span><span class="o">=</span><span class="k">$(</span>pgrep<span class="w"> </span>-n<span class="w"> </span>sshd<span class="k">)</span>
+readlink<span class="w"> </span>-f<span class="w"> </span><span class="s2">"/proc/</span><span class="nv">$pid</span><span class="s2">/exe"</span>
+tr<span class="w"> </span><span class="s1">'\0'</span><span class="w"> </span><span class="s1">' '</span><span class="w"> </span>&lt;<span class="s2">"/proc/</span><span class="nv">$pid</span><span class="s2">/cmdline"</span><span class="p">;</span><span class="w"> </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'\n'</span>
+grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'^(Name|State|Uid|Gid|Cap)'</span><span class="w"> </span><span class="s2">"/proc/</span><span class="nv">$pid</span><span class="s2">/status"</span>
+</code></pre></div>
+<p>Command lines and environments may contain secrets. Minimise collection and redact reports appropriately.</p>
+<h2 id="signals-and-lifecycle">Signals and lifecycle</h2>
+<p>Signals request process actions. Prefer the service manager for managed services because it preserves dependencies and logging.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">kill</span><span class="w"> </span>-TERM<span class="w"> </span>PID<span class="w">       </span><span class="c1"># request graceful termination</span>
+<span class="nb">kill</span><span class="w"> </span>-HUP<span class="w"> </span>PID<span class="w">        </span><span class="c1"># often reload; verify the program's documentation</span>
+</code></pre></div>
+<p>Do not start with <code>SIGKILL</code>; it cannot be handled and may prevent cleanup.</p>
+<h2 id="systemd">systemd</h2>
+<div class="highlight"><pre><span></span><code>systemctl<span class="w"> </span>status<span class="w"> </span>ssh.service
+systemctl<span class="w"> </span>is-enabled<span class="w"> </span>ssh.service
+systemctl<span class="w"> </span>cat<span class="w"> </span>ssh.service
+systemctl<span class="w"> </span>show<span class="w"> </span>ssh.service<span class="w"> </span>-p<span class="w"> </span>User<span class="w"> </span>-p<span class="w"> </span>Group<span class="w"> </span>-p<span class="w"> </span>ExecStart<span class="w"> </span>-p<span class="w"> </span>FragmentPath
+systemd-analyze<span class="w"> </span>security<span class="w"> </span>ssh.service
+</code></pre></div>
+<p>A unit may be modified by drop-ins. <code>systemctl cat</code> reveals the combined source. Treat <code>systemd-analyze security</code> as a review aid, not a vulnerability scanner.</p>
+<p>When changing a lab service:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
+sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>example.service
+systemctl<span class="w"> </span>--no-pager<span class="w"> </span>--full<span class="w"> </span>status<span class="w"> </span>example.service
+journalctl<span class="w"> </span>-u<span class="w"> </span>example.service<span class="w"> </span>--since<span class="w"> </span><span class="s1">'-5 minutes'</span>
+</code></pre></div>
+<h2 id="sockets-and-interfaces">Sockets and interfaces</h2>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-lntup
+ss<span class="w"> </span>-ntp
+ip<span class="w"> </span>-brief<span class="w"> </span>address
+ip<span class="w"> </span>route
+ip<span class="w"> </span>neighbour
+</code></pre></div>
+<p>Interpret bind addresses:</p>
+<ul>
+<li><code>127.0.0.1</code>: loopback only;</li>
+<li>a specific interface address: reachable through that interface/routing path;</li>
+<li><code>0.0.0.0</code>: all IPv4 interfaces, subject to firewall and routing;</li>
+<li><code>::</code>: IPv6 wildcard and, depending on configuration, possibly dual-stack behaviour.</li>
+</ul>
+<p>An open listener is not proof that an external host can reach it. Verify each control in the path.</p>
+<h2 id="logs">Logs</h2>
+<div class="highlight"><pre><span></span><code>journalctl<span class="w"> </span>-u<span class="w"> </span>ssh.service<span class="w"> </span>--since<span class="w"> </span>today
+journalctl<span class="w"> </span>-p<span class="w"> </span>warning..alert<span class="w"> </span>--since<span class="w"> </span><span class="s1">'-1 hour'</span>
+journalctl<span class="w"> </span><span class="nv">_PID</span><span class="o">=</span><span class="m">1234</span>
+journalctl<span class="w"> </span>--list-boots
+</code></pre></div>
+<p>Some distributions also use files under <code>/var/log</code>. Record timezone, boot, hostname, and collection point. Absence of an event can mean it was not logged, not retained, filtered out, or collected from the wrong host.</p>
+<h2 id="scheduled-execution">Scheduled execution</h2>
+<div class="highlight"><pre><span></span><code>systemctl<span class="w"> </span>list-timers<span class="w"> </span>--all
+crontab<span class="w"> </span>-l
+sudo<span class="w"> </span>ls<span class="w"> </span>-la<span class="w"> </span>/etc/cron.d<span class="w"> </span>/etc/cron.daily
+</code></pre></div>
+<p>Review the schedule, identity, executable path, configuration, and permissions of every component. Relative paths and writable scripts are security-relevant even when the scheduler itself is configured correctly.</p>
+<h2 id="packages-and-updates">Packages and updates</h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Debian/Ubuntu</label><label for="__tabbed_1_2">Fedora/RHEL</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>dpkg<span class="w"> </span>-S<span class="w"> </span>/usr/bin/curl
+apt-cache<span class="w"> </span>policy<span class="w"> </span>curl
+apt<span class="w"> </span>list<span class="w"> </span>--upgradable
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>rpm<span class="w"> </span>-qf<span class="w"> </span>/usr/bin/curl
+dnf<span class="w"> </span>info<span class="w"> </span>installed<span class="w"> </span>curl
+dnf<span class="w"> </span>check-update
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>An available update is not automatically exploitable. Record installed version, vendor advisory, affected configuration, reachability, and compensating controls.</p>
+<h2 id="lab-trace-one-service">Lab: trace one service</h2>
+<p>Choose a harmless service in your VM, such as the local web server used in the networking track. Document:</p>
+<ol>
+<li>how it starts and whether it starts at boot;</li>
+<li>executable path and package/source;</li>
+<li>user, group, working directory, and environment source;</li>
+<li>configuration and content ownership;</li>
+<li>listening address and port;</li>
+<li>one successful and one failed request in the logs; and</li>
+<li>a safe stop/start verification.</li>
+</ol>
+<h2 id="checkpoint">Checkpoint</h2>
+<p>A service is “running” but a remote client cannot connect. Build an ordered diagnostic plan that covers bind address, socket, local firewall, route, upstream control, and application logs.</p>
+<p>Next: <a href="../bash-automation/">Bash automation and hardening</a>.</p>
+
+<div class="pager">
+<a href="../identity-permissions/">← Identity &amp; Permissions</a>
+<a href="../bash-automation/">Bash Automation →</a>
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../../study-guide/">Study guide</a><a href="../../resources/">Resources</a><a href="../../visitor-counter/">Visits</a><a href="../../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="../..">Chirag Menariya <small>.</small></a><a href="../../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../../study-guide/">Study Guide <small>study-guide/</small></a><a href="../../glossary/">Glossary <small>glossary/</small></a><a href="../../resources/">Official Resources <small>resources/</small></a><a href="../../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../../portfolio/">Portfolio <small>portfolio/</small></a><a href="../../assessments/">Assessments <small>assessments/</small></a><a href="../../about/">About <small>about/</small></a><a href="../../learning-path/">Path <small>learning-path/</small></a><a href="../../networking/">Networking <small>networking/</small></a><a href="../../networking/fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../../networking/addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../../networking/protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../../networking/packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../">Linux <small>linux/</small></a><a href="../fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="./">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../../web-security/">Web Security <small>web-security/</small></a><a href="../../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../../api-security/">API Security <small>api-security/</small></a><a href="../../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../../active-directory/">Active Directory <small>active-directory/</small></a><a href="../../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../../tools/">Tools <small>tools/</small></a><a href="../../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../../labs/">Labs <small>labs/</small></a><a href="../../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

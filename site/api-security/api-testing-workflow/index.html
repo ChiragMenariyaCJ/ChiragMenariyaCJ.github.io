@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>API Testing Workflow · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/api-security/api-testing-workflow/">
+<link rel="stylesheet" href="../../stylesheets/security.css">
+<script defer src="../../javascripts/security.js"></script>
+<script defer src="../../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="../.."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href="../.." >Home</a>
+
+<a href="../../portfolio/" >Projects</a>
+
+<a href="../../assessments/" >Case study</a>
+
+<a href="../../about/" >Experience</a>
+
+<a href="../../labs/dashboard/" >Labs</a>
+
+<a href="../../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../../knowledge/">All topics</a>
+<a href="../../learning-path/">Learning path</a>
+<a href="../../labs/dashboard/">Lab dashboard</a>
+<a href="../../glossary/">Glossary</a>
+
+<details><summary>API Security</summary>
+<a href="../">Overview</a><a href="../api-foundations/">API Foundations</a><a href="./">API Testing Workflow</a><a href="../identity-authorization/">Identity &amp; Authorization</a>
+</details>
+
+
+<small>On this page</small>
+
+<a href="#learning-objectives">Learning objectives</a>
+
+<a href="#1-establish-a-test-dataset">1. Establish a test dataset</a>
+
+<a href="#2-build-four-matrices">2. Build four matrices</a>
+
+<a href="#3-capture-a-clean-baseline">3. Capture a clean baseline</a>
+
+<a href="#4-test-object-level-authorisation">4. Test object-level authorisation</a>
+
+<a href="#5-test-function-level-authorisation">5. Test function-level authorisation</a>
+
+<a href="#6-test-property-level-authorisation">6. Test property-level authorisation</a>
+
+<a href="#7-test-input-and-parser-boundaries">7. Test input and parser boundaries</a>
+
+<a href="#8-test-resource-and-abuse-controls">8. Test resource and abuse controls</a>
+
+<a href="#9-test-server-side-destinations-and-webhooks">9. Test server-side destinations and webhooks</a>
+
+<a href="#10-test-inventory-and-version-drift">10. Test inventory and version drift</a>
+
+<a href="#11-record-evidence">11. Record evidence</a>
+
+<a href="#practical-exercise-assess-a-project-api">Practical exercise: assess a project API</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="../..">cj@portfolio</a> <span>~/api-security/api-testing-workflow</span></div><h1 id="api-testing-workflow">API Testing Workflow</h1>
+<p>This workflow uses explicit identities, object relationships, property rules, and positive/negative controls. Perform it only against a local or authorised API with synthetic data.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul>
+<li>create an endpoint and object inventory;</li>
+<li>test object-, function-, and property-level authorisation;</li>
+<li>examine schema validation and resource limits safely;</li>
+<li>assess business flows, integrations, and version drift;</li>
+<li>produce reproducible evidence and defensive tests.</li>
+</ul>
+<h2 id="1-establish-a-test-dataset">1. Establish a test dataset</h2>
+<p>Prepare three synthetic identities:</p>
+<table>
+<thead>
+<tr>
+<th>Subject</th>
+<th>Role</th>
+<th>Owned object</th>
+<th>Canary value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Learner A</td>
+<td>member</td>
+<td>Project A</td>
+<td><code>ALPHA-API-CANARY</code></td>
+</tr>
+<tr>
+<td>Learner B</td>
+<td>member</td>
+<td>Project B</td>
+<td><code>BRAVO-API-CANARY</code></td>
+</tr>
+<tr>
+<td>Lab admin</td>
+<td>administrator</td>
+<td>Admin note</td>
+<td><code>ADMIN-API-CANARY</code></td>
+</tr>
+</tbody>
+</table>
+<p>Record client identity, user identity, tenant, scopes, roles, and token expiry separately. Two requests can use the same user through clients with different permissions.</p>
+<h2 id="2-build-four-matrices">2. Build four matrices</h2>
+<h3 id="endpoint-matrix">Endpoint matrix</h3>
+<p>List method, route, version, authentication, schema, and owner.</p>
+<h3 id="roleaction-matrix">Role/action matrix</h3>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th style="text-align: right;">Anonymous</th>
+<th style="text-align: right;">Member</th>
+<th style="text-align: right;">Object owner</th>
+<th style="text-align: right;">Admin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>List public projects</td>
+<td style="text-align: right;">Allow</td>
+<td style="text-align: right;">Allow</td>
+<td style="text-align: right;">Allow</td>
+<td style="text-align: right;">Allow</td>
+</tr>
+<tr>
+<td>Read private project</td>
+<td style="text-align: right;">Deny</td>
+<td style="text-align: right;">Deny</td>
+<td style="text-align: right;">Allow</td>
+<td style="text-align: right;">Allow</td>
+</tr>
+<tr>
+<td>Change project name</td>
+<td style="text-align: right;">Deny</td>
+<td style="text-align: right;">Deny</td>
+<td style="text-align: right;">Allow</td>
+<td style="text-align: right;">Allow</td>
+</tr>
+<tr>
+<td>Change project owner</td>
+<td style="text-align: right;">Deny</td>
+<td style="text-align: right;">Deny</td>
+<td style="text-align: right;">Deny</td>
+<td style="text-align: right;">Allow by controlled workflow</td>
+</tr>
+</tbody>
+</table>
+<h3 id="property-matrix">Property matrix</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Create</th>
+<th>Read</th>
+<th>Update</th>
+<th>Server-managed?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Owner</td>
+<td>Allowed roles</td>
+<td>Owner</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>owner_id</code></td>
+<td>Derived from caller</td>
+<td>Restricted</td>
+<td>Controlled transfer only</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>role</code></td>
+<td>Never direct</td>
+<td>Subject/admin</td>
+<td>Admin workflow</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>Never</td>
+<td>Allowed roles</td>
+<td>Never</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="state-transition-matrix">State-transition matrix</h3>
+<p>Document states and which role can move between them. This exposes business logic that route-only checklists miss.</p>
+<h2 id="3-capture-a-clean-baseline">3. Capture a clean baseline</h2>
+<p>For every critical route, save a redacted request and response for the intended subject. Record the resulting database/application state where visible. Then change one dimension at a time:</p>
+<ul>
+<li>remove or expire authentication;</li>
+<li>swap A's object ID for B's canary object;</li>
+<li>keep the object and lower the role;</li>
+<li>add or change one property;</li>
+<li>call the same action in an invalid state;</li>
+<li>try another documented method or version.</li>
+</ul>
+<p>One-variable comparisons make evidence defensible.</p>
+<h2 id="4-test-object-level-authorisation">4. Test object-level authorisation</h2>
+<p>For read, update, delete, export, attachment, comment, and nested routes:</p>
+<ol>
+<li>perform the action as the owner;</li>
+<li>repeat as another same-role user against the one canary object;</li>
+<li>compare status, body, timing, count, and resulting state;</li>
+<li>stop as soon as the ownership boundary is proven.</li>
+</ol>
+<p>Check list filters and child resources as well as direct object routes. A parent route may be protected while <code>/projects/B/tasks/7</code> trusts only the task ID.</p>
+<h2 id="5-test-function-level-authorisation">5. Test function-level authorisation</h2>
+<p>Inventory administrative and privileged actions from documentation, UI traffic, client code, and gateway routes. Compare the administrator's harmless baseline with a standard user's request.</p>
+<p>Examples of functions to model:</p>
+<ul>
+<li>user search and support lookup;</li>
+<li>approvals and refunds;</li>
+<li>exports and bulk actions;</li>
+<li>role or membership management;</li>
+<li>configuration and integration settings.</li>
+</ul>
+<p>Do not perform destructive administration to prove access. A read-only preview, dry-run, or synthetic object is preferable.</p>
+<h2 id="6-test-property-level-authorisation">6. Test property-level authorisation</h2>
+<p>Compare fields in create, read, and update schemas. With your own synthetic object:</p>
+<ul>
+<li>add a server-managed field to a create request;</li>
+<li>add one unknown field;</li>
+<li>attempt to update one restricted property with a harmless value;</li>
+<li>request alternate field selections if the API supports them;</li>
+<li>inspect whether sensitive internal fields appear in responses.</li>
+</ul>
+<p>The expected result should be defined in advance: reject the request, ignore the field explicitly, or apply a documented policy. Silent acceptance is dangerous.</p>
+<h2 id="7-test-input-and-parser-boundaries">7. Test input and parser boundaries</h2>
+<p>For each field, test a small set of functional boundaries:</p>
+<ul>
+<li>missing versus null versus empty;</li>
+<li>correct type versus one wrong type;</li>
+<li>minimum/maximum values and just outside them;</li>
+<li>documented enum versus unknown value;</li>
+<li>duplicate JSON keys where parser behaviour is relevant;</li>
+<li>unknown property;</li>
+<li>safe maximum-size fixture.</li>
+</ul>
+<p>Avoid large-volume fuzzing unless expressly authorised. The goal is to understand contract enforcement, not create load.</p>
+<h2 id="8-test-resource-and-abuse-controls">8. Test resource and abuse controls</h2>
+<p>Review controls on pagination, search, export, file processing, batch operations, login/recovery, and expensive computed fields.</p>
+<p>Ask:</p>
+<ul>
+<li>Is cost bounded per request and per identity?</li>
+<li>Are limits bound to user, client, tenant, and source appropriately?</li>
+<li>Does a batch endpoint re-check each object's authorisation?</li>
+<li>Can the same operation be replayed?</li>
+<li>Are jobs queued, cancellable, and observable?</li>
+<li>Do failures release resources and avoid duplicate state?</li>
+</ul>
+<p>Use a few requests around documented limits, not stress traffic. Availability testing needs separate approval and monitoring.</p>
+<h2 id="9-test-server-side-destinations-and-webhooks">9. Test server-side destinations and webhooks</h2>
+<p>For an integration in your isolated lab:</p>
+<ol>
+<li>point it to a listener you own;</li>
+<li>use a unique event canary;</li>
+<li>inspect validation of scheme, host, port, redirects, and resolved address;</li>
+<li>verify event authenticity, timestamp/replay handling, and secret rotation;</li>
+<li>check that logs redact credentials and bodies as required.</li>
+</ol>
+<p>Do not probe cloud metadata, localhost services, or unrelated internal addresses. A controlled listener is sufficient to validate the behaviour.</p>
+<h2 id="10-test-inventory-and-version-drift">10. Test inventory and version drift</h2>
+<p>Compare the current API definition to deployed gateway routes and observed client traffic. Look for:</p>
+<ul>
+<li>endpoints missing from documentation;</li>
+<li>older versions with different policy;</li>
+<li>development or debug routes;</li>
+<li>unused methods accepted by the framework;</li>
+<li>retired hosts that still resolve;</li>
+<li>test credentials or examples embedded in documentation.</li>
+</ul>
+<h2 id="11-record-evidence">11. Record evidence</h2>
+<p>Use a compact record:</p>
+<div class="highlight"><pre><span></span><code>API/service/version:
+Subject, client, tenant, role, scopes:
+Object owner/state:
+Expected policy:
+Baseline request/response:
+One variable changed:
+Observed request/response/state:
+Stop point:
+Root-cause hypothesis:
+Regression test:
+</code></pre></div>
+<p>Redact access tokens, API keys, cookies, personal data, and unrelated object fields.</p>
+<h2 id="practical-exercise-assess-a-project-api">Practical exercise: assess a project API</h2>
+<ol>
+<li>Inventory ten routes and four objects.</li>
+<li>Build all four matrices.</li>
+<li>Capture five owner-positive controls.</li>
+<li>Run five cross-user negative controls against canary objects.</li>
+<li>Check three restricted properties and three schema boundaries.</li>
+<li>Examine one pagination route and one state transition.</li>
+<li>Compare documentation with observed routes.</li>
+<li>Write one verified finding, one not-reproduced result, and one limitation.</li>
+<li>Add policy, schema, and logging tests that would prevent recurrence.</li>
+</ol>
+<p>Next: <a href="../identity-authorization/">Identity and authorisation</a>.</p>
+
+<div class="pager">
+<a href="../api-foundations/">← API Foundations</a>
+<a href="../identity-authorization/">Identity &amp; Authorization →</a>
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../../study-guide/">Study guide</a><a href="../../resources/">Resources</a><a href="../../visitor-counter/">Visits</a><a href="../../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="../..">Chirag Menariya <small>.</small></a><a href="../../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../../study-guide/">Study Guide <small>study-guide/</small></a><a href="../../glossary/">Glossary <small>glossary/</small></a><a href="../../resources/">Official Resources <small>resources/</small></a><a href="../../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../../portfolio/">Portfolio <small>portfolio/</small></a><a href="../../assessments/">Assessments <small>assessments/</small></a><a href="../../about/">About <small>about/</small></a><a href="../../learning-path/">Path <small>learning-path/</small></a><a href="../../networking/">Networking <small>networking/</small></a><a href="../../networking/fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../../networking/addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../../networking/protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../../networking/packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../../linux/">Linux <small>linux/</small></a><a href="../../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../../web-security/">Web Security <small>web-security/</small></a><a href="../../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../">API Security <small>api-security/</small></a><a href="../api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="./">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../../active-directory/">Active Directory <small>active-directory/</small></a><a href="../../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../../tools/">Tools <small>tools/</small></a><a href="../../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../../labs/">Labs <small>labs/</small></a><a href="../../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

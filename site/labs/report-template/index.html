@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>Assessment Report Template · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/labs/report-template/">
+<link rel="stylesheet" href="../../stylesheets/security.css">
+<script defer src="../../javascripts/security.js"></script>
+<script defer src="../../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="../.."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href="../.." >Home</a>
+
+<a href="../../portfolio/" >Projects</a>
+
+<a href="../../assessments/" >Case study</a>
+
+<a href="../../about/" >Experience</a>
+
+<a href="../dashboard/" aria-current="page">Labs</a>
+
+<a href="../../knowledge/" >Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../../knowledge/">All topics</a>
+<a href="../../learning-path/">Learning path</a>
+<a href="../dashboard/">Lab dashboard</a>
+<a href="../../glossary/">Glossary</a>
+
+<details><summary>Labs</summary>
+<a href="../">Overview</a><a href="../lab-build-guide/">Build a Safe Lab</a><a href="../dashboard/">Lab Dashboard</a><a href="../guided-labs/">Guided Labs</a><a href="./">Assessment Report Template</a>
+</details>
+
+
+<small>On this page</small>
+
+<a href="#document-control">Document control</a>
+
+<a href="#executive-summary">Executive summary</a>
+
+<a href="#scope-and-rules">Scope and rules</a>
+
+<a href="#environment-and-methodology">Environment and methodology</a>
+
+<a href="#results-overview">Results overview</a>
+
+<a href="#finding-f-01-behaviour-plus-affected-component">Finding F-01: [behaviour plus affected component]</a>
+
+<a href="#informational-observations">Informational observations</a>
+
+<a href="#defensive-coverage">Defensive coverage</a>
+
+<a href="#cleanup-and-residual-risk">Cleanup and residual risk</a>
+
+<a href="#evidence-index">Evidence index</a>
+
+<a href="#final-quality-check">Final quality check</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="../..">cj@portfolio</a> <span>~/labs/report-template</span></div><h1 id="assessment-report-template">Assessment Report Template</h1>
+<p>Copy this structure into your lab notes. Replace every placeholder and remove sections that do not apply. Do not include live credentials, full tokens, private keys, real personal data, or unnecessary raw output.</p>
+<h2 id="document-control">Document control</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assessment</td>
+<td><code>[lab or engagement name]</code></td>
+</tr>
+<tr>
+<td>Version</td>
+<td><code>[v1.0]</code></td>
+</tr>
+<tr>
+<td>Date</td>
+<td><code>[YYYY-MM-DD]</code></td>
+</tr>
+<tr>
+<td>Tester</td>
+<td><code>[name]</code></td>
+</tr>
+<tr>
+<td>Owner/contact</td>
+<td><code>[lab owner or contact]</code></td>
+</tr>
+<tr>
+<td>Classification</td>
+<td><code>[training / confidential as agreed]</code></td>
+</tr>
+<tr>
+<td>Evidence retention</td>
+<td><code>[location and deletion date]</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="executive-summary">Executive summary</h2>
+<h3 id="objective">Objective</h3>
+<p><code>[One paragraph: what was assessed and what question the work was meant to answer.]</code></p>
+<h3 id="overall-result">Overall result</h3>
+<p><code>[One paragraph: strongest themes, what is working, what creates the most risk, and confidence/limitations.]</code></p>
+<h3 id="priority-actions">Priority actions</h3>
+<ol>
+<li><code>[Highest-leverage root-cause action]</code></li>
+<li><code>[Second action]</code></li>
+<li><code>[Third action]</code></li>
+</ol>
+<p>Avoid tool names and technical reproduction detail here. Explain decisions and outcomes.</p>
+<h2 id="scope-and-rules">Scope and rules</h2>
+<h3 id="in-scope">In scope</h3>
+<table>
+<thead>
+<tr>
+<th>Asset/identity</th>
+<th>Environment</th>
+<th>Allowed activity</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[asset]</code></td>
+<td><code>[lab/test]</code></td>
+<td><code>[read-only discovery, canary validation, ...]</code></td>
+<td><code>[owner]</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="out-of-scope">Out of scope</h3>
+<ul>
+<li><code>[asset, technique, data type, or time window]</code></li>
+</ul>
+<h3 id="operating-limits">Operating limits</h3>
+<ul>
+<li>Window and time zone: <code>[value]</code></li>
+<li>Request/concurrency limit: <code>[value]</code></li>
+<li>Maximum test object/file size: <code>[value]</code></li>
+<li>Data access stop point: <code>[one synthetic object]</code></li>
+<li>Stop conditions: <code>[instability, unexpected data, wrong address, ...]</code></li>
+<li>Emergency contact: <code>[value]</code></li>
+<li>Cleanup/reset method: <code>[value]</code></li>
+</ul>
+<h2 id="environment-and-methodology">Environment and methodology</h2>
+<h3 id="architecture">Architecture</h3>
+<div class="highlight"><pre><span></span><code>[client] -&gt; [edge/app] -&gt; [API/service] -&gt; [data/identity]
+</code></pre></div>
+<h3 id="test-identities">Test identities</h3>
+<table>
+<thead>
+<tr>
+<th>Identity</th>
+<th>Role/tenant</th>
+<th>Synthetic object</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[Learner A]</code></td>
+<td><code>[member]</code></td>
+<td><code>[ALPHA-CANARY]</code></td>
+<td><code>[owner baseline]</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="method">Method</h3>
+<ol>
+<li>Reviewed scope, architecture, and expected policy.</li>
+<li>Built asset, route/endpoint, object, role, and control inventories.</li>
+<li>Captured intended positive controls.</li>
+<li>Changed one security-relevant variable at a time.</li>
+<li>Used synthetic canaries and stopped at minimum proof.</li>
+<li>Recorded impact, root cause, remediation, and regression tests.</li>
+<li>Cleaned up or reverted the environment.</li>
+</ol>
+<h3 id="limitations">Limitations</h3>
+<ul>
+<li><code>[Unavailable role, excluded technique, environment difference, time limit, or untested area.]</code></li>
+</ul>
+<p>Never describe an excluded or untested area as secure.</p>
+<h2 id="results-overview">Results overview</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Severity</th>
+<th>Confidence</th>
+<th>Affected asset</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F-01</td>
+<td><code>[Behaviour and component]</code></td>
+<td><code>[High/Medium/Low/Info]</code></td>
+<td><code>[Confirmed/Inconclusive]</code></td>
+<td><code>[asset]</code></td>
+<td><code>[Open/Resolved]</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="finding-f-01-behaviour-plus-affected-component">Finding F-01: [behaviour plus affected component]</h2>
+<h3 id="rating">Rating</h3>
+<ul>
+<li>Severity: <code>[rating]</code></li>
+<li>Confidence: <code>[confirmed / likely / inconclusive]</code></li>
+<li>Affected asset/version: <code>[exact value]</code></li>
+<li>Required access: <code>[anonymous / user / role / network position]</code></li>
+</ul>
+<h3 id="summary">Summary</h3>
+<p><code>[Two to four sentences: failed control, affected boundary, and bounded consequence.]</code></p>
+<h3 id="expected-control">Expected control</h3>
+<p><code>[What the application, API, host, or directory should enforce and why.]</code></p>
+<h3 id="preconditions">Preconditions</h3>
+<ul>
+<li><code>[identity, object state, configuration, or network position]</code></li>
+</ul>
+<h3 id="reproduction">Reproduction</h3>
+<ol>
+<li><code>[Establish baseline state.]</code></li>
+<li><code>[Perform permitted positive control.]</code></li>
+<li><code>[Change one variable.]</code></li>
+<li><code>[Observe the decision/state.]</code></li>
+<li><code>[Stop at the defined canary.]</code></li>
+</ol>
+<h3 id="evidence">Evidence</h3>
+<div class="highlight"><pre><span></span><code>UTC time: [timestamp]
+Subject/client/role: [redacted identifier]
+Target/object: [synthetic object]
+Expected: [result]
+Observed: [result]
+Evidence file/hash: [reference]
+</code></pre></div>
+<p>Include only redacted request/response excerpts necessary to reproduce the claim.</p>
+<h3 id="impact">Impact</h3>
+<p><code>[Realistic confidentiality, integrity, availability, privilege, or workflow consequence. State scale and assumptions. Do not claim more than was proven.]</code></p>
+<h3 id="root-cause">Root cause</h3>
+<p><code>[The missing or incorrect server-side control. Distinguish it from the visible symptom.]</code></p>
+<h3 id="remediation">Remediation</h3>
+<ol>
+<li><code>[Specific root-cause change.]</code></li>
+<li><code>[Related control or migration step.]</code></li>
+<li><code>[Logging/detection improvement.]</code></li>
+</ol>
+<h3 id="regression-tests">Regression tests</h3>
+<ul>
+<li>Positive: <code>[legitimate behaviour that must continue to work]</code></li>
+<li>Negative: <code>[unauthorised/boundary behaviour that must be denied]</code></li>
+<li>Related cases: <code>[roles, methods, fields, object types, states, or versions]</code></li>
+</ul>
+<h3 id="retest">Retest</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Date/version</td>
+<td><code>[value]</code></td>
+</tr>
+<tr>
+<td>Original negative test</td>
+<td><code>[pass/fail]</code></td>
+</tr>
+<tr>
+<td>Positive control</td>
+<td><code>[pass/fail]</code></td>
+</tr>
+<tr>
+<td>Related cases</td>
+<td><code>[result]</code></td>
+</tr>
+<tr>
+<td>Final status</td>
+<td><code>[Resolved / Partially resolved / Not resolved / Unable to retest]</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="informational-observations">Informational observations</h2>
+<p>Use this section for inventory or hardening notes without verified security impact. Keep them separate from findings.</p>
+<table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>Evidence</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[value]</code></td>
+<td><code>[value]</code></td>
+<td><code>[value]</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="defensive-coverage">Defensive coverage</h2>
+<table>
+<thead>
+<tr>
+<th>Finding/control</th>
+<th>Preventive control</th>
+<th>Expected log/event</th>
+<th>Alert or review owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[F-01]</code></td>
+<td><code>[policy/validation/configuration]</code></td>
+<td><code>[actor, action, object, outcome, correlation]</code></td>
+<td><code>[team]</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="cleanup-and-residual-risk">Cleanup and residual risk</h2>
+<ul>
+<li>Test accounts/roles removed: <code>[yes/no/not applicable]</code></li>
+<li>Tokens/keys revoked: <code>[yes/no/not applicable]</code></li>
+<li>Files/records removed: <code>[yes/no/not applicable]</code></li>
+<li>Configuration reverted: <code>[yes/no/not applicable]</code></li>
+<li>Snapshot restored: <code>[yes/no/not applicable]</code></li>
+<li>Raw evidence handled per plan: <code>[yes/no]</code></li>
+<li>Residual uncertainty: <code>[value]</code></li>
+</ul>
+<h2 id="evidence-index">Evidence index</h2>
+<table>
+<thead>
+<tr>
+<th>Evidence ID</th>
+<th>Description</th>
+<th>UTC time</th>
+<th>Storage/classification</th>
+<th>Redacted?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E-001</td>
+<td><code>[request/response or configuration export]</code></td>
+<td><code>[time]</code></td>
+<td><code>[location]</code></td>
+<td><code>[yes]</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="final-quality-check">Final quality check</h2>
+<ul>
+<li>[ ] Scope, limitations, and stop points are explicit.</li>
+<li>[ ] Every finding has direct, reproducible evidence.</li>
+<li>[ ] Tokens, credentials, personal data, and unrelated records are redacted.</li>
+<li>[ ] Impact is no broader than the proof.</li>
+<li>[ ] Remediation addresses root cause and includes regression tests.</li>
+<li>[ ] Positive controls prove the fix did not break intended use.</li>
+<li>[ ] Cleanup and evidence retention are recorded.</li>
+<li>[ ] Executive language is understandable without technical tools.</li>
+</ul>
+
+<div class="pager">
+<a href="../guided-labs/">← Guided Labs</a>
+
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../../study-guide/">Study guide</a><a href="../../resources/">Resources</a><a href="../../visitor-counter/">Visits</a><a href="../../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="../..">Chirag Menariya <small>.</small></a><a href="../../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../../study-guide/">Study Guide <small>study-guide/</small></a><a href="../../glossary/">Glossary <small>glossary/</small></a><a href="../../resources/">Official Resources <small>resources/</small></a><a href="../../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../../portfolio/">Portfolio <small>portfolio/</small></a><a href="../../assessments/">Assessments <small>assessments/</small></a><a href="../../about/">About <small>about/</small></a><a href="../../learning-path/">Path <small>learning-path/</small></a><a href="../../networking/">Networking <small>networking/</small></a><a href="../../networking/fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../../networking/addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../../networking/protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../../networking/packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../../linux/">Linux <small>linux/</small></a><a href="../../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../../web-security/">Web Security <small>web-security/</small></a><a href="../../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../../api-security/">API Security <small>api-security/</small></a><a href="../../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../../active-directory/">Active Directory <small>active-directory/</small></a><a href="../../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../../tools/">Tools <small>tools/</small></a><a href="../../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../">Labs <small>labs/</small></a><a href="../lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="./">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

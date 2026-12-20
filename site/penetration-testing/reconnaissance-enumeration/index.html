@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>Reconnaissance &amp; Enumeration · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/penetration-testing/reconnaissance-enumeration/">
+<link rel="stylesheet" href="../../stylesheets/security.css">
+<script defer src="../../javascripts/security.js"></script>
+<script defer src="../../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="../.."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href="../.." >Home</a>
+
+<a href="../../portfolio/" >Projects</a>
+
+<a href="../../assessments/" >Case study</a>
+
+<a href="../../about/" >Experience</a>
+
+<a href="../../labs/dashboard/" >Labs</a>
+
+<a href="../../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../../knowledge/">All topics</a>
+<a href="../../learning-path/">Learning path</a>
+<a href="../../labs/dashboard/">Lab dashboard</a>
+<a href="../../glossary/">Glossary</a>
+
+<details><summary>Penetration Testing</summary>
+<a href="../">Overview</a><a href="../methodology/">Methodology &amp; Rules of Engagement</a><a href="./">Reconnaissance &amp; Enumeration</a><a href="../validation-reporting/">Validation &amp; Reporting</a>
+</details>
+
+
+<small>On this page</small>
+
+<a href="#learning-objectives">Learning objectives</a>
+
+<a href="#1-start-with-existing-knowledge">1. Start with existing knowledge</a>
+
+<a href="#2-passive-versus-active-work">2. Passive versus active work</a>
+
+<a href="#3-enumerate-by-protocol">3. Enumerate by protocol</a>
+
+<a href="#4-convert-observations-to-hypotheses">4. Convert observations to hypotheses</a>
+
+<a href="#5-prioritise-what-to-examine">5. Prioritise what to examine</a>
+
+<a href="#practical-exercise-inventory-a-local-stack">Practical exercise: inventory a local stack</a>
+
+<a href="#troubleshooting-interpretation">Troubleshooting interpretation</a>
+
+<a href="#knowledge-check">Knowledge check</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="../..">cj@portfolio</a> <span>~/penetration-testing/reconnaissance-enumeration</span></div><h1 id="reconnaissance-and-enumeration">Reconnaissance and Enumeration</h1>
+<p>Reconnaissance builds context; enumeration asks precise questions of known assets. The goal is an accurate model, not the largest possible collection of scan output.</p>
+<div class="admonition warning">
+<p class="admonition-title">Keep discovery scoped</p>
+<p>Run active discovery only in your own lab or within an assessment that explicitly permits it. Documentation examples use reserved names and addresses; substitute only approved lab targets.</p>
+</div>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul>
+<li>separate passive context gathering from active interaction;</li>
+<li>build a normalised asset and service inventory;</li>
+<li>interpret ports, protocols, certificates, and application behaviour;</li>
+<li>turn observations into testable hypotheses;</li>
+<li>recognise uncertainty and false positives.</li>
+</ul>
+<h2 id="1-start-with-existing-knowledge">1. Start with existing knowledge</h2>
+<p>Ask for architecture diagrams, asset registers, data classifications, role definitions, and change history. These are often more valuable than another scan.</p>
+<p>Build an inventory with stable fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Asset ID</td>
+<td>Consistent name used in notes and findings</td>
+</tr>
+<tr>
+<td>Owner</td>
+<td>Person or team responsible for the service</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>Development, test, staging, or production</td>
+</tr>
+<tr>
+<td>Address/name</td>
+<td>Approved IP, hostname, application route, or tenant</td>
+</tr>
+<tr>
+<td>Exposure</td>
+<td>Local, internal, partner, or internet-facing</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>Protocol and observed port</td>
+</tr>
+<tr>
+<td>Identity boundary</td>
+<td>Anonymous, user, service, or administrator</td>
+</tr>
+<tr>
+<td>Data sensitivity</td>
+<td>Public, internal, confidential, or regulated</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Source and timestamp for the observation</td>
+</tr>
+<tr>
+<td>Confidence</td>
+<td>Confirmed, likely, or unknown</td>
+</tr>
+</tbody>
+</table>
+<p>Do not merge facts merely because two names resolve to the same address. Virtual hosts, reverse proxies, load balancers, and cloud services often share infrastructure.</p>
+<h2 id="2-passive-versus-active-work">2. Passive versus active work</h2>
+<h3 id="passive-context">Passive context</h3>
+<p>Passive work uses information already provided or collected without sending traffic to the target. Examples include supplied DNS records, code documentation, certificate inventories, and previous reports. Even public information may be sensitive; follow the engagement's collection and retention rules.</p>
+<h3 id="active-discovery">Active discovery</h3>
+<p>Active discovery interacts with a target. Begin with the smallest approved set and conservative timing. Record source, time, and exact command.</p>
+<p>For a host-only lab on your own computer:</p>
+<div class="highlight"><pre><span></span><code>nmap<span class="w"> </span>-sV<span class="w"> </span>-p<span class="w"> </span><span class="m">22</span>,80,443<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>-oN<span class="w"> </span>localhost-services.txt
+</code></pre></div>
+<p>Read the command before running it:</p>
+<ul>
+<li><code>-sV</code> asks listening services for version clues;</li>
+<li><code>-p</code> limits the test to three expected ports;</li>
+<li><code>127.0.0.1</code> cannot leave the local host;</li>
+<li><code>-oN</code> keeps a plain-text evidence file.</li>
+</ul>
+<p>A service banner is a claim, not proof. Proxies, compatibility strings, and vendor customisation can make version detection wrong.</p>
+<h2 id="3-enumerate-by-protocol">3. Enumerate by protocol</h2>
+<p>Each protocol has a different set of useful questions.</p>
+<h3 id="dns">DNS</h3>
+<ul>
+<li>Does the name resolve as expected from each authorised network segment?</li>
+<li>Are development or administration names unintentionally exposed?</li>
+<li>Do records point to retired or unowned resources?</li>
+<li>Are mail, verification, and service records consistent with the documented design?</li>
+</ul>
+<p>In a local exercise, first inspect the operating system's name-resolution path:</p>
+<div class="highlight"><pre><span></span><code>getent<span class="w"> </span>ahosts<span class="w"> </span>localhost
+</code></pre></div>
+<p><code>getent</code> follows Linux Name Service Switch configuration, so the answer may come
+from <code>/etc/hosts</code> rather than DNS. If your isolated lab includes its own DNS
+server, query a lab-only name from that resolver and compare an expected record
+with a deliberately missing name. Record the mechanism, resolver, answer type,
+address, and time. DNS results change; timestamps matter.</p>
+<h3 id="http-and-https">HTTP and HTTPS</h3>
+<ul>
+<li>Which virtual host and path produce the application?</li>
+<li>What redirects occur?</li>
+<li>Which methods, cookies, headers, and cache rules are present?</li>
+<li>Does the certificate match the name and expected trust chain?</li>
+<li>How do anonymous and authenticated responses differ?</li>
+</ul>
+<p>Against a local training service:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--include<span class="w"> </span>--max-time<span class="w"> </span><span class="m">5</span><span class="w"> </span>http://127.0.0.1:8080/
+</code></pre></div>
+<p>Preserve both request context and response. A status code alone rarely explains the control.</p>
+<h3 id="ssh">SSH</h3>
+<ul>
+<li>Is the service expected on this asset?</li>
+<li>Which authentication methods are offered?</li>
+<li>Is administrative access limited to the intended segment?</li>
+<li>Do policy and observed configuration agree?</li>
+</ul>
+<p>Do not attempt passwords or keys unless credential testing is explicitly authorised. A listening SSH service is an exposure to evaluate, not an invitation to log in.</p>
+<h3 id="file-and-directory-services">File and directory services</h3>
+<ul>
+<li>Is anonymous or guest access intended?</li>
+<li>Which identities should list, read, write, or administer?</li>
+<li>Are shares or directory results separated by role?</li>
+<li>Are signing, encryption, and legacy protocol choices aligned with policy?</li>
+</ul>
+<p>Use supplied lab accounts and canary files. Never browse real user folders simply to prove that access exists.</p>
+<h2 id="4-convert-observations-to-hypotheses">4. Convert observations to hypotheses</h2>
+<p>Use an enumeration worksheet:</p>
+<table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>Possible explanation</th>
+<th>Testable hypothesis</th>
+<th>Minimal next test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port 8080 responds with HTTP</td>
+<td>Internal admin app, proxy, or test service</td>
+<td>Service is exposed beyond intended segment</td>
+<td>Compare one harmless request from two approved lab segments</td>
+</tr>
+<tr>
+<td>Cookie lacks an attribute</td>
+<td>Framework default or non-sensitive state</td>
+<td>Session cookie can be sent in an unsafe context</td>
+<td>Identify cookie purpose and inspect behaviour in browser dev tools</td>
+</tr>
+<tr>
+<td>Certificate name differs</td>
+<td>Shared listener or wrong virtual host</td>
+<td>Clients may not authenticate the intended service</td>
+<td>Repeat with the documented hostname and record full chain</td>
+</tr>
+<tr>
+<td>Version appears old</td>
+<td>Backported fixes or stale component</td>
+<td>A specific relevant weakness may apply</td>
+<td>Confirm product/build from an authoritative source and test only a safe prerequisite</td>
+</tr>
+</tbody>
+</table>
+<p>The next action should reduce uncertainty. If it cannot change your conclusion, it is probably noise.</p>
+<h2 id="5-prioritise-what-to-examine">5. Prioritise what to examine</h2>
+<p>Score observations qualitatively:</p>
+<ul>
+<li><strong>Exposure:</strong> Who can reach it?</li>
+<li><strong>Privilege:</strong> What identity or system privilege is involved?</li>
+<li><strong>Data:</strong> What information can it read or change?</li>
+<li><strong>Control gap:</strong> Is the observed behaviour contrary to design?</li>
+<li><strong>Confidence:</strong> Is the evidence direct, repeatable, and current?</li>
+<li><strong>Safety:</strong> Can the next test be performed without disruption?</li>
+</ul>
+<p>High exposure plus high privilege or sensitive data usually deserves attention first. Low confidence calls for verification, not a higher severity label.</p>
+<h2 id="practical-exercise-inventory-a-local-stack">Practical exercise: inventory a local stack</h2>
+<p>Use a deliberately created local service or a training VM on a host-only network.</p>
+<ol>
+<li>Write the allowed IP address and ports before scanning.</li>
+<li>Capture a limited service scan.</li>
+<li>For each open port, identify the protocol and expected owner.</li>
+<li>Make one harmless protocol request.</li>
+<li>Record redirects, certificates, headers, or banners.</li>
+<li>Create three hypotheses, each with a minimal next test and stop point.</li>
+<li>Mark every field as confirmed, likely, or unknown.</li>
+<li>Compare the inventory to the lab's intended design.</li>
+</ol>
+<h3 id="deliverable">Deliverable</h3>
+<p>Your inventory should allow another learner to answer:</p>
+<ul>
+<li>What is definitely exposed?</li>
+<li>What is inferred rather than confirmed?</li>
+<li>Which mismatch matters most and why?</li>
+<li>What is the safest test that would reduce uncertainty?</li>
+</ul>
+<h2 id="troubleshooting-interpretation">Troubleshooting interpretation</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Possible causes</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Host appears down</td>
+<td>Discovery probes blocked, wrong route, service stopped</td>
+<td>Lab topology, target state, approved discovery mode</td>
+</tr>
+<tr>
+<td>Port is filtered</td>
+<td>Firewall drop, path issue, rate limit</td>
+<td>Segment, rules, packet capture on systems you own</td>
+</tr>
+<tr>
+<td>Version varies</td>
+<td>Proxy farm, banner customisation, detection guess</td>
+<td>Repeat timing, direct service documentation, server owner</td>
+</tr>
+<tr>
+<td>HTTP route returns 404</td>
+<td>Wrong host header, base path, or deployment</td>
+<td>Approved hostname, application documentation, redirect chain</td>
+</tr>
+<tr>
+<td>TLS error</td>
+<td>Wrong name, missing CA, expired lab certificate</td>
+<td>System time, hostname, chain, lab trust store</td>
+</tr>
+</tbody>
+</table>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol>
+<li>Why should an asset inventory include confidence and timestamp?</li>
+<li>What is the difference between a service banner and a verified component version?</li>
+<li>How does protocol-specific enumeration reduce noise?</li>
+<li>When does an observation become a hypothesis?</li>
+<li>What makes a next test "minimal"?</li>
+</ol>
+<p>Next: <a href="../validation-reporting/">Validation and reporting</a>.</p>
+
+<div class="pager">
+<a href="../methodology/">← Methodology &amp; Rules of Engagement</a>
+<a href="../validation-reporting/">Validation &amp; Reporting →</a>
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../../study-guide/">Study guide</a><a href="../../resources/">Resources</a><a href="../../visitor-counter/">Visits</a><a href="../../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="../..">Chirag Menariya <small>.</small></a><a href="../../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../../study-guide/">Study Guide <small>study-guide/</small></a><a href="../../glossary/">Glossary <small>glossary/</small></a><a href="../../resources/">Official Resources <small>resources/</small></a><a href="../../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../../portfolio/">Portfolio <small>portfolio/</small></a><a href="../../assessments/">Assessments <small>assessments/</small></a><a href="../../about/">About <small>about/</small></a><a href="../../learning-path/">Path <small>learning-path/</small></a><a href="../../networking/">Networking <small>networking/</small></a><a href="../../networking/fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../../networking/addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../../networking/protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../../networking/packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../../linux/">Linux <small>linux/</small></a><a href="../../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../">Penetration Testing <small>penetration-testing/</small></a><a href="../methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="./">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../../web-security/">Web Security <small>web-security/</small></a><a href="../../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../../api-security/">API Security <small>api-security/</small></a><a href="../../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../../active-directory/">Active Directory <small>active-directory/</small></a><a href="../../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../../tools/">Tools <small>tools/</small></a><a href="../../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../../labs/">Labs <small>labs/</small></a><a href="../../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

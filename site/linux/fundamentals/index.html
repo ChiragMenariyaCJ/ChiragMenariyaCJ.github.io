@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>Shell &amp; Filesystem · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/linux/fundamentals/">
+<link rel="stylesheet" href="../../stylesheets/security.css">
+<script defer src="../../javascripts/security.js"></script>
+<script defer src="../../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="../.."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href="../.." >Home</a>
+
+<a href="../../portfolio/" >Projects</a>
+
+<a href="../../assessments/" >Case study</a>
+
+<a href="../../about/" >Experience</a>
+
+<a href="../../labs/dashboard/" >Labs</a>
+
+<a href="../../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../../knowledge/">All topics</a>
+<a href="../../learning-path/">Learning path</a>
+<a href="../../labs/dashboard/">Lab dashboard</a>
+<a href="../../glossary/">Glossary</a>
+
+<details><summary>Linux</summary>
+<a href="../">Overview</a><a href="./">Shell &amp; Filesystem</a><a href="../identity-permissions/">Identity &amp; Permissions</a><a href="../processes-services/">Processes &amp; Services</a><a href="../bash-automation/">Bash Automation</a>
+</details>
+
+
+<small>On this page</small>
+
+<a href="#filesystem-map">Filesystem map</a>
+
+<a href="#navigate-and-inspect">Navigate and inspect</a>
+
+<a href="#quoting-and-expansion">Quoting and expansion</a>
+
+<a href="#streams-and-pipelines">Streams and pipelines</a>
+
+<a href="#text-tools">Text tools</a>
+
+<a href="#find-files-carefully">Find files carefully</a>
+
+<a href="#archives-and-hashes">Archives and hashes</a>
+
+<a href="#lab-analyse-a-sample-log">Lab: analyse a sample log</a>
+
+<a href="#checkpoint">Checkpoint</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="../..">cj@portfolio</a> <span>~/linux/fundamentals</span></div><h1 id="shell-filesystem-and-text">Shell, filesystem, and text</h1>
+<p>The shell combines small programs into repeatable investigations. Precision matters: quote variables, understand redirection, and preserve original data.</p>
+<h2 id="filesystem-map">Filesystem map</h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Typical purpose</th>
+<th>Security question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc</code></td>
+<td>system configuration</td>
+<td>Who can change security-relevant configuration?</td>
+</tr>
+<tr>
+<td><code>/var/log</code></td>
+<td>logs (distribution dependent)</td>
+<td>Are events retained and access controlled?</td>
+</tr>
+<tr>
+<td><code>/var/lib</code></td>
+<td>persistent service state</td>
+<td>Does a service protect its data?</td>
+</tr>
+<tr>
+<td><code>/run</code></td>
+<td>volatile runtime state</td>
+<td>Which PID files and sockets exist now?</td>
+</tr>
+<tr>
+<td><code>/home</code></td>
+<td>user data</td>
+<td>Are permissions and secrets appropriate?</td>
+</tr>
+<tr>
+<td><code>/tmp</code></td>
+<td>shared temporary data</td>
+<td>Are files created safely?</td>
+</tr>
+<tr>
+<td><code>/proc</code></td>
+<td>process/kernel view</td>
+<td>What does the running system expose?</td>
+</tr>
+<tr>
+<td><code>/usr/bin</code></td>
+<td>user commands</td>
+<td>Which package owns a binary?</td>
+</tr>
+</tbody>
+</table>
+<p>Do not assume every distribution uses identical paths. Confirm with service configuration and package metadata.</p>
+<h2 id="navigate-and-inspect">Navigate and inspect</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">pwd</span>
+ls<span class="w"> </span>-la
+stat<span class="w"> </span>--<span class="w"> </span>/etc/passwd
+file<span class="w"> </span>--<span class="w"> </span>/bin/sh
+readlink<span class="w"> </span>-f<span class="w"> </span>--<span class="w"> </span>/bin/sh
+findmnt
+df<span class="w"> </span>-hT
+du<span class="w"> </span>-sh<span class="w"> </span>--<span class="w"> </span>./*
+</code></pre></div>
+<p>The <code>--</code> marker ends option parsing. It is valuable when a filename might begin with <code>-</code>.</p>
+<h2 id="quoting-and-expansion">Quoting and expansion</h2>
+<div class="highlight"><pre><span></span><code><span class="nv">name</span><span class="o">=</span><span class="s1">'report one.txt'</span>
+<span class="nb">printf</span><span class="w"> </span><span class="s1">'%s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$name</span><span class="s2">"</span><span class="w">       </span><span class="c1"># one argument</span>
+<span class="nb">printf</span><span class="w"> </span><span class="s1">'%s\n'</span><span class="w"> </span><span class="nv">$name</span><span class="w">         </span><span class="c1"># two arguments: usually a bug</span>
+<span class="nb">printf</span><span class="w"> </span><span class="s1">'%s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">"</span><span class="w">        </span><span class="c1"># variable expansion</span>
+<span class="nb">printf</span><span class="w"> </span><span class="s1">'%s\n'</span><span class="w"> </span><span class="s1">'$PWD'</span><span class="w">        </span><span class="c1"># literal text</span>
+</code></pre></div>
+<p>Double-quote variable expansions unless you intentionally need splitting or globbing. Prefer <code>printf</code> over <code>echo</code> when output must be predictable.</p>
+<h2 id="streams-and-pipelines">Streams and pipelines</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">command</span><span class="w"> </span>&gt;output.txt<span class="w">          </span><span class="c1"># replace standard output</span>
+<span class="nb">command</span><span class="w"> </span>&gt;&gt;output.txt<span class="w">         </span><span class="c1"># append standard output</span>
+<span class="nb">command</span><span class="w"> </span><span class="m">2</span>&gt;errors.txt<span class="w">         </span><span class="c1"># replace standard error</span>
+<span class="nb">command</span><span class="w"> </span>&gt;all.txt<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w">        </span><span class="c1"># combine both streams</span>
+producer<span class="w"> </span><span class="p">|</span><span class="w"> </span>consumer<span class="w">          </span><span class="c1"># producer stdout becomes consumer stdin</span>
+</code></pre></div>
+<p>Redirection happens before the command runs. Never redirect into your only copy of an evidence file. Work from a copy and hash the original.</p>
+<div class="highlight"><pre><span></span><code>sha256sum<span class="w"> </span>--<span class="w"> </span>access.log
+cp<span class="w"> </span>--preserve<span class="o">=</span>timestamps<span class="w"> </span>--<span class="w"> </span>access.log<span class="w"> </span>working-access.log
+sha256sum<span class="w"> </span>--<span class="w"> </span>access.log<span class="w"> </span>working-access.log
+</code></pre></div>
+<h2 id="text-tools">Text tools</h2>
+<div class="highlight"><pre><span></span><code>head<span class="w"> </span>-n<span class="w"> </span><span class="m">20</span><span class="w"> </span>access.log
+tail<span class="w"> </span>-n<span class="w"> </span><span class="m">20</span><span class="w"> </span>access.log
+cut<span class="w"> </span>-d<span class="s1">' '</span><span class="w"> </span>-f1<span class="w"> </span>access.log
+sort<span class="w"> </span>addresses.txt<span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq<span class="w"> </span>-c<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-nr
+grep<span class="w"> </span>-nF<span class="w"> </span><span class="s1">' 404 '</span><span class="w"> </span>access.log
+awk<span class="w"> </span><span class="s1">'{count[$9]++} END {for (code in count) print code, count[code]}'</span><span class="w"> </span>access.log
+sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'10,20p'</span><span class="w"> </span>access.log
+</code></pre></div>
+<p>Use fixed-string <code>grep -F</code> when you do not need a regular expression. Locale and input format can affect sorting and field parsing; document assumptions.</p>
+<h2 id="find-files-carefully">Find files carefully</h2>
+<div class="highlight"><pre><span></span><code>find<span class="w"> </span>/etc<span class="w"> </span>-xdev<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s1">'*.conf'</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null
+find<span class="w"> </span>/var/log<span class="w"> </span>-xdev<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-mtime<span class="w"> </span>-1<span class="w"> </span>-print
+find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-size<span class="w"> </span>+10M<span class="w"> </span>-print
+</code></pre></div>
+<p>Start at the narrowest path. <code>-xdev</code> prevents crossing filesystem boundaries. Read results before pairing <code>find</code> with any action.</p>
+<h2 id="archives-and-hashes">Archives and hashes</h2>
+<div class="highlight"><pre><span></span><code>tar<span class="w"> </span>-tf<span class="w"> </span>evidence.tar.gz
+tar<span class="w"> </span>-czf<span class="w"> </span>notes.tar.gz<span class="w"> </span>notes/
+sha256sum<span class="w"> </span>notes.tar.gz<span class="w"> </span>&gt;notes.tar.gz.sha256
+sha256sum<span class="w"> </span>-c<span class="w"> </span>notes.tar.gz.sha256
+</code></pre></div>
+<p>List an untrusted archive before extraction and extract it in an empty disposable directory; archive paths can be surprising.</p>
+<h2 id="lab-analyse-a-sample-log">Lab: analyse a sample log</h2>
+<p>Copy a non-sensitive web access log from your lab, or generate requests to a local test server. Produce:</p>
+<ul>
+<li>total request count;</li>
+<li>the five most frequent client addresses;</li>
+<li>counts by response status;</li>
+<li>the ten most requested paths; and</li>
+<li>the first and last timestamp.</li>
+</ul>
+<p>Keep the original read-only, record every command, and manually verify at least one aggregate against source lines.</p>
+<h2 id="checkpoint">Checkpoint</h2>
+<p>Explain the difference between <code>&gt;</code>, <code>&gt;&gt;</code>, <code>2&gt;</code>, and <code>2&gt;&amp;1</code>. Then show how quoting changes a variable that contains spaces and a wildcard.</p>
+<p>Next: <a href="../identity-permissions/">Identity and permissions</a>.</p>
+
+<div class="pager">
+<a href="../">← Overview</a>
+<a href="../identity-permissions/">Identity &amp; Permissions →</a>
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../../study-guide/">Study guide</a><a href="../../resources/">Resources</a><a href="../../visitor-counter/">Visits</a><a href="../../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="../..">Chirag Menariya <small>.</small></a><a href="../../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../../study-guide/">Study Guide <small>study-guide/</small></a><a href="../../glossary/">Glossary <small>glossary/</small></a><a href="../../resources/">Official Resources <small>resources/</small></a><a href="../../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../../portfolio/">Portfolio <small>portfolio/</small></a><a href="../../assessments/">Assessments <small>assessments/</small></a><a href="../../about/">About <small>about/</small></a><a href="../../learning-path/">Path <small>learning-path/</small></a><a href="../../networking/">Networking <small>networking/</small></a><a href="../../networking/fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../../networking/addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../../networking/protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../../networking/packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../">Linux <small>linux/</small></a><a href="./">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../../web-security/">Web Security <small>web-security/</small></a><a href="../../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../../api-security/">API Security <small>api-security/</small></a><a href="../../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../../active-directory/">Active Directory <small>active-directory/</small></a><a href="../../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../../tools/">Tools <small>tools/</small></a><a href="../../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../../labs/">Labs <small>labs/</small></a><a href="../../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>Security projects · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/portfolio/">
+<link rel="stylesheet" href="../stylesheets/security.css">
+<script defer src="../javascripts/security.js"></script>
+<script defer src="../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href=".."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href=".." >Home</a>
+
+<a href="./" aria-current="page">Projects</a>
+
+<a href="../assessments/" >Case study</a>
+
+<a href="../about/" >Experience</a>
+
+<a href="../labs/dashboard/" >Labs</a>
+
+<a href="../knowledge/" >Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>On this page</small>
+
+<a href="#selected-work">Selected work</a>
+
+<a href="#my-working-loop">How I test</a>
+
+<a href="#toolbelt">Toolbelt</a>
+
+<a href="#keep-exploring">Keep exploring</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="..">cj@portfolio</a> <span>~/portfolio</span></div><h1 id="security-projects">Security projects</h1>
+<p>I build security tools, test applications in authorised environments and document how I reach my conclusions.</p>
+<h2 id="selected-work">Selected work</h2>
+<div class="portfolio-project-grid">
+<div class="portfolio-project-card portfolio-project-card--featured">
+<p class="portfolio-project-card__eyebrow">01 / MSc PROJECT / AI + SECURITY</p>
+<h3 id="ai-powered-penetration-testing-assist-system">AI-Powered Penetration Testing Assist System</h3>
+<p><strong>FastAPI · SQLAlchemy · MariaDB · Nmap · Ollama · Qwen 2.5 3B Instruct</strong></p>
+<p>My MSc Cyber Security project, PTAS scans an authorised lab target, analyses findings, suggests safe validation steps, and creates JSON and HTML reports. AI recommendations are checked against scope and safety rules, remain <code>PENDING_APPROVAL</code>, and are never executed automatically.</p>
+<p><a href="../assessments/">Read the case study</a> · <a href="https://github.com/ChiragMenariyaCJ/AI-Powered-Penetration-Testing-Assist-System">View the project ↗</a></p>
+</div>
+<div class="portfolio-project-card">
+<p class="portfolio-project-card__eyebrow">02 / BUILD + SECURITY</p>
+<h3 id="secure-user-authentication-system">Secure User Authentication System</h3>
+<p><strong>Flask · MySQL · MongoDB</strong></p>
+<p>A web authentication system with bcrypt password hashing, parameterised queries, and a separate authentication-attempt log to help detect suspicious activity.</p>
+<p><a href="https://github.com/ChiragMenariyaCJ/Secure-User-Authentication-System">View the repository ↗</a></p>
+</div>
+<div class="portfolio-project-card">
+<p class="portfolio-project-card__eyebrow">03 / AUTHORISED TESTING</p>
+<h3 id="vulnerability-scanner-and-reporting-tool">Vulnerability Scanner and Reporting Tool</h3>
+<p><strong>Python · PDF/CSV reporting</strong></p>
+<p>A project for authorised website and network checks that stores results and produces structured PDF or CSV reports for follow-up and remediation.</p>
+<p><a href="../labs/report-template/">See my assessment reporting template</a></p>
+</div>
+<div class="portfolio-project-card">
+<p class="portfolio-project-card__eyebrow">04 / AI + API SECURITY</p>
+<h3 id="ai-driven-trade-relay-system">AI-driven trade relay system</h3>
+<p><strong>WhatsApp Business APIs · NLP · secure automation</strong></p>
+<p>During an AI and cybersecurity internship, I helped build a secure relay that extracted, validated, and forwarded legitimate trade messages. The work included input sanitisation, encryption, token authentication, rate limiting, phishing and anomaly detection, and log monitoring.</p>
+<p><a href="../about/#ai-and-cybersecurity-engineering-intern">Read the experience →</a></p>
+</div>
+<div class="portfolio-project-card">
+<p class="portfolio-project-card__eyebrow">05 / WRITE + TEACH</p>
+<h3 id="cybersecurity-knowledge-base">CyberSecurity knowledge base</h3>
+<p><strong>Networking · Linux · web/API security · labs</strong></p>
+<p>This site turns practical study into plain-English references, checklists, and authorised lab notes that are easier to revisit, share, and improve over time.</p>
+<p><a href="../learning-path/">Explore the notes →</a> · <a href="https://github.com/ChiragMenariyaCJ/ChiragMenariyaCJ.github.io">View the repository ↗</a></p>
+</div>
+</div>
+<h2 id="my-working-loop">How I test</h2>
+<div class="portfolio-process">
+<section class="phase">
+<p><svg viewBox="0 0 80 64" aria-hidden="true" focusable="false"><circle cx="40" cy="32" r="24"/><circle cx="40" cy="32" r="14"/><path d="M40 1v14m0 34v14M9 32h14m34 0h14"/><circle class="pin" cx="40" cy="32" r="4"/></svg></p>
+<p><span class="phase-id">01 / SCOPE</span></p>
+<h3 id="scope">Agree the scope</h3>
+<p>Confirm permission, define the systems in scope and agree when testing must stop.</p>
+<p><span class="deliverable">Rules of engagement</span></p>
+</section>
+<section class="phase">
+<p><svg viewBox="0 0 80 64" aria-hidden="true" focusable="false"><path d="M16 17h18l13 15-13 15H16m31-15h17M34 17v30"/><circle cx="10" cy="17" r="6"/><circle cx="10" cy="47" r="6"/><circle cx="70" cy="32" r="6"/><circle class="pin" cx="47" cy="32" r="4"/></svg></p>
+<p><span class="phase-id">02 / MAP</span></p>
+<h3 id="map">Map trust boundaries</h3>
+<p>Trace how data moves between users, APIs and services. Identify where permissions change.</p>
+<p><span class="deliverable">Data flow diagram</span></p>
+</section>
+<section class="phase">
+<p><svg viewBox="0 0 80 64" aria-hidden="true" focusable="false"><rect x="5" y="8" width="70" height="48" rx="5"/><path d="M5 20h70M14 14h2m5 0h2m5 0h2M17 30l9 8-9 8m16 0h12"/><path stroke-width="3" d="M49 35l6 6 10-11"/></svg></p>
+<p><span class="phase-id">03 / BUILD / TEST</span></p>
+<h3 id="build-test">Test assumptions</h3>
+<p>Compare expected and observed behaviour in an authorised lab. Record enough detail to repeat the test.</p>
+<p><span class="deliverable">Reproducible evidence</span></p>
+</section>
+<section class="phase">
+<p><svg viewBox="0 0 80 64" aria-hidden="true" focusable="false"><path d="M54 25V17L42 5H14v54h27M42 5v13h12M23 24h19M23 32h13M23 40h9"/><circle cx="55" cy="44" r="15"/><path stroke-width="3" d="M48 44l5 5 9-10"/></svg></p>
+<p><span class="phase-id">04 / EXPLAIN</span></p>
+<h3 id="explain">Report and retest</h3>
+<p>Explain the impact, recommend a fix and document what changed after retesting.</p>
+<p><span class="deliverable">Findings and retest notes</span></p>
+</section>
+</div>
+<h2 id="toolbelt">Toolbelt</h2>
+<div class="portfolio-toolbelt">
+<p><span class="portfolio-chip portfolio-chip--accent">Node.js</span>
+<span class="portfolio-chip portfolio-chip--accent">TypeScript</span>
+<span class="portfolio-chip portfolio-chip--accent">Python</span>
+<span class="portfolio-chip portfolio-chip--accent">FastAPI</span>
+<span class="portfolio-chip">SQLAlchemy</span>
+<span class="portfolio-chip">MariaDB</span>
+<span class="portfolio-chip">Ollama</span>
+<span class="portfolio-chip">NestJS</span>
+<span class="portfolio-chip">Express.js</span>
+<span class="portfolio-chip">React</span>
+<span class="portfolio-chip">REST</span>
+<span class="portfolio-chip">gRPC</span>
+<span class="portfolio-chip">RabbitMQ</span>
+<span class="portfolio-chip">PostgreSQL</span>
+<span class="portfolio-chip">MySQL</span>
+<span class="portfolio-chip">MongoDB</span>
+<span class="portfolio-chip">Docker</span>
+<span class="portfolio-chip portfolio-chip--security">Burp Suite</span>
+<span class="portfolio-chip portfolio-chip--security">Nmap</span>
+<span class="portfolio-chip portfolio-chip--security">SQLMap</span>
+<span class="portfolio-chip portfolio-chip--security">Kali Linux</span>
+<span class="portfolio-chip portfolio-chip--security">OWASP Top 10</span>
+<span class="portfolio-chip">Git / GitHub</span>
+<span class="portfolio-chip">Swagger</span>
+<span class="portfolio-chip">Jest</span></p>
+</div>
+<div class="portfolio-cta">
+<h2 id="keep-exploring">Keep exploring</h2>
+<p>Want the long-form version? The <a href="../about/">About page</a> has the full experience timeline, education, certifications, recommendations, and additional projects. For source and experiments, browse the <a href="https://github.com/ChiragMenariyaCJ?tab=repositories">public repositories on GitHub</a>.</p>
+<p class="portfolio-cta__fineprint">All security work described here is performed with permission or in controlled educational environments.</p>
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../study-guide/">Study guide</a><a href="../resources/">Resources</a><a href="../visitor-counter/">Visits</a><a href="../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="..">Chirag Menariya <small>.</small></a><a href="../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../study-guide/">Study Guide <small>study-guide/</small></a><a href="../glossary/">Glossary <small>glossary/</small></a><a href="../resources/">Official Resources <small>resources/</small></a><a href="../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="./">Portfolio <small>portfolio/</small></a><a href="../assessments/">Assessments <small>assessments/</small></a><a href="../about/">About <small>about/</small></a><a href="../learning-path/">Path <small>learning-path/</small></a><a href="../networking/">Networking <small>networking/</small></a><a href="../networking/fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../networking/addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../networking/protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../networking/packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../linux/">Linux <small>linux/</small></a><a href="../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../web-security/">Web Security <small>web-security/</small></a><a href="../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../api-security/">API Security <small>api-security/</small></a><a href="../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../active-directory/">Active Directory <small>active-directory/</small></a><a href="../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../tools/">Tools <small>tools/</small></a><a href="../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../labs/">Labs <small>labs/</small></a><a href="../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

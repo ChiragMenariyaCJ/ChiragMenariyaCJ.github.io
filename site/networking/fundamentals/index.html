@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>Models &amp; Routing · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/networking/fundamentals/">
+<link rel="stylesheet" href="../../stylesheets/security.css">
+<script defer src="../../javascripts/security.js"></script>
+<script defer src="../../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="../.."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href="../.." >Home</a>
+
+<a href="../../portfolio/" >Projects</a>
+
+<a href="../../assessments/" >Case study</a>
+
+<a href="../../about/" >Experience</a>
+
+<a href="../../labs/dashboard/" >Labs</a>
+
+<a href="../../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../../knowledge/">All topics</a>
+<a href="../../learning-path/">Learning path</a>
+<a href="../../labs/dashboard/">Lab dashboard</a>
+<a href="../../glossary/">Glossary</a>
+
+<details><summary>Networking</summary>
+<a href="../">Overview</a><a href="./">Models &amp; Routing</a><a href="../addressing-subnetting/">Addressing &amp; Subnetting</a><a href="../protocols-services/">Protocols &amp; Services</a><a href="../packet-analysis/">Packet Analysis</a>
+</details>
+
+
+<small>On this page</small>
+
+<a href="#learning-objectives">Learning objectives</a>
+
+<a href="#the-models">The models</a>
+
+<a href="#encapsulation-by-example">Encapsulation by example</a>
+
+<a href="#switching">Switching</a>
+
+<a href="#routing">Routing</a>
+
+<a href="#ports-and-sockets">Ports and sockets</a>
+
+<a href="#lab-follow-a-local-connection">Lab: follow a local connection</a>
+
+<a href="#lab-map-your-authorised-network">Lab: map your authorised network</a>
+
+<a href="#checkpoint">Checkpoint</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="../..">cj@portfolio</a> <span>~/networking/fundamentals</span></div><h1 id="models-frames-switches-and-routes">Models, frames, switches, and routes</h1>
+<p>The OSI and TCP/IP models are not trivia lists. They are maps for deciding where data was changed, dropped, or misunderstood.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul>
+<li>Map common protocols and devices to a layer.</li>
+<li>Describe encapsulation and decapsulation.</li>
+<li>Explain a switch's forwarding decision.</li>
+<li>Explain a host's local-versus-remote routing decision.</li>
+<li>Identify useful evidence at each layer.</li>
+</ul>
+<h2 id="the-models">The models</h2>
+<table>
+<thead>
+<tr>
+<th>OSI layer</th>
+<th>TCP/IP view</th>
+<th>Unit</th>
+<th>Examples</th>
+<th>Useful evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 Application</td>
+<td>Application</td>
+<td>Data</td>
+<td>HTTP, DNS, SSH</td>
+<td>status codes, queries, server logs</td>
+</tr>
+<tr>
+<td>6 Presentation</td>
+<td>Application</td>
+<td>Data</td>
+<td>TLS, JSON, UTF-8</td>
+<td>certificates, encoding, cipher negotiation</td>
+</tr>
+<tr>
+<td>5 Session</td>
+<td>Application</td>
+<td>Data</td>
+<td>RPC sessions, tokens</td>
+<td>session identifiers and timeouts</td>
+</tr>
+<tr>
+<td>4 Transport</td>
+<td>Transport</td>
+<td>Segment/datagram</td>
+<td>TCP, UDP</td>
+<td>ports, flags, sequence numbers</td>
+</tr>
+<tr>
+<td>3 Network</td>
+<td>Internet</td>
+<td>Packet</td>
+<td>IPv4, IPv6, ICMP</td>
+<td>source/destination IP, TTL, routes</td>
+</tr>
+<tr>
+<td>2 Data link</td>
+<td>Link</td>
+<td>Frame</td>
+<td>Ethernet, Wi-Fi, ARP</td>
+<td>MAC addresses, VLAN tag</td>
+</tr>
+<tr>
+<td>1 Physical</td>
+<td>Link</td>
+<td>Bits</td>
+<td>copper, fibre, radio</td>
+<td>link state, signal, errors</td>
+</tr>
+</tbody>
+</table>
+<p>Real implementations blur boundaries. Use the model to organise evidence, not to force every protocol into a perfect box.</p>
+<h2 id="encapsulation-by-example">Encapsulation by example</h2>
+<p>Suppose <code>192.0.2.10:53000</code> opens HTTPS to <code>198.51.100.20:443</code>.</p>
+<ol>
+<li>The application creates an HTTP request and TLS protects it.</li>
+<li>TCP adds source and destination ports, flags, and sequence information.</li>
+<li>IP adds source and destination addresses plus a hop limit or TTL.</li>
+<li>Ethernet adds source and next-hop destination MAC addresses and an integrity check.</li>
+<li>The interface transmits the frame as signals.</li>
+</ol>
+<p>At a router, the link-layer header is removed and replaced for the next link. The end-to-end IP addresses normally remain, while the Ethernet addresses change at every routed hop. NAT is an important exception because it rewrites address or port information and tracks the translation.</p>
+<h2 id="switching">Switching</h2>
+<p>A switch builds a MAC address table by observing the source address of incoming frames.</p>
+<ul>
+<li>If the destination MAC is known, the frame is sent only to the learned port.</li>
+<li>If it is unknown, the switch floods it within that VLAN.</li>
+<li>Broadcast traffic is flooded within the broadcast domain.</li>
+<li>A router or layer-3 interface is required to move traffic between IP networks.</li>
+</ul>
+<p>VLANs create separate layer-2 broadcast domains on shared hardware. A trunk can carry several VLANs using tags; an access port normally carries one untagged client VLAN.</p>
+<h2 id="routing">Routing</h2>
+<p>A host compares the destination against its routes and chooses the most specific matching prefix, called <strong>longest-prefix match</strong>.</p>
+<div class="highlight"><pre><span></span><code>Destination        Gateway          Interface
+192.0.2.0/24       on-link          eth0
+198.51.100.0/24    192.0.2.1        eth0
+0.0.0.0/0          192.0.2.254      eth0
+</code></pre></div>
+<p>Traffic for <code>198.51.100.20</code> uses <code>192.0.2.1</code> because <code>/24</code> is more specific than the default <code>/0</code>. The frame is addressed to the gateway's MAC, but the packet remains addressed to <code>198.51.100.20</code>.</p>
+<h2 id="ports-and-sockets">Ports and sockets</h2>
+<p>A port identifies a transport-layer endpoint, not a program by itself. A socket is commonly described by protocol, local address, local port, remote address, and remote port.</p>
+<div class="highlight"><pre><span></span><code>TCP 192.0.2.10:53000 -&gt; 198.51.100.20:443
+</code></pre></div>
+<p>Servers generally listen on stable ports; clients usually receive temporary high ports. One server port can support many clients because each flow has a distinct tuple.</p>
+<h2 id="lab-follow-a-local-connection">Lab: follow a local connection</h2>
+<p>Use three terminals on a Linux lab host so the short-lived client connection is
+visible while it happens.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Terminal 1: start a local-only web server</span>
+python3<span class="w"> </span>-m<span class="w"> </span>http.server<span class="w"> </span><span class="m">8000</span><span class="w"> </span>--bind<span class="w"> </span><span class="m">127</span>.0.0.1
+
+<span class="c1"># Terminal 2: inspect the listener, then watch port 8000 sockets</span>
+ss<span class="w"> </span>-lntp
+watch<span class="w"> </span>-n<span class="w"> </span><span class="m">0</span>.2<span class="w"> </span><span class="s2">"ss -ant | grep ':8000'"</span>
+
+<span class="c1"># Terminal 3: make the request while Terminal 2 is watching</span>
+curl<span class="w"> </span>-I<span class="w"> </span>http://127.0.0.1:8000/
+</code></pre></div>
+<p>Answer:</p>
+<ol>
+<li>Which address and port are listening?</li>
+<li>Which temporary client port was selected?</li>
+<li>Why is there no ARP exchange for this request?</li>
+<li>Which layers are still present on a loopback connection?</li>
+</ol>
+<p>Stop the server, repeat <code>curl</code>, and compare the error with an incorrect hostname. Record how the symptoms differ.</p>
+<h2 id="lab-map-your-authorised-network">Lab: map your authorised network</h2>
+<p>Without scanning, collect local configuration:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Linux</label><label for="__tabbed_1_2">Windows PowerShell</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-brief<span class="w"> </span>address
+ip<span class="w"> </span>route
+ip<span class="w"> </span>neighbour
+resolvectl<span class="w"> </span>status
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nb">Get-NetIPConfiguration</span>
+<span class="nb">Get-NetRoute</span> <span class="n">-AddressFamily</span> <span class="n">IPv4</span>
+<span class="nb">Get-NetNeighbor</span>
+<span class="nb">Get-DnsClientServerAddress</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>Draw the interface, IP/prefix, default gateway, DNS server, and known neighbours. Mark facts directly observed by a command separately from assumptions.</p>
+<h2 id="checkpoint">Checkpoint</h2>
+<p>Explain, in order, what a workstation must learn or decide before sending the first packet to a remote web server. Include DNS, route choice, neighbour resolution, and TCP.</p>
+<p>Next: <a href="../addressing-subnetting/">Addressing and subnetting</a>.</p>
+
+<div class="pager">
+<a href="../">← Overview</a>
+<a href="../addressing-subnetting/">Addressing &amp; Subnetting →</a>
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../../study-guide/">Study guide</a><a href="../../resources/">Resources</a><a href="../../visitor-counter/">Visits</a><a href="../../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="../..">Chirag Menariya <small>.</small></a><a href="../../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../../study-guide/">Study Guide <small>study-guide/</small></a><a href="../../glossary/">Glossary <small>glossary/</small></a><a href="../../resources/">Official Resources <small>resources/</small></a><a href="../../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../../portfolio/">Portfolio <small>portfolio/</small></a><a href="../../assessments/">Assessments <small>assessments/</small></a><a href="../../about/">About <small>about/</small></a><a href="../../learning-path/">Path <small>learning-path/</small></a><a href="../">Networking <small>networking/</small></a><a href="./">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../../linux/">Linux <small>linux/</small></a><a href="../../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../../web-security/">Web Security <small>web-security/</small></a><a href="../../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../../api-security/">API Security <small>api-security/</small></a><a href="../../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../../active-directory/">Active Directory <small>active-directory/</small></a><a href="../../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../../tools/">Tools <small>tools/</small></a><a href="../../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../../labs/">Labs <small>labs/</small></a><a href="../../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>Official Resources · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/resources/">
+<link rel="stylesheet" href="../stylesheets/security.css">
+<script defer src="../javascripts/security.js"></script>
+<script defer src="../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href=".."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href=".." >Home</a>
+
+<a href="../portfolio/" >Projects</a>
+
+<a href="../assessments/" >Case study</a>
+
+<a href="../about/" >Experience</a>
+
+<a href="../labs/dashboard/" >Labs</a>
+
+<a href="../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../knowledge/">All topics</a>
+<a href="../learning-path/">Learning path</a>
+<a href="../labs/dashboard/">Lab dashboard</a>
+<a href="../glossary/">Glossary</a>
+
+
+<small>On this page</small>
+
+<a href="#a-useful-reference-order">A useful reference order</a>
+
+<a href="#networking-and-protocols">Networking and protocols</a>
+
+<a href="#linux-and-shell-work">Linux and shell work</a>
+
+<a href="#assessment-method-risk-and-reporting">Assessment method, risk, and reporting</a>
+
+<a href="#web-application-security">Web application security</a>
+
+<a href="#api-security">API security</a>
+
+<a href="#active-directory-and-windows-identity">Active Directory and Windows identity</a>
+
+<a href="#tool-manuals">Tool manuals</a>
+
+<a href="#purpose-built-practice-targets">Purpose-built practice targets</a>
+
+<a href="#when-sources-disagree">When sources disagree</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="..">cj@portfolio</a> <span>~/resources</span></div><h1 id="official-learning-resources">Official Learning Resources</h1>
+<p>Use this page when a lesson introduces a term, protocol, control, or tool and
+you need the source that defines it. The list is intentionally short: every
+entry is maintained by a standards body, government publisher, project owner,
+or product vendor.</p>
+<div class="admonition warning">
+<p class="admonition-title">Documentation is not permission</p>
+<p>A command shown in an official manual can still be disruptive. Keep the
+written scope, rate limits, target list, and stop conditions from the
+<a href="../study-guide/">Study Guide</a> in force while following any external source.</p>
+</div>
+<p><strong>Last link review:</strong> 19 November 2026.</p>
+<h2 id="a-useful-reference-order">A useful reference order</h2>
+<p>For most study sessions, work in this order:</p>
+<ol>
+<li>Read the relevant lesson on this site for the mental model and bounded task.</li>
+<li>Check the official source for exact syntax, current behaviour, and limits.</li>
+<li>Practise only in the isolated environment described in <a href="../labs/">Labs</a>.</li>
+<li>Save the command, version, result, and interpretation in your evidence notes.</li>
+</ol>
+<p>Official documentation often describes every feature, including risky ones. Do
+not turn a reference manual into a checklist of actions to run.</p>
+<h2 id="networking-and-protocols">Networking and protocols</h2>
+<p>Use these alongside the <a href="../networking/">Networking</a> track.</p>
+<ul>
+<li><a href="https://www.rfc-editor.org/">RFC Editor</a> is the authoritative catalogue for
+  Internet RFCs; use it when you need the actual protocol definition rather
+  than a simplified port or packet summary.</li>
+<li><a href="https://www.iana.org/assignments/protocol-numbers/">IANA protocol-number registry</a>
+  maps the IPv4 Protocol and IPv6 Next Header values to their assigned
+  protocols and defining RFCs.</li>
+<li><a href="https://www.iana.org/assignments/service-names-port-numbers/">IANA service-name and port registry</a>
+  confirms registered TCP, UDP, SCTP, and DCCP service names; remember that a
+  registered port does not prove which application generated observed traffic.</li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc9293">TCP specification, RFC 9293</a>
+  is the current core TCP standard to consult when flags, states, sequence
+  numbers, retransmissions, or connection teardown need a precise explanation.</li>
+</ul>
+<p>Do not memorise an entire registry. Learn how to look up a value, follow its
+reference, and compare the specification with packet evidence.</p>
+<h2 id="linux-and-shell-work">Linux and shell work</h2>
+<p>Use these alongside the <a href="../linux/">Linux</a> track.</p>
+<ul>
+<li><a href="https://docs.kernel.org/">Linux kernel documentation</a> explains kernel
+  interfaces, administration topics, networking internals, and user-space APIs
+  when a command summary is not enough.</li>
+<li><a href="https://man7.org/linux/man-pages/">Linux man-pages project</a> provides browsable
+  renderings of Linux system-call, library, file-format, and administration
+  manuals; begin with the locally installed <code>man</code> page when possible because it
+  matches the lab machine.</li>
+<li><a href="https://www.gnu.org/software/bash/manual/bash.html">GNU Bash Reference Manual</a>
+  is the source for quoting, expansion, pipelines, redirection, exit status,
+  functions, and scripting behaviour.</li>
+</ul>
+<p>Record the distribution and command version in lab notes. A correct option for
+one release may be missing or behave differently on another.</p>
+<h2 id="assessment-method-risk-and-reporting">Assessment method, risk, and reporting</h2>
+<p>Use these with <a href="../penetration-testing/">Penetration Testing</a> and the
+reporting exercises in <a href="../labs/">Labs</a>.</p>
+<ul>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/115/final">NIST SP 800-115</a> provides a
+  structured reference for planning technical security tests, conducting them,
+  analysing findings, and developing mitigations; use its concepts, then adapt
+  them to the engagement's current rules of engagement.</li>
+<li><a href="https://www.first.org/cvss/v4.0/">FIRST CVSS v4.0</a> contains the specification,
+  user guide, calculator, and examples for communicating technical severity;
+  keep business context separate from the base score.</li>
+<li><a href="https://attack.mitre.org/matrices/enterprise/">MITRE ATT&amp;CK Enterprise</a>
+  connects observed adversary behaviours to tactics, techniques, mitigations,
+  and detection ideas; do not treat it as a penetration-test checklist.</li>
+</ul>
+<p>A named framework improves consistency, but evidence still has to demonstrate
+what was observed in the assessed environment.</p>
+<h2 id="web-application-security">Web application security</h2>
+<p>Use these alongside <a href="../web-security/">Web Security</a>.</p>
+<ul>
+<li><a href="https://wstg.owasp.org/v4.2/">OWASP Web Security Testing Guide 4.2</a> is the
+  stable, versioned test-method reference; cite its WSTG identifiers in notes
+  when a lesson maps to a defined test scenario.</li>
+<li><a href="https://asvs.owasp.org/">OWASP ASVS 5.0</a> supplies testable application
+  security requirements; use it to decide what a control should achieve and
+  the WSTG to help decide how to examine it.</li>
+<li><a href="https://owasp.org/projects/top-ten/">OWASP Top 10</a> is an awareness and
+  communication document for common web risks, not a complete testing plan.</li>
+<li><a href="https://cheatsheetseries.owasp.org/">OWASP Cheat Sheet Series</a> gives focused
+  implementation and remediation guidance for controls such as authentication,
+  session management, input handling, and file uploads.</li>
+</ul>
+<p>Prefer the versioned WSTG link in a report. Use development or “latest” pages to
+learn about upcoming changes, not as a stable citation.</p>
+<h2 id="api-security">API security</h2>
+<p>Use these alongside <a href="../api-security/">API Security</a>.</p>
+<ul>
+<li><a href="https://api-security.owasp.org/">OWASP API Security Top 10: 2023</a>
+  describes the current released API risk categories and their mitigations;
+  map them to real endpoints, identities, objects, properties, and workflows.</li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html">OWASP REST Security Cheat Sheet</a>
+  is a concise defensive reference for HTTPS, access control, JWT handling,
+  input validation, status codes, audit logging, and management endpoints.</li>
+<li><a href="https://spec.openapis.org/oas/latest.html">OpenAPI Specification</a> defines the
+  format used by many REST-style API descriptions; use it to understand an
+  approved schema and inventory, not to assume undocumented behaviour is safe.</li>
+</ul>
+<p>An API risk label is only a starting hypothesis. Your evidence should name the
+endpoint, method, role, object or action, observed response, and expected rule.</p>
+<h2 id="active-directory-and-windows-identity">Active Directory and Windows identity</h2>
+<p>Use these alongside <a href="../active-directory/">Active Directory</a>.</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview">Active Directory Domain Services overview</a>
+  explains the directory, schema, global catalogue, search, replication, and
+  policy concepts used throughout the track.</li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview">Kerberos authentication overview</a>
+  traces Windows ticket-based authentication and links to Microsoft protocol
+  specifications for implementation details.</li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/security/windows-authentication/windows-authentication-architecture">Windows authentication architecture</a>
+  places Kerberos, NTLM, Negotiate, Schannel, credentials, tokens, and local
+  security components in one architecture.</li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/">PowerShell documentation</a>
+  is the authoritative starting point for cmdlet syntax, help, scripting, and
+  module references used in Windows lab observation.</li>
+<li><a href="https://learn.microsoft.com/en-us/training/paths/active-directory-domain-services/">Microsoft Learn AD DS path</a>
+  provides vendor-maintained exercises on forests, domains, sites, controllers,
+  organisational units, users, groups, certificates, and Group Policy.</li>
+</ul>
+<p>Microsoft Entra ID, Microsoft Entra Domain Services, and traditional AD DS are
+related but different systems. Confirm which one a source and lab describe.</p>
+<h2 id="tool-manuals">Tool manuals</h2>
+<p>Use the local <a href="../tools/">Tools</a> lessons for a safe workflow and these
+sources for complete, current syntax.</p>
+<ul>
+<li><a href="https://nmap.org/book/man.html">Nmap Reference Guide</a> defines target syntax,
+  scan types, service detection, timing, scripts, output formats, and port-state
+  meanings; check the installed version before copying an option.</li>
+<li><a href="https://www.wireshark.org/docs/wsug_html/">Wireshark User's Guide</a> explains
+  capture setup, packet panes, capture filters, display filters, streams, and
+  statistics; learn the difference between hiding packets and excluding them
+  from a capture.</li>
+<li><a href="https://portswigger.net/burp/documentation/desktop">Burp Suite desktop documentation</a>
+  covers proxy scope, HTTP history, Repeater, configuration, and testing
+  workflows for Community and Professional editions.</li>
+<li><a href="https://github.com/OJ/gobuster">Gobuster project repository</a> is the project
+  owner's source for installation, modes, flags, examples, releases, and known
+  issues; use content discovery only against an explicitly approved lab host.</li>
+</ul>
+<p>Avoid third-party command lists when the tool's own manual answers the question.
+Short copied commands often hide defaults, traffic volume, and version changes.</p>
+<h2 id="purpose-built-practice-targets">Purpose-built practice targets</h2>
+<p>These projects are deliberately vulnerable. They still belong on an isolated
+lab network and should never be exposed to the public Internet.</p>
+<ul>
+<li><a href="https://owasp.org/projects/juice-shop/">OWASP Juice Shop</a> is a modern
+  intentionally insecure application with guided challenges spanning common
+  web and API weaknesses.</li>
+<li><a href="https://owasp.org/projects/webgoat/">OWASP WebGoat</a> teaches common web
+  weaknesses and their defensive lessons in a self-contained Java application.</li>
+</ul>
+<p>Before launching either target, read its current installation instructions,
+bind it only to the intended lab interface, take a snapshot, and verify the
+stop/reset procedure.</p>
+<h2 id="when-sources-disagree">When sources disagree</h2>
+<ol>
+<li>Check whether the documents describe the same product, protocol, version,
+   and deployment model.</li>
+<li>Prefer the current standard or the documentation matching the installed
+   version over an undated tutorial.</li>
+<li>Reproduce the behaviour safely and save the smallest useful evidence set.</li>
+<li>Record the discrepancy and uncertainty instead of forcing a conclusion.</li>
+<li>Recheck the source during remediation and retesting; controls and defaults
+   change over time.</li>
+</ol>
+<p>Return to the <a href="../learning-path/">Learning Path</a> to place a reference back into a
+week, exercise, and deliverable.</p>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../study-guide/">Study guide</a><a href="./">Resources</a><a href="../visitor-counter/">Visits</a><a href="../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="..">Chirag Menariya <small>.</small></a><a href="../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../study-guide/">Study Guide <small>study-guide/</small></a><a href="../glossary/">Glossary <small>glossary/</small></a><a href="./">Official Resources <small>resources/</small></a><a href="../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../portfolio/">Portfolio <small>portfolio/</small></a><a href="../assessments/">Assessments <small>assessments/</small></a><a href="../about/">About <small>about/</small></a><a href="../learning-path/">Path <small>learning-path/</small></a><a href="../networking/">Networking <small>networking/</small></a><a href="../networking/fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../networking/addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../networking/protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../networking/packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../linux/">Linux <small>linux/</small></a><a href="../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../web-security/">Web Security <small>web-security/</small></a><a href="../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../api-security/">API Security <small>api-security/</small></a><a href="../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../active-directory/">Active Directory <small>active-directory/</small></a><a href="../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../tools/">Tools <small>tools/</small></a><a href="../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../labs/">Labs <small>labs/</small></a><a href="../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

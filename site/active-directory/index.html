@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>Active Directory · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/active-directory/">
+<link rel="stylesheet" href="../stylesheets/security.css">
+<script defer src="../javascripts/security.js"></script>
+<script defer src="../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href=".."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href=".." >Home</a>
+
+<a href="../portfolio/" >Projects</a>
+
+<a href="../assessments/" >Case study</a>
+
+<a href="../about/" >Experience</a>
+
+<a href="../labs/dashboard/" >Labs</a>
+
+<a href="../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../knowledge/">All topics</a>
+<a href="../learning-path/">Learning path</a>
+<a href="../labs/dashboard/">Lab dashboard</a>
+<a href="../glossary/">Glossary</a>
+
+<details><summary>Active Directory</summary>
+<a href="./">Overview</a><a href="ad-foundations/">AD Foundations</a><a href="ad-assessment/">AD Assessment Workflow</a><a href="identity-attack-paths/">Identity Attack Paths</a>
+</details>
+
+
+<small>On this page</small>
+
+<a href="#topics">Topics</a>
+
+<a href="#five-week-study-plan">Five-week study plan</a>
+
+<a href="#course-modules">Course modules</a>
+
+<a href="#the-identity-control-model">The identity-control model</a>
+
+<a href="#high-value-questions">High-value questions</a>
+
+<a href="#practice-standard">Practice standard</a>
+
+<a href="#readiness-checkpoint">Readiness checkpoint</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="..">cj@portfolio</a> <span>~/active-directory</span></div><h1 id="active-directory">Active Directory</h1>
+<p>Active Directory provides identity, policy, and resource management for Windows domains. These notes introduce the components and protocols used to administer and assess a domain safely.</p>
+<h2 id="topics">Topics</h2>
+<ul>
+<li>Domains and domain controllers</li>
+<li>Users, groups, and delegated access</li>
+<li>Kerberos authentication</li>
+<li>NTLM authentication</li>
+<li>LDAP directory queries</li>
+<li>Group Policy</li>
+<li>Authorised Active Directory enumeration</li>
+</ul>
+<h2 id="five-week-study-plan">Five-week study plan</h2>
+<p>Use a private, host-only Windows lab. Plan for <strong>6-8 hours per week</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Focus</th>
+<th>Deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Forests, domains, DNS, objects, SIDs, groups</td>
+<td>Labelled directory and trust diagram</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Kerberos, NTLM, LDAP, SMB, and Group Policy</td>
+<td>Authentication-flow notes and packet/log observations</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Permissions, delegation, service accounts, and administration tiers</td>
+<td>Privilege and control-path matrix</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Read-only assessment and attack-path reasoning</td>
+<td>Authorised lab inventory with prioritised hypotheses</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Safe validation, hardening, detection, and reporting</td>
+<td>Three findings with remediation and retest plans</td>
+</tr>
+</tbody>
+</table>
+<h2 id="course-modules">Course modules</h2>
+<ol>
+<li><a href="ad-foundations/">Active Directory foundations</a> - understand the directory, protocols, objects, policy, and authentication.</li>
+<li><a href="ad-assessment/">AD assessment workflow</a> - collect a scoped inventory and compare effective privilege with intended design.</li>
+<li><a href="identity-attack-paths/">Identity attack paths</a> - reason about chains of permissions and misconfiguration without indiscriminate exploitation.</li>
+<li><a href="../labs/guided-labs/#active-directory-labs">Guided AD labs</a> - practise in an isolated domain you own.</li>
+</ol>
+<h2 id="the-identity-control-model">The identity-control model</h2>
+<p>For any domain action, identify:</p>
+<div class="highlight"><pre><span></span><code>principal -&gt; credential/authentication -&gt; token/groups -&gt; permission
+          -&gt; target object/computer/service -&gt; audit event
+</code></pre></div>
+<p>An account can gain influence through direct group membership, nested groups, delegated directory permissions, local administrator rights, Group Policy control, service configuration, certificate templates, or a trust. Effective privilege is the combined path, not just the user's visible role.</p>
+<h2 id="high-value-questions">High-value questions</h2>
+<ul>
+<li>Which accounts, groups, computers, and service identities are privileged?</li>
+<li>Are administrative identities separated from everyday browsing and email?</li>
+<li>Which nested memberships or delegated ACLs create unexpected control?</li>
+<li>Where are legacy authentication and weak protocol settings still required?</li>
+<li>Who can edit GPOs, scripts, services, tasks, shares, or certificate templates used by privileged systems?</li>
+<li>Are service accounts narrowly scoped, managed, rotated, and denied interactive use?</li>
+<li>Are inactive accounts, stale computers, trusts, and old policy objects removed?</li>
+<li>Can defenders see changes to privileged groups, delegation, directory ACLs, and authentication anomalies?</li>
+</ul>
+<h2 id="practice-standard">Practice standard</h2>
+<p>Build a lab domain that is disconnected from untrusted networks or isolated with host-only networking. Use synthetic accounts and reversible changes. Start with documented configuration and read-only queries. Do not run password spraying, credential dumping, persistence, or destructive domain operations unless a purpose-built course environment explicitly authorises and contains them.</p>
+<h2 id="readiness-checkpoint">Readiness checkpoint</h2>
+<p>You should be able to explain:</p>
+<ul>
+<li>the difference between a forest, domain, organisational unit, and site;</li>
+<li>why DNS is essential to domain operation;</li>
+<li>how a SID, group membership, and access control entry contribute to access;</li>
+<li>the high-level Kerberos ticket flow and when NTLM may appear;</li>
+<li>how a low-privileged object can control a higher-value object through a chain;</li>
+<li>how to validate and report a path using minimum-impact evidence.</li>
+</ul>
+
+<div class="pager">
+<a href="../api-security/identity-authorization/">← Identity &amp; Authorization</a>
+<a href="ad-foundations/">AD Foundations →</a>
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../study-guide/">Study guide</a><a href="../resources/">Resources</a><a href="../visitor-counter/">Visits</a><a href="../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="..">Chirag Menariya <small>.</small></a><a href="../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../study-guide/">Study Guide <small>study-guide/</small></a><a href="../glossary/">Glossary <small>glossary/</small></a><a href="../resources/">Official Resources <small>resources/</small></a><a href="../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../portfolio/">Portfolio <small>portfolio/</small></a><a href="../assessments/">Assessments <small>assessments/</small></a><a href="../about/">About <small>about/</small></a><a href="../learning-path/">Path <small>learning-path/</small></a><a href="../networking/">Networking <small>networking/</small></a><a href="../networking/fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../networking/addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../networking/protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../networking/packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../linux/">Linux <small>linux/</small></a><a href="../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../web-security/">Web Security <small>web-security/</small></a><a href="../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../api-security/">API Security <small>api-security/</small></a><a href="../api-security/api-foundations/">API Foundations <small>api-security/api-foundations/</small></a><a href="../api-security/api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../api-security/identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="./">Active Directory <small>active-directory/</small></a><a href="ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../tools/">Tools <small>tools/</small></a><a href="../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../labs/">Labs <small>labs/</small></a><a href="../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

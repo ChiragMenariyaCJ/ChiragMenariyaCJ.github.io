@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.">
+<title>API Foundations · Cyber With CJ</title>
+<link rel="canonical" href="https://cyberwithcj.com/api-security/api-foundations/">
+<link rel="stylesheet" href="../../stylesheets/security.css">
+<script defer src="../../javascripts/security.js"></script>
+<script defer src="../../javascripts/visitor-counter.js"></script>
+
+</head>
+<body>
+
+
+
+
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="../.."><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">
+<a href="../.." >Home</a>
+
+<a href="../../portfolio/" >Projects</a>
+
+<a href="../../assessments/" >Case study</a>
+
+<a href="../../about/" >Experience</a>
+
+<a href="../../labs/dashboard/" >Labs</a>
+
+<a href="../../knowledge/" aria-current="page">Learn</a>
+</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="../../Chirag-Menariya-CV.pdf" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+
+<div class="layout">
+<aside>
+
+<small>Learning</small>
+<a href="../../knowledge/">All topics</a>
+<a href="../../learning-path/">Learning path</a>
+<a href="../../labs/dashboard/">Lab dashboard</a>
+<a href="../../glossary/">Glossary</a>
+
+<details><summary>API Security</summary>
+<a href="../">Overview</a><a href="./">API Foundations</a><a href="../api-testing-workflow/">API Testing Workflow</a><a href="../identity-authorization/">Identity &amp; Authorization</a>
+</details>
+
+
+<small>On this page</small>
+
+<a href="#learning-objectives">Learning objectives</a>
+
+<a href="#1-common-api-styles">1. Common API styles</a>
+
+<a href="#2-resources-identifiers-and-relationships">2. Resources, identifiers, and relationships</a>
+
+<a href="#3-http-semantics">3. HTTP semantics</a>
+
+<a href="#4-status-codes-and-error-bodies">4. Status codes and error bodies</a>
+
+<a href="#5-json-and-schema-thinking">5. JSON and schema thinking</a>
+
+<a href="#6-api-documentation-and-inventory">6. API documentation and inventory</a>
+
+<a href="#7-pagination-filtering-and-sorting">7. Pagination, filtering, and sorting</a>
+
+<a href="#8-versioning-and-deprecation">8. Versioning and deprecation</a>
+
+<a href="#practical-exercise-map-a-local-api">Practical exercise: map a local API</a>
+
+<a href="#knowledge-check">Knowledge check</a>
+
+<a class="accent" href="https://www.linkedin.com/in/chirag-menariya/">Contact on LinkedIn →</a></aside>
+<article><div class="route"><a href="../..">cj@portfolio</a> <span>~/api-security/api-foundations</span></div><h1 id="api-foundations">API Foundations</h1>
+<p>An API is a contract through which a client asks a service to read or change state. Security testing starts by understanding that contract, the identities involved, and the objects protected by it.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul>
+<li>recognise common API styles and representations;</li>
+<li>read resource-oriented routes and HTTP semantics;</li>
+<li>use schemas and documentation to build an inventory;</li>
+<li>distinguish transport, authentication, authorisation, and validation;</li>
+<li>capture a safe request/response baseline.</li>
+</ul>
+<h2 id="1-common-api-styles">1. Common API styles</h2>
+<h3 id="rest-like-http-apis">REST-like HTTP APIs</h3>
+<p>Resources are addressed with paths and manipulated using HTTP methods. Not every API is strictly RESTful; document observed behaviour rather than judging it by naming alone.</p>
+<div class="highlight"><pre><span></span><code><span class="err">GET /v1/projects/42</span>
+<span class="err">PATCH /v1/projects/42</span>
+</code></pre></div>
+<h3 id="graphql">GraphQL</h3>
+<p>Clients submit typed queries or mutations, often to one HTTP endpoint. The schema is a powerful map, but field and resolver authorisation still need explicit enforcement.</p>
+<h3 id="rpc-and-action-apis">RPC and action APIs</h3>
+<p>Routes express operations such as <code>/approveInvoice</code> or <code>/users/7/suspend</code>. Function-level permission and workflow state are especially important.</p>
+<h3 id="webhooks-and-event-apis">Webhooks and event APIs</h3>
+<p>The service sends events to another system. Security depends on destination control, event signing, replay handling, secret rotation, delivery logs, and safe processing by the receiver.</p>
+<h2 id="2-resources-identifiers-and-relationships">2. Resources, identifiers, and relationships</h2>
+<p>Model the objects before testing routes:</p>
+<div class="highlight"><pre><span></span><code>User owns Project
+Project contains Task
+Organisation grants User a Role
+Invoice belongs to Organisation
+</code></pre></div>
+<p>For each object record:</p>
+<ul>
+<li>identifier type and where it appears;</li>
+<li>owner, tenant, or parent relationship;</li>
+<li>lifecycle state;</li>
+<li>sensitive and server-managed properties;</li>
+<li>actions allowed for each role;</li>
+<li>data returned in list versus detail views.</li>
+</ul>
+<p>UUIDs and random IDs can reduce accidental discovery, but they do not replace an ownership or policy check.</p>
+<h2 id="3-http-semantics">3. HTTP semantics</h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Typical intent</th>
+<th>Security questions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td>Read</td>
+<td>Is data filtered by caller, tenant, fields, and state?</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td>Create/action</td>
+<td>Who can create it, which fields are client-controlled, and is replay safe?</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td>Replace</td>
+<td>Can omitted or protected fields be reset? Is ownership checked?</td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td>Partial update</td>
+<td>Which properties may this caller change? How are null and absent values treated?</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td>Delete</td>
+<td>Is deletion authorised, reversible, audited, and scoped to one object?</td>
+</tr>
+</tbody>
+</table>
+<p>Safe and idempotent are protocol properties, not guarantees about a specific implementation. Test observed behaviour with reversible synthetic records.</p>
+<h2 id="4-status-codes-and-error-bodies">4. Status codes and error bodies</h2>
+<p>Common patterns:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Code</th>
+<th>Typical meaning</th>
+<th>Testing note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">200/201/204</td>
+<td>Successful read/create/no-content action</td>
+<td>Confirm resulting state, not only the code</td>
+</tr>
+<tr>
+<td style="text-align: right;">400/422</td>
+<td>Invalid request or semantic validation failure</td>
+<td>Check consistent field handling without leaking internals</td>
+</tr>
+<tr>
+<td style="text-align: right;">401</td>
+<td>Missing or invalid authentication</td>
+<td>Avoid revealing token-validation detail unnecessarily</td>
+</tr>
+<tr>
+<td style="text-align: right;">403</td>
+<td>Authenticated but not permitted</td>
+<td>Some services use 404 to conceal object existence</td>
+</tr>
+<tr>
+<td style="text-align: right;">404</td>
+<td>Route or object not found</td>
+<td>Compare carefully; existence signals may still appear elsewhere</td>
+</tr>
+<tr>
+<td style="text-align: right;">409</td>
+<td>State conflict</td>
+<td>Useful for duplicate or invalid transitions</td>
+</tr>
+<tr>
+<td style="text-align: right;">429</td>
+<td>Request limit reached</td>
+<td>Inspect retry guidance and whether limits bind to the right subject</td>
+</tr>
+</tbody>
+</table>
+<p>The body may contain a machine-readable error code, message, field list, and correlation ID. It should not expose stack traces, queries, secrets, or unrelated records.</p>
+<h2 id="5-json-and-schema-thinking">5. JSON and schema thinking</h2>
+<p>Example response:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"project-alpha"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Training project"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"owner_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"learner-a"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"draft"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Ask of every property:</p>
+<ul>
+<li>Is it required, optional, nullable, or read-only?</li>
+<li>Which type, range, pattern, and size are accepted?</li>
+<li>May the client set it during create or update?</li>
+<li>Is it sensitive in a response?</li>
+<li>Does it imply ownership, tenant, role, price, or workflow state?</li>
+</ul>
+<p>Reject unknown properties where practical or handle them explicitly. Silent binding of extra fields can create mass-assignment vulnerabilities.</p>
+<h2 id="6-api-documentation-and-inventory">6. API documentation and inventory</h2>
+<p>OpenAPI, GraphQL schemas, client collections, gateway configuration, code routes, and traffic logs each reveal part of the deployed surface. Compare them.</p>
+<p>An endpoint inventory should include:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Service/version</td>
+<td><code>training-api/v1</code></td>
+</tr>
+<tr>
+<td>Method/path</td>
+<td><code>PATCH /projects/{id}</code></td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>Bearer access token</td>
+</tr>
+<tr>
+<td>Allowed roles/scopes</td>
+<td>Owner or project admin</td>
+</tr>
+<tr>
+<td>Object/tenant check</td>
+<td>Project organisation equals caller organisation</td>
+</tr>
+<tr>
+<td>Request schema</td>
+<td>Name editable; owner/status read-only</td>
+</tr>
+<tr>
+<td>Response schema</td>
+<td>Project public fields only</td>
+</tr>
+<tr>
+<td>Rate/resource limit</td>
+<td>30 updates/minute; 32 KiB body</td>
+</tr>
+<tr>
+<td>Owner</td>
+<td>Projects team</td>
+</tr>
+<tr>
+<td>Lifecycle</td>
+<td>Active; v0 retired</td>
+</tr>
+</tbody>
+</table>
+<p>Unknown, deprecated, shadow, and older-version endpoints deserve review because they may bypass current controls.</p>
+<h2 id="7-pagination-filtering-and-sorting">7. Pagination, filtering, and sorting</h2>
+<p>List endpoints need bounded page size, stable ordering, caller-specific filtering, and careful field selection. Test:</p>
+<ul>
+<li>default and maximum page size;</li>
+<li>negative, zero, duplicate, or very large values;</li>
+<li>cursor reuse across identities;</li>
+<li>filters that cross tenant/owner boundaries;</li>
+<li>expensive sorts or searches;</li>
+<li>total counts that reveal hidden object existence.</li>
+</ul>
+<p>Use a tiny synthetic dataset. Resource-exhaustion testing requires explicit permission; functional boundary checks usually do not need load.</p>
+<h2 id="8-versioning-and-deprecation">8. Versioning and deprecation</h2>
+<p>Version may appear in the path, host, header, or media type. Inventory every reachable version and ask:</p>
+<ul>
+<li>Is it owned and monitored?</li>
+<li>Does it enforce the same identity and policy?</li>
+<li>Are clients notified of retirement?</li>
+<li>Is deprecated code removed from gateways and deployments?</li>
+<li>Are data shapes and default fields different?</li>
+</ul>
+<h2 id="practical-exercise-map-a-local-api">Practical exercise: map a local API</h2>
+<p>Use a local API or purpose-built training target.</p>
+<ol>
+<li>Identify its documentation, schema, or client calls.</li>
+<li>Inventory at least ten method/path pairs.</li>
+<li>Draw four object relationships and mark ownership.</li>
+<li>Mark sensitive, writable, and server-managed properties.</li>
+<li>Capture one successful read and one expected denial with secrets redacted.</li>
+<li>Compare one list response with one detail response.</li>
+<li>Note one documentation/deployment difference or explicitly record that none was found.</li>
+</ol>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol>
+<li>Why is a UUID not an authorisation control?</li>
+<li>What is the difference between an unknown and a read-only property?</li>
+<li>Why compare documentation, gateway, code, and traffic inventories?</li>
+<li>How can a list endpoint reveal hidden objects without returning them?</li>
+<li>What makes a webhook different from a normal inbound request?</li>
+</ol>
+<p>Next: <a href="../api-testing-workflow/">API testing workflow</a>.</p>
+
+<div class="pager">
+<a href="../">← Overview</a>
+<a href="../api-testing-workflow/">API Testing Workflow →</a>
+</div>
+
+</article>
+</div>
+
+</main>
+<footer class="wrap"><a href="https://www.linkedin.com/in/chirag-menariya/">Contact Chirag →</a><a href="https://github.com/ChiragMenariyaCJ">GitHub →</a><a href="../../study-guide/">Study guide</a><a href="../../resources/">Resources</a><a href="../../visitor-counter/">Visits</a><a href="../../work-in-progress/">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="../../Chirag-Menariya-CV.pdf" download>Download CV · 2 pages · PDF</a>
+<a href="https://www.linkedin.com/in/chirag-menariya/">Contact · LinkedIn</a>
+<a href="../..">Chirag Menariya <small>.</small></a><a href="../../knowledge/">Knowledge Base <small>knowledge/</small></a><a href="../../study-guide/">Study Guide <small>study-guide/</small></a><a href="../../glossary/">Glossary <small>glossary/</small></a><a href="../../resources/">Official Resources <small>resources/</small></a><a href="../../visitor-counter/">Visitor Counter <small>visitor-counter/</small></a><a href="../../work-in-progress/">Report an Issue <small>work-in-progress/</small></a><a href="../../portfolio/">Portfolio <small>portfolio/</small></a><a href="../../assessments/">Assessments <small>assessments/</small></a><a href="../../about/">About <small>about/</small></a><a href="../../learning-path/">Path <small>learning-path/</small></a><a href="../../networking/">Networking <small>networking/</small></a><a href="../../networking/fundamentals/">Models &amp; Routing <small>networking/fundamentals/</small></a><a href="../../networking/addressing-subnetting/">Addressing &amp; Subnetting <small>networking/addressing-subnetting/</small></a><a href="../../networking/protocols-services/">Protocols &amp; Services <small>networking/protocols-services/</small></a><a href="../../networking/packet-analysis/">Packet Analysis <small>networking/packet-analysis/</small></a><a href="../../linux/">Linux <small>linux/</small></a><a href="../../linux/fundamentals/">Shell &amp; Filesystem <small>linux/fundamentals/</small></a><a href="../../linux/identity-permissions/">Identity &amp; Permissions <small>linux/identity-permissions/</small></a><a href="../../linux/processes-services/">Processes &amp; Services <small>linux/processes-services/</small></a><a href="../../linux/bash-automation/">Bash Automation <small>linux/bash-automation/</small></a><a href="../../penetration-testing/">Penetration Testing <small>penetration-testing/</small></a><a href="../../penetration-testing/methodology/">Methodology &amp; Rules of Engagement <small>penetration-testing/methodology/</small></a><a href="../../penetration-testing/reconnaissance-enumeration/">Reconnaissance &amp; Enumeration <small>penetration-testing/reconnaissance-enumeration/</small></a><a href="../../penetration-testing/validation-reporting/">Validation &amp; Reporting <small>penetration-testing/validation-reporting/</small></a><a href="../../web-security/">Web Security <small>web-security/</small></a><a href="../../web-security/http-foundations/">HTTP &amp; Browser Foundations <small>web-security/http-foundations/</small></a><a href="../../web-security/testing-workflow/">Web Testing Workflow <small>web-security/testing-workflow/</small></a><a href="../../web-security/vulnerability-classes/">Vulnerability Classes <small>web-security/vulnerability-classes/</small></a><a href="../">API Security <small>api-security/</small></a><a href="./">API Foundations <small>api-security/api-foundations/</small></a><a href="../api-testing-workflow/">API Testing Workflow <small>api-security/api-testing-workflow/</small></a><a href="../identity-authorization/">Identity &amp; Authorization <small>api-security/identity-authorization/</small></a><a href="../../active-directory/">Active Directory <small>active-directory/</small></a><a href="../../active-directory/ad-foundations/">AD Foundations <small>active-directory/ad-foundations/</small></a><a href="../../active-directory/ad-assessment/">AD Assessment Workflow <small>active-directory/ad-assessment/</small></a><a href="../../active-directory/identity-attack-paths/">Identity Attack Paths <small>active-directory/identity-attack-paths/</small></a><a href="../../tools/">Tools <small>tools/</small></a><a href="../../tools/nmap/">Nmap <small>tools/nmap/</small></a><a href="../../tools/wireshark/">Wireshark <small>tools/wireshark/</small></a><a href="../../tools/burp-suite/">Burp Suite <small>tools/burp-suite/</small></a><a href="../../tools/netcat/">Netcat <small>tools/netcat/</small></a><a href="../../tools/gobuster/">Gobuster <small>tools/gobuster/</small></a><a href="../../cheatsheets/">Cheatsheets <small>cheatsheets/</small></a><a href="../../cheatsheets/linux/">Linux <small>cheatsheets/linux/</small></a><a href="../../cheatsheets/networking/">Networking <small>cheatsheets/networking/</small></a><a href="../../cheatsheets/http/">HTTP <small>cheatsheets/http/</small></a><a href="../../cheatsheets/windows-powershell/">Windows &amp; PowerShell <small>cheatsheets/windows-powershell/</small></a><a href="../../labs/">Labs <small>labs/</small></a><a href="../../labs/lab-build-guide/">Build a Safe Lab <small>labs/lab-build-guide/</small></a><a href="../../labs/dashboard/">Lab Dashboard <small>labs/dashboard/</small></a><a href="../../labs/guided-labs/">Guided Labs <small>labs/guided-labs/</small></a><a href="../../labs/report-template/">Assessment Report Template <small>labs/report-template/</small></a>
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>
