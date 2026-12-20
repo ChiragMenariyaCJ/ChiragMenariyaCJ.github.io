@@ -57,6 +57,23 @@
     review.append(result);
   }
 
+  document.querySelectorAll('article pre code').forEach(code => {
+    const button = document.createElement('button');
+    button.className = 'copy-code';
+    button.textContent = 'Copy code';
+    button.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        button.textContent = 'Copied';
+      } catch {
+        window.getSelection().selectAllChildren(code);
+        button.textContent = 'Selected · copy manually';
+      }
+      setTimeout(() => { button.textContent = 'Copy code'; }, 2000);
+    };
+    code.parentElement.before(button);
+  });
+
   const canvas = document.querySelector('canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
@@ -74,7 +91,7 @@
       return [x + (u*dy+v*dx*dz)/r, y + (-u*dx+v*dy*dz)/r, z-v*r];
     });
   });
-  function draw(angle) {
+  function draw(angle, spin = 0) {
     ctx.clearRect(0,0,960,900);
     ctx.save();
     ctx.translate(480,445);
@@ -92,10 +109,10 @@
     }
     const ca = cos(angle), sa = sin(angle);
     const points = rings.map(ring => ring.map(([x,y,z]) =>
-      [x*119, (y*ca-z*sa+.36)*119, y*sa+z*ca]));
+      [x*108, (y*ca-z*sa+.18)*108, y*sa+z*ca]));
     // Painter's order keeps the inner crossings legible.
     const strips = points.map((ring,i) => ({ring,next:points[(i+1)%points.length],z:ring[0][2]}));
-    ctx.rotate(-.34);
+    ctx.rotate(-.34 + spin);
     for (const {ring,next,z} of strips.sort((a,b)=>a.z-b.z)) {
       ctx.beginPath();
       for (const [x,y] of ring) ctx.lineTo(x,y);
@@ -114,14 +131,40 @@
     }
     ctx.restore();
   }
-  draw(.34);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let frame;
-  canvas.onpointermove = event => {
-    if (motion.matches || event.pointerType !== 'mouse') return;
-    const tilt = event.offsetX / canvas.clientWidth - .5;
+  const control = document.querySelector('#motion');
+  let paused = motion.matches;
+  let visible = true;
+  let elapsed = 0, last = 0, frame = 0, tilt = 0, target = 0;
+  function animate(now) {
+    frame = requestAnimationFrame(animate);
+    if (now - last < 1000 / 30) return;
+    elapsed += Math.min(70, now - last) / 1000;
+    last = now;
+    tilt += (target - tilt) * .09;
+    draw(.34 + .22 * sin(elapsed * .7) + tilt, elapsed * .18);
+  }
+  function sync() {
     cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => draw(.34 + tilt*.6));
+    control.textContent = paused ? '▷ Play' : 'Ⅱ Pause';
+    control.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+    if (visible && !paused && !document.hidden) {
+      last = performance.now();
+      frame = requestAnimationFrame(animate);
+    }
+  }
+  draw(.34);
+  control.hidden = false;
+  control.onclick = () => { paused = !paused; sync(); };
+  motion.addEventListener('change', () => { paused = motion.matches; sync(); });
+  document.addEventListener('visibilitychange', sync);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }).observe(canvas);
+  canvas.onpointermove = e => {
+    if (e.pointerType === 'mouse') target = (e.offsetX / canvas.clientWidth - .5) * .55;
   };
-  canvas.onpointerleave = () => { cancelAnimationFrame(frame); draw(.34); };
+  canvas.onpointerleave = () => { target = 0; };
+  sync();
 })();

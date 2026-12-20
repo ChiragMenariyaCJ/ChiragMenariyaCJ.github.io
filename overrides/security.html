@@ -1,14 +1,22 @@
 <!doctype html>
 <html lang="en">
 <head>
+{% if page.url == "404.html" %}<base href="/">{% endif %}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{{ page.meta.description | default(config.site_description) | e }}">
-<title>{{ page.meta.title | e }} · Cyber With CJ</title>
+<title>{{ page.meta.title | default(page.parent.title if page.title == 'Overview' and page.parent else page.title) | e }} · Cyber With CJ</title>
 <link rel="canonical" href="{{ page.canonical_url }}">
 <link rel="stylesheet" href="{{ 'stylesheets/security.css' | url }}">
 <script defer src="{{ 'javascripts/security.js' | url }}"></script>
 <script defer src="{{ 'javascripts/visitor-counter.js' | url }}"></script>
+{% if page.file.src_uri == 'labs/dashboard.md' %}
+<script defer src="{{ 'javascripts/lab-dashboard.js' | url }}"></script>
+{% elif page.file.src_uri == 'learning-path.md' %}
+{% include "partials/site.generated.html" ignore missing %}
+{% elif page.file.src_uri == 'work-in-progress.md' %}
+<script defer src="{{ 'javascripts/bug-report.js' | url }}"></script>
+{% endif %}
 </head>
 <body>
 {% set cv = 'Chirag-Menariya-CV.pdf' | url %}
@@ -19,7 +27,7 @@
 <header><div class="wrap bar">
 <a class="brand" href="{{ '.'|url }}"><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
 <nav aria-label="Primary">{% for label, path in links %}
-<a href="{{ path|url }}" {% if page.url == path or (page.file.src_uri == 'index.md' and path == '.') %}aria-current="page"{% endif %}>{{ label }}</a>
+<a href="{{ path|url }}" {% if page.url == path or (path == 'labs/dashboard/' and page.url.startswith('labs/')) or (path == 'knowledge/' and page.url not in ['','portfolio/','about/','assessments/'] and not page.url.startswith('labs/')) or (page.file.src_uri == 'index.md' and path == '.') %}aria-current="page"{% endif %}>{{ label }}</a>
 {% endfor %}</nav>
 <button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
 <a class="cv" href="{{ cv }}" download>CV ↓</a>
@@ -31,10 +39,11 @@
 <p class="tag"><i></i> Open to work · United Kingdom</p>
 {{ page.content }}
 <div class="actions"><a class="primary" href="{{ 'portfolio/'|url }}">View projects →</a><a class="outline" href="{{ cv }}" download>Download CV ↓</a></div>
-<div class="social"><a href="{{ github }}">GitHub ↗</a><a href="{{ linkedin }}">LinkedIn ↗</a></div>
+<div class="social"><a href="{{ github }}">GitHub →</a><a href="{{ linkedin }}">LinkedIn →</a></div>
 </div>
-<div class="visual" aria-hidden="true">
-<canvas width="960" height="900"></canvas>
+<div class="visual">
+<canvas aria-hidden="true" width="960" height="900"></canvas>
+<button hidden id="motion" aria-label="Pause animation">Ⅱ Pause</button>
 <span>FIG. 01 &nbsp; / &nbsp; TORUS KNOT</span><span>3D &nbsp;·&nbsp; 2,3</span>
 </div>
 </section>
@@ -45,22 +54,42 @@
 </section>
 <section class="work">
 <div class="line"><h2>Selected work</h2><a href="{{ 'portfolio/'|url }}">All projects →</a></div>
-<a class="row" href="{{ 'assessments/'|url }}"><b>01</b><div><small>MSc project · FastAPI / Ollama</small><h3>AI-Powered Penetration Testing Assist System</h3><p>How I separate scanner observations from AI suggestions and keep validation under human control.</p></div><em>Case study ↗</em></a>
-<a class="row" href="{{ github }}/Secure-User-Authentication-System"><b>02</b><div><small>Application security · Flask / MySQL</small><h3>Secure User Authentication System</h3><p>Password hashing, parameterised queries and a separate authentication audit log.</p></div><em>GitHub ↗</em></a>
+<a class="row" href="{{ 'assessments/'|url }}"><b>01</b><div><small>MSc project · FastAPI / Ollama</small><h3>AI-Powered Penetration Testing Assist System</h3><p>How I separate scanner observations from AI suggestions and keep validation under human control.</p></div><em>Case study →</em></a>
+<a class="row" href="{{ github }}/Secure-User-Authentication-System"><b>02</b><div><small>Application security · Flask / MySQL</small><h3>Secure User Authentication System</h3><p>Password hashing, parameterised queries and a separate authentication audit log.</p></div><em>GitHub →</em></a>
 <a class="row" href="{{ 'labs/dashboard/'|url }}"><b>03</b><div><small>Learning platform · Python / JavaScript</small><h3>Security lab dashboard</h3><p>Explore the guided exercises, check your judgement and export a progress checklist.</p></div><em>Open labs →</em></a>
 </section>
 {% else %}
 <div class="layout">
-<aside><small>On this page</small>
+<aside>
+{% if page.url not in ['portfolio/', 'about/', 'assessments/'] %}
+<small>Learning</small>
+<a href="{{ 'knowledge/'|url }}">All topics</a>
+<a href="{{ 'learning-path/'|url }}">Learning path</a>
+<a href="{{ 'labs/dashboard/'|url }}">Lab dashboard</a>
+<a href="{{ 'glossary/'|url }}">Glossary</a>
+{% if page.parent and page.parent.title != 'Home' %}
+<details><summary>{{ page.parent.title | e }}</summary>
+{% for sibling in page.parent.children %}<a href="{{ sibling.url|url }}">{{ sibling.title|e }}</a>{% endfor %}
+</details>
+{% endif %}
+{% endif %}
+{% if page.toc and (page.toc|first).children %}<small>On this page</small>{% endif %}
 {% for top in page.toc %}{% for item in top.children %}
 <a href="{{ item.url }}">{{ item.title | striptags | e }}</a>
 {% endfor %}{% endfor %}
-<a class="accent" href="{{ linkedin }}">Contact on LinkedIn ↗</a></aside>
-<article>{{ page.content }}</article>
+<a class="accent" href="{{ linkedin }}">Contact on LinkedIn →</a></aside>
+<article>{{ page.content }}
+{% if page.parent and page.parent.title != 'Home' %}
+<div class="pager">
+{% if page.previous_page %}<a href="{{ page.previous_page.url | url }}">← {{ page.previous_page.title|e }}</a>{% endif %}
+{% if page.next_page %}<a href="{{ page.next_page.url | url }}">{{ page.next_page.title|e }} →</a>{% endif %}
+</div>
+{% endif %}
+</article>
 </div>
 {% endif %}
 </main>
-<footer class="wrap"><a href="{{ linkedin }}">Contact Chirag ↗</a><a href="{{ github }}">GitHub ↗</a><a href="{{ 'study-guide/'|url }}">Study guide</a><a href="{{ 'resources/'|url }}">Resources</a><a href="{{ 'visitor-counter/'|url }}">Visits</a><a href="{{ 'work-in-progress/'|url }}">Report an issue</a></footer>
+<footer class="wrap"><a href="{{ linkedin }}">Contact Chirag →</a><a href="{{ github }}">GitHub →</a><a href="{{ 'study-guide/'|url }}">Study guide</a><a href="{{ 'resources/'|url }}">Resources</a><a href="{{ 'visitor-counter/'|url }}">Visits</a><a href="{{ 'work-in-progress/'|url }}">Report an issue</a></footer>
 <dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
 <label for="query">Jump to a page</label>
 <input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
