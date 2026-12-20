@@ -6,11 +6,11 @@
 
 <p class="portfolio-eyebrow">CYBER WITH CJ / PORTFOLIO</p>
 
-## Security-minded backend engineering
+## Web and API penetration testing
 
-I'm Chirag Menariya: an MSc Cyber Security graduate with Distinction, cybersecurity practitioner, and backend developer who likes to understand a system from both sides of the boundary. I build reliable Node.js services, then bring an attacker's curiosity to authentication, APIs, data flows, and operational risk.
+I'm Chirag Menariya, an MSc Cyber Security graduate with Distinction. At Thinkbiz I worked on authentication and role-based access across Node.js services. My security projects focus on how those controls behave and how to document the evidence.
 
-The result is a practical overlap of secure software engineering, authorised security testing, and clear technical writing.
+[Assessment case study](../assessments/index.md) · [Download CV (PDF)](../Chirag-Menariya-CV.pdf){ download } · [Contact on LinkedIn](https://www.linkedin.com/in/chirag-menariya/)
 
 <div class="portfolio-hero__actions">
 <a class="md-button md-button--primary" href="#selected-work">View selected work</a>
@@ -50,7 +50,7 @@ The result is a practical overlap of secure software engineering, authorised sec
   <div class="portfolio-stat"><strong>2+</strong><span>years of Node.js backend development</span></div>
   <div class="portfolio-stat"><strong>100+</strong><span>backend APIs developed</span></div>
   <div class="portfolio-stat"><strong>5+</strong><span>web apps and systems tested during security internship</span></div>
-  <div class="portfolio-stat"><strong>8+</strong><span>security tools and techniques used</span></div>
+  <div class="portfolio-stat"><strong>2</strong><span>PTAS report formats, HTML and JSON</span></div>
 </div>
 
 ## Two disciplines. One working loop.
@@ -99,7 +99,7 @@ The projects below show how I move between implementation, testing, and explanat
 
 My MSc Cyber Security project, PTAS scans an authorised lab target, analyses findings, suggests safe validation steps, and creates JSON and HTML reports. AI recommendations are checked against scope and safety rules, remain `PENDING_APPROVAL`, and are never executed automatically.
 
-[View the project ↗](https://github.com/ChiragMenariyaCJ/AI-Powered-Penetration-Testing-Assist-System)
+[Read the case study](../assessments/index.md) · [View the project ↗](https://github.com/ChiragMenariyaCJ/AI-Powered-Penetration-Testing-Assist-System)
 
 </div>
 
@@ -127,7 +127,7 @@ A web authentication system with bcrypt password hashing, parameterised queries,
 
 A project for authorised website and network checks that stores results and produces structured PDF or CSV reports for follow-up and remediation.
 
-[View the repository ↗](https://github.com/ChiragMenariyaCJ/Vulnerability-Scanner-And-Reporting-Tool)
+[See my assessment reporting template](../labs/report-template.md)
 
 </div>
 
@@ -227,6 +227,6 @@ Turn the result into practical documentation, prioritised findings, and a path t
 
 Want the long-form version? The [About page](../about.md) has the full experience timeline, education, certifications, recommendations, and additional projects. For source and experiments, browse the [public repositories on GitHub](https://github.com/ChiragMenariyaCJ?tab=repositories).
 
-<p class="portfolio-cta__fineprint">All security work described here is performed with permission or in controlled educational environments. The machine-learning projects are educational and are not medical diagnostic tools.</p>
+<p class="portfolio-cta__fineprint">All security work described here is performed with permission or in controlled educational environments.</p>
 
 </div>

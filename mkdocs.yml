@@ -1,6 +1,6 @@
 site_name: Cyber With CJ
 site_url: https://cyberwithcj.com
-site_description: A structured, hands-on cybersecurity and penetration-testing curriculum with authorised labs, references, and portfolio work.
+site_description: Chirag Menariya’s penetration testing portfolio, web and API security projects, and practical cybersecurity study guides.
 site_author: Chirag Menariya
 copyright: Copyright © 2026 Cyber With CJ
 theme:
@@ -35,7 +35,10 @@ theme:
 extra_css:
   - stylesheets/extra.css
   - stylesheets/site-navigation.css
+hooks:
+  - scripts/lab_index.py
 extra_javascript:
+  - javascripts/lab-dashboard.js
   - javascripts/visitor-counter.js
   - javascripts/toc-dropdown.js
 extra:
@@ -64,7 +67,10 @@ nav:
       - Study Guide: study-guide.md
       - Glossary: glossary.md
       - Official Resources: resources.md
+      - Visitor Counter: visitor-counter.md
+      - Report an Issue: work-in-progress.md
   - Portfolio: portfolio/index.md
+  - Assessments: assessments/index.md
   - About: about.md
   - Path: learning-path.md
   - Networking:
@@ -115,9 +121,9 @@ nav:
   - Labs:
       - Overview: labs/index.md
       - Build a Safe Lab: labs/lab-build-guide.md
+      - Lab Dashboard: labs/dashboard.md
       - Guided Labs: labs/guided-labs.md
       - Assessment Report Template: labs/report-template.md
-  - Visitor Counter: visitor-counter.md
-  - Work in Progress: work-in-progress.md
+
 plugins:
   - search
