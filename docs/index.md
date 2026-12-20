@@ -1,27 +1,32 @@
-# 🔐 Cyber With CJ
+---
+title: Chirag Menariya | Penetration Testing and API Security
+---
 
-## Cybersecurity • Penetration Testing • Notes • Labs
-
-Welcome to my personal cybersecurity knowledge base. I write what I learn in plain English so I can understand it, practise it, and find it again later. Examples are for systems I own or have explicit permission to test.
-
-> **Learn → Practise → Write it down → Come back later.**
-
-New here? Start with the [structured learning path](learning-path.md): choose a
-four-week foundations sprint or follow the complete 26-week curriculum. The
-[study guide](study-guide.md) turns each lesson into notes, lab evidence, and a
-portfolio-ready deliverable.
+# Chirag Menariya
 
 <div class="portfolio-home-callout" markdown>
 
-<span class="portfolio-home-callout__label">PROFILE / SELECTED WORK</span>
+<span class="portfolio-home-callout__label">PENETRATION TESTING / WEB &amp; API SECURITY</span>
 
-### Meet the engineer behind the notes
+I spent two years building backend services and more than 100 APIs. Now I use that experience to test how applications handle identity, permissions and data.
 
-Cybersecurity practitioner, Node.js backend developer, and technical writer. See the projects, tools, and working loop behind **Cyber With CJ**.
+I hold an MSc in Cyber Security with Distinction from the University of Hertfordshire and am looking for junior penetration testing roles in the UK.
 
-[Open the portfolio →](portfolio/index.md)
+[View projects](portfolio/index.md#selected-work){ .md-button .md-button--primary }
+[Download CV (PDF)](Chirag-Menariya-CV.pdf){ .md-button download }
+[Contact on LinkedIn](https://www.linkedin.com/in/chirag-menariya/)
 
 </div>
+
+## Featured work
+
+**How much should an automated security assessment decide?** For my MSc, I built a tool that separates scan observations from AI suggestions and leaves validation to a human reviewer. [Read the PTAS case study](assessments/index.md).
+
+[Experience and education](about.md) · [GitHub projects](https://github.com/ChiragMenariyaCJ)
+
+## Cybersecurity knowledge base
+
+Choose the four-week foundations sprint or the full [26-week learning path](learning-path.md). Use the [study guide](study-guide.md) to record lab evidence and reflect on each exercise.
 
 <div class="card-grid" markdown>
 
@@ -29,55 +34,55 @@ Cybersecurity practitioner, Node.js backend developer, and technical writer. See
 
 ### 🌐 Networking
 
-Protocols, addressing, and the systems that connect everything. [Explore →](networking/index.md)
+Protocols, addressing, and the systems that connect everything. [Explore Networking →](networking/index.md)
 </div>
 <div class="topic-card" markdown>
 
 ### 🐧 Linux
 
-A practical reference for the command line, permissions, and services. [Explore →](linux/index.md)
+A practical reference for the command line, permissions, and services. [Explore Linux →](linux/index.md)
 </div>
 <div class="topic-card" markdown>
 
 ### ⚔️ Penetration Testing
 
-A permission-first workflow for assessing security. [Explore →](penetration-testing/index.md)
+A permission-first workflow for assessing security. [Explore Penetration Testing →](penetration-testing/index.md)
 </div>
 <div class="topic-card" markdown>
 
 ### 🌍 Web Security
 
-Foundations for understanding and defending web applications. [Explore →](web-security/index.md)
+Foundations for understanding and defending web applications. [Explore Web Security →](web-security/index.md)
 </div>
 <div class="topic-card" markdown>
 
 ### 🔌 API Security
 
-Notes on designing, testing, and protecting APIs. [Explore →](api-security/index.md)
+Notes on designing, testing, and protecting APIs. [Explore API Security →](api-security/index.md)
 </div>
 <div class="topic-card" markdown>
 
 ### 🏢 Active Directory
 
-Core identity and Windows domain concepts. [Explore →](active-directory/index.md)
+Core identity and Windows domain concepts. [Explore Active Directory →](active-directory/index.md)
 </div>
 <div class="topic-card" markdown>
 
 ### 🛠️ Tools
 
-A growing, ethical toolkit reference. [Explore →](tools/index.md)
+A growing, ethical toolkit reference. [Explore Tools →](tools/index.md)
 </div>
 <div class="topic-card" markdown>
 
 ### 📋 Cheatsheets
 
-Short references for busy brain days. [Explore →](cheatsheets/index.md)
+Short references for busy brain days. [Explore Cheatsheets →](cheatsheets/index.md)
 </div>
 <div class="topic-card" markdown>
 
 ### 🧪 Labs
 
-Notes from authorised learning environments. [Explore →](labs/index.md)
+Notes from authorised learning environments. [Explore Labs →](labs/index.md)
 </div>
 </div>
 

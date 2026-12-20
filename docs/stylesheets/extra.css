@@ -2311,3 +2311,28 @@ html {
     display: table;
   }
 }
+
+/* Keep the profile readable in narrow article columns. */
+.md-content .md-typeset .portfolio-hero__copy h2 {
+  max-width: 24ch;
+  font-size: clamp(1.45rem, 3vw, 2.15rem);
+  overflow-wrap: anywhere;
+}
+.md-content .md-typeset .portfolio-home-callout .md-button {
+  margin-block: .3rem;
+  max-width: 100%;
+  white-space: normal;
+}
+.md-content .md-typeset a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+@media (max-width: 36rem) {
+  .md-content .md-typeset .portfolio-home-callout .md-button,
+  .md-content .md-typeset .portfolio-hero__actions .md-button {
+    display: block;
+    width: 100%;
+    text-align: center;
+    white-space: normal;
+  }
+}

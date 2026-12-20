@@ -1,4 +1,6 @@
-# About Me
+# About Chirag Menariya
+
+[Download CV (PDF)](Chirag-Menariya-CV.pdf){ download } · [Contact on LinkedIn](https://www.linkedin.com/in/chirag-menariya/)
 
 MSc Cyber Security graduate with Distinction and 2+ years of professional Node.js backend development experience, plus practical cybersecurity experience gained through security internships, an MSc penetration-testing project and authorised lab work. Skilled in web and API security, vulnerability assessment, OWASP Top 10, Burp Suite, Nmap, sqlmap and Kali Linux, with experience recording evidence and preparing remediation-focused reports. Brings a strong understanding of authentication, authorisation, backend architecture and databases to security testing.
 
@@ -118,7 +120,7 @@ I am actively developing practical capability through authorised labs, coursewor
 - Burp Suite, Nmap, SQLMap, authentication testing, vulnerability assessment, and remediation reporting
 - Python, Node.js backend security, databases, microservices, and secure API architecture
 
-## Certifications
+## Certifications and professional development
 
 | Certificate title | Obtained from | Date |
 |---|---|---|
@@ -246,7 +248,6 @@ A library management system that tracks books, members, loans, and due dates. Th
 **Profile:** working on next gen AI, VR & mental healthcare and more. Neuro-symbolic AI<br>
 **Relationship:** 1st · Dr Mark managed Chirag directly<br>
 **Date:** January 12, 2026<br>
-**Visibility:** All LinkedIn members
 
 > I had the pleasure of supervising Chirag Menariya during an intensive 8-week applied AI internship under my leadership. The project involved integrating ChatGPT and WhatsApp APIs into a secure, modular trade relay system—requiring both technical discipline and architectural foresight. Chirag approached this challenge with calm focus, delivering clean, well-structured code and adapting quickly to shifting parameters with minimal oversight.
 >
@@ -259,7 +260,6 @@ A library management system that tracks books, members, loans, and due dates. Th
 **Profile:** Senior Business Operations Analyst | Operations, Finance & Workforce Analytics | Turning Data into Scalable Systems | Hybrid-Ready<br>
 **Relationship:** 1st · Kendra managed Chirag directly<br>
 **Date:** January 9, 2026<br>
-**Visibility:** All LinkedIn members
 
 > I had the pleasure of working with Chirag at Perihelion Ventures, where I served as Project Manager and he worked on cybersecurity for the platform.
 >
@@ -276,7 +276,6 @@ A library management system that tracks books, members, loans, and due dates. Th
 **Profile:** Fix Team Performance | Helping MSME Service Companies Build Leadership Pipelines, Reduce Attrition & Install High-Performance Systems | Leadership Coach | CEO & TEDx Speaker | 65K+ Professionals Trained<br>
 **Relationship:** 1st · Manish was Chirag’s teacher<br>
 **Date:** October 20, 2022<br>
-**Visibility:** All LinkedIn members
 
 > I met with Chirag in My 'Career Growth Workshop'. He took the initiative and became part of the Crew Member who helped me to run my workshop in an effective way.
 >
@@ -298,7 +297,7 @@ Beginner-friendly cybersecurity learning material with explanations, exercises, 
 
 A web login system built with Flask, MySQL, and MongoDB. It demonstrates bcrypt password hashing, parameterized queries, and login-attempt logging.
 
-### [Vulnerability Scanner and Reporting Tool](https://github.com/ChiragMenariyaCJ/Vulnerability-Scanner-And-Reporting-Tool)
+### Vulnerability Scanner and Reporting Tool
 
 A Python project for authorised website and network checks, storing results and producing PDF or CSV reports.
 
