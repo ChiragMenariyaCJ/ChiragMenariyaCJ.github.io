@@ -23,6 +23,15 @@
 {% set linkedin = 'https://www.linkedin.com/in/chirag-menariya/' %}
 {% set github = 'https://github.com/ChiragMenariyaCJ' %}
 {% set links = [('Home','.'),('Projects','portfolio/'),('Case study','assessments/'),('Experience','about/'),('Labs','labs/dashboard/'),('Learn','knowledge/')] %}
+<svg class="traces" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="rail">
+<path d="M0 130h42l46 46v140l-36 36v160L0 564M0 152h37l36 36v116l-36 36v125L0 502M0 210h24l30 30v40l-54 54M0 600h66l52 52v120l70 70h120M0 620h48l52 52v112l76 76h72M0 680l74 74v60l78 78"/>
+<circle cx="88" cy="316" r="4"/><circle cx="37" cy="465" r="4"/><circle cx="118" cy="652" r="4"/><circle cx="308" cy="842" r="4"/><circle cx="248" cy="860" r="3"/>
+</g>
+</defs>
+<use href="#rail" stroke="#3fffc4"/><use href="#rail" transform="translate(1440 900) rotate(180)" stroke="#7eabff"/>
+</svg>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="wrap bar">
 <a class="brand" href="{{ '.'|url }}"><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
@@ -42,10 +51,23 @@
 <div class="social"><a href="{{ github }}">GitHub →</a><a href="{{ linkedin }}">LinkedIn →</a></div>
 </div>
 <div class="visual">
+<div class="hud" aria-hidden="true">CJ / 01 &nbsp; <b>WIREFRAME</b></div>
 <canvas aria-hidden="true" width="960" height="900"></canvas>
 <button hidden id="motion" aria-label="Pause animation">Ⅱ Pause</button>
-<span>FIG. 01 &nbsp; / &nbsp; TORUS KNOT</span><span>3D &nbsp;·&nbsp; 2,3</span>
+<span>FIG. 01 &nbsp; / &nbsp; TORUS KNOT</span><span><output aria-hidden="true" id="angle">AZ 000°</output></span>
 </div>
+</section>
+<section class="console" aria-label="Portfolio terminal" hidden>
+<div class="console-bar"><b>›_ &nbsp; Portfolio terminal</b><span>LOCAL / NAVIGATION</span></div>
+<div class="commands">
+<form autocomplete="off">
+<label for="cmd">cj@portfolio<span>:~$</span></label>
+<input id="cmd" aria-label="Portfolio command" placeholder="Type help" spellcheck="false" autocapitalize="off" maxlength="60">
+<button type="submit">Run ↵</button>
+</form>
+<div class="quick">{% for name in ['whoami','stack','projects','labs','help'] %}<button type="button">{{ name }}</button>{% endfor %}</div>
+</div>
+<output id="reply" hidden></output>
 </section>
 <section class="stats" aria-label="Qualifications">
 <div><strong>Distinction</strong>MSc Cyber Security</div>
@@ -78,7 +100,7 @@
 <a href="{{ item.url }}">{{ item.title | striptags | e }}</a>
 {% endfor %}{% endfor %}
 <a class="accent" href="{{ linkedin }}">Contact on LinkedIn →</a></aside>
-<article>{{ page.content }}
+<article><div class="route"><a href="{{ '.'|url }}">cj@portfolio</a> <span>~/{{ page.url.rstrip('/') }}</span></div>{{ page.content }}
 {% if page.parent and page.parent.title != 'Home' %}
 <div class="pager">
 {% if page.previous_page %}<a href="{{ page.previous_page.url | url }}">← {{ page.previous_page.title|e }}</a>{% endif %}

@@ -24,6 +24,7 @@
     if (event.key === 'ArrowDown') first?.focus();
   };
   document.addEventListener('keydown', event => {
+    if (event.target.closest('input, textarea, select, [contenteditable]')) return;
     if (!dialog.open && event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey) {
       event.preventDefault();
       launch.click();
@@ -74,6 +75,50 @@
     code.parentElement.before(button);
   });
 
+  const terminal = document.querySelector('.console');
+  if (terminal) {
+    terminal.hidden = false;
+    const input = terminal.querySelector('input');
+    const reply = terminal.querySelector('output');
+    const commands = new Map([
+      ['whoami', 'Chirag Menariya · MSc Cyber Security with Distinction · 2+ years in backend development'],
+      ['stack', 'Python / FastAPI · Node.js / NestJS · SQL · Docker · Linux · Burp Suite · Nmap'],
+      ['help', 'Profile: whoami, stack  /  Open: projects, case, experience, labs, learn, cv  /  Clear: clear']
+    ]);
+    const links = new Map([['cv', document.querySelector('.cv')]]);
+    document.querySelectorAll('.bar nav a').forEach(link => {
+      links.set(link.textContent.toLowerCase().split(' ')[0], link);
+    });
+    const history = [];
+    let position = 0;
+    function run(value) {
+      const command = value.trim().toLowerCase();
+      if (!command) return;
+      history.push(command);
+      position = history.length;
+      input.value = '';
+      reply.hidden = command === 'clear';
+      reply.textContent = '';
+      if (reply.hidden) return;
+      if (links.has(command)) {
+        reply.textContent = 'Opening ' + command + '…';
+        links.get(command).click();
+        return;
+      }
+      reply.textContent = commands.get(command) || 'Unknown command. Type help to see available shortcuts.';
+    }
+    terminal.querySelector('form').onsubmit = e => { e.preventDefault(); run(input.value); };
+    terminal.querySelectorAll('.quick button').forEach(b => {
+      b.onclick = () => run(b.textContent);
+    });
+    input.onkeydown = e => {
+      if (!['ArrowUp', 'ArrowDown'].includes(e.key)) return;
+      e.preventDefault();
+      position = Math.max(0, Math.min(history.length, position + (e.key === 'ArrowUp' ? -1 : 1)));
+      input.value = history[position] || '';
+    };
+  }
+
   const canvas = document.querySelector('canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
@@ -91,7 +136,11 @@
       return [x + (u*dy+v*dx*dz)/r, y + (-u*dx+v*dy*dz)/r, z-v*r];
     });
   });
+  const readout = document.querySelector('#angle');
   function draw(angle, spin = 0) {
+    const degrees = Math.round(spin * 180 / Math.PI) % 360;
+    const label = 'AZ ' + String(degrees).padStart(3, '0') + '°';
+    if (readout.textContent !== label) readout.textContent = label;
     ctx.clearRect(0,0,960,900);
     ctx.save();
     ctx.translate(480,445);
@@ -107,6 +156,15 @@
       ctx.fillStyle = i%10 ? '#55968177' : '#b8ffdf';
       ctx.fillRect(0,410,2,i%10 ? 6 : 17);
     }
+    ctx.save();
+    ctx.rotate(spin);
+    ctx.fillStyle = '#85ffde';
+    ctx.shadowColor = '#34ffc0';
+    ctx.shadowBlur = 14;
+    ctx.beginPath();
+    ctx.arc(0,-407,7,0,tau);
+    ctx.fill();
+    ctx.restore();
     const ca = cos(angle), sa = sin(angle);
     const points = rings.map(ring => ring.map(([x,y,z]) =>
       [x*108, (y*ca-z*sa+.18)*108, y*sa+z*ca]));
