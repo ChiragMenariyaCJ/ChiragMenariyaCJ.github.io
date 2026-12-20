@@ -35,7 +35,10 @@ theme:
 extra_css:
   - stylesheets/extra.css
   - stylesheets/site-navigation.css
+hooks:
+  - scripts/lab_index.py
 extra_javascript:
+  - javascripts/lab-dashboard.js
   - javascripts/visitor-counter.js
   - javascripts/toc-dropdown.js
 extra:
@@ -118,6 +121,7 @@ nav:
   - Labs:
       - Overview: labs/index.md
       - Build a Safe Lab: labs/lab-build-guide.md
+      - Lab Dashboard: labs/dashboard.md
       - Guided Labs: labs/guided-labs.md
       - Assessment Report Template: labs/report-template.md
 

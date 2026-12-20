@@ -26,6 +26,8 @@ I hold an MSc in Cyber Security with Distinction from the University of Hertford
 
 ## Cybersecurity knowledge base
 
+[Open your lab dashboard](labs/dashboard.md) to track exercises and check your understanding.
+
 Choose the four-week foundations sprint or the full [26-week learning path](learning-path.md). Use the [study guide](study-guide.md) to record lab evidence and reflect on each exercise.
 
 <div class="card-grid" markdown>
