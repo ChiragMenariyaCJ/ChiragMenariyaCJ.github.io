@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{ page.meta.description | default(config.site_description) | e }}">
+<title>{{ page.meta.title | e }} · Cyber With CJ</title>
+<link rel="canonical" href="{{ page.canonical_url }}">
+<link rel="stylesheet" href="{{ 'stylesheets/security.css' | url }}">
+<script defer src="{{ 'javascripts/security.js' | url }}"></script>
+<script defer src="{{ 'javascripts/visitor-counter.js' | url }}"></script>
+</head>
+<body>
+{% set cv = 'Chirag-Menariya-CV.pdf' | url %}
+{% set linkedin = 'https://www.linkedin.com/in/chirag-menariya/' %}
+{% set github = 'https://github.com/ChiragMenariyaCJ' %}
+{% set links = [('Home','.'),('Projects','portfolio/'),('Case study','assessments/'),('Experience','about/'),('Labs','labs/dashboard/'),('Learn','knowledge/')] %}
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="{{ '.'|url }}"><b aria-hidden="true">&gt;_</b> Cyber With CJ</a>
+<nav aria-label="Primary">{% for label, path in links %}
+<a href="{{ path|url }}" {% if page.url == path or (page.file.src_uri == 'index.md' and path == '.') %}aria-current="page"{% endif %}>{{ label }}</a>
+{% endfor %}</nav>
+<button class="launch" hidden aria-label="Search pages and shortcuts">Search <kbd>/</kbd></button>
+<a class="cv" href="{{ cv }}" download>CV ↓</a>
+</div></header>
+<main id="content" class="wrap">
+{% if page.file.src_uri == 'index.md' %}
+<section class="hero">
+<div>
+<p class="tag"><i></i> Open to work · United Kingdom</p>
+{{ page.content }}
+<div class="actions"><a class="primary" href="{{ 'portfolio/'|url }}">View projects →</a><a class="outline" href="{{ cv }}" download>Download CV ↓</a></div>
+<div class="social"><a href="{{ github }}">GitHub ↗</a><a href="{{ linkedin }}">LinkedIn ↗</a></div>
+</div>
+<div class="visual" aria-hidden="true">
+<canvas width="960" height="900"></canvas>
+<span>FIG. 01 &nbsp; / &nbsp; TORUS KNOT</span><span>3D &nbsp;·&nbsp; 2,3</span>
+</div>
+</section>
+<section class="stats" aria-label="Qualifications">
+<div><strong>Distinction</strong>MSc Cyber Security</div>
+<div><strong>2+ years</strong>Backend development</div>
+<div><strong>100+ APIs</strong>Built and maintained</div>
+</section>
+<section class="work">
+<div class="line"><h2>Selected work</h2><a href="{{ 'portfolio/'|url }}">All projects →</a></div>
+<a class="row" href="{{ 'assessments/'|url }}"><b>01</b><div><small>MSc project · FastAPI / Ollama</small><h3>AI-Powered Penetration Testing Assist System</h3><p>How I separate scanner observations from AI suggestions and keep validation under human control.</p></div><em>Case study ↗</em></a>
+<a class="row" href="{{ github }}/Secure-User-Authentication-System"><b>02</b><div><small>Application security · Flask / MySQL</small><h3>Secure User Authentication System</h3><p>Password hashing, parameterised queries and a separate authentication audit log.</p></div><em>GitHub ↗</em></a>
+<a class="row" href="{{ 'labs/dashboard/'|url }}"><b>03</b><div><small>Learning platform · Python / JavaScript</small><h3>Security lab dashboard</h3><p>Explore the guided exercises, check your judgement and export a progress checklist.</p></div><em>Open labs →</em></a>
+</section>
+{% else %}
+<div class="layout">
+<aside><small>On this page</small>
+{% for top in page.toc %}{% for item in top.children %}
+<a href="{{ item.url }}">{{ item.title | striptags | e }}</a>
+{% endfor %}{% endfor %}
+<a class="accent" href="{{ linkedin }}">Contact on LinkedIn ↗</a></aside>
+<article>{{ page.content }}</article>
+</div>
+{% endif %}
+</main>
+<footer class="wrap"><a href="{{ linkedin }}">Contact Chirag ↗</a><a href="{{ github }}">GitHub ↗</a><a href="{{ 'study-guide/'|url }}">Study guide</a><a href="{{ 'resources/'|url }}">Resources</a><a href="{{ 'visitor-counter/'|url }}">Visits</a><a href="{{ 'work-in-progress/'|url }}">Report an issue</a></footer>
+<dialog aria-label="Page search"><form method="dialog"><button aria-label="Close search">Esc ×</button></form>
+<label for="query">Jump to a page</label>
+<input id="query" type="search" placeholder="Search by title or path" autocomplete="off">
+<div id="results">
+<a href="{{ cv }}" download>Download CV · PDF</a>
+<a href="{{ linkedin }}">Contact · LinkedIn</a>
+{% for title, path in config.extra.portfolio_links %}<a href="{{ path|url }}">{{ title|e }} <small>{{ path|e }}</small></a>{% endfor %}
+</div><p hidden role="status">No matching pages</p></dialog>
+</body></html>

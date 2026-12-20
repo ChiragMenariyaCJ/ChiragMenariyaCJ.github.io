@@ -37,6 +37,7 @@ extra_css:
   - stylesheets/site-navigation.css
 hooks:
   - scripts/lab_index.py
+  - scripts/portfolio.py
 extra_javascript:
   - javascripts/lab-dashboard.js
   - javascripts/visitor-counter.js
@@ -64,6 +65,7 @@ markdown_extensions:
 nav:
   - Home:
       - Home: index.md
+      - Knowledge Base: knowledge.md
       - Study Guide: study-guide.md
       - Glossary: glossary.md
       - Official Resources: resources.md
