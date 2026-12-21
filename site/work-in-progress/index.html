@@ -11,7 +11,7 @@
 <script defer src="../javascripts/security.js"></script>
 <script defer src="../javascripts/visitor-counter.js"></script>
 
-<script defer src="../javascripts/bug-report.js"></script>
+<script defer src="../javascripts/bug-report.js?v=2"></script>
 
 </head>
 <body>
@@ -68,11 +68,9 @@
 <p>Cyber With CJ is still under development. If you find a broken link, a layout issue, or something that behaves unexpectedly, please tell me what happened.</p>
 <h2 id="report-a-bug">Report a bug</h2>
 <p><strong>Email me directly</strong> at <a href="mailto:chiragmenariya2071@gmail.com?subject=Cyber%20With%20CJ%20%E2%80%94%20website%20bug%20report">chiragmenariya2071@gmail.com</a>. Include the page link and what went wrong. The link opens a draft in your email app. Attach a screenshot if helpful, then press Send.</p>
-<p>If the form below stalls or asks for activation, use the email address above.</p>
-<form class="bug-report-form" data-bug-report method="post" action="https://formsubmit.co/chiragmenariya2071@gmail.com" enctype="multipart/form-data">
-  <input type="hidden" name="_subject" value="Cyber With CJ — website bug report">
-  <input type="hidden" name="_template" value="table">
-
+<p>If the form is unavailable, use the email address above.</p>
+<form class="bug-report-form" data-bug-report data-endpoint="https://script.google.com/macros/s/AKfycbwSuiwTgK5dievzO8TvnPIoMV0bDQ789We8-9uYznZCJ5niSVgoCq6vU4f9MX97i499Bw/exec" method="dialog">
+  <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
   <p class="bug-report-form__field">
     <label for="bug-report-message">What happened?</label>
     <span class="bug-report-form__hint" id="bug-report-message-hint">Include the page or link, what you did, and what you expected to see.</span>
@@ -85,10 +83,11 @@
     <input id="bug-report-screenshot" name="attachment" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" aria-describedby="bug-report-screenshot-hint">
   </p>
 
-  <p class="bug-report-form__privacy">If you use the form, your message and any screenshot are sent to the site owner through <a href="https://formsubmit.co/privacy.pdf">FormSubmit</a>. Crop or blur any personal or sensitive information before uploading.</p>
+  <p class="bug-report-form__privacy">Google Apps Script forwards your message and optional screenshot to Chirag by email. Remove personal or sensitive information before sending.</p>
+  <p role="status" aria-live="polite" data-result></p>
 
   <p class="bug-report-form__actions">
-    <button type="submit" class="md-button md-button--primary">Send bug report</button>
+    <button type="submit" disabled class="md-button md-button--primary">Send bug report</button>
   </p>
 </form>
 

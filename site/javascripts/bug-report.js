@@ -34,9 +34,49 @@
     if (screenshot.validationMessage) screenshot.reportValidity();
   });
 
-  form.addEventListener('submit', (event) => {
+  const button = form.querySelector('[type=submit]');
+  const status = form.querySelector('[data-result]');
+  if (!status || !form.dataset.endpoint) return;
+  button.disabled = false;
+  let id;
+  form.addEventListener('input', () => { id = null; status.textContent = ''; });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (button.disabled) return;
     message.setCustomValidity(message.value.trim() ? '' : 'Tell me what happened.');
     validateScreenshot();
-    if (!form.reportValidity()) event.preventDefault();
+    if (!form.reportValidity()) return;
+    button.disabled = message.readOnly = screenshot.disabled = true;
+    status.textContent = 'Sending report…';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 45000);
+    try {
+      id ||= crypto.randomUUID().replaceAll('-', '');
+      const file = screenshot.files[0];
+      const image = file ? await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => resolve(reader.result.split(',')[1]);
+        reader.readAsDataURL(file);
+      }) : '';
+      const response = await fetch(form.dataset.endpoint, {
+        method: 'POST', credentials: 'omit', signal: controller.signal,
+        body: JSON.stringify({id, message: message.value, image, website: form.elements.website.value})
+      });
+      if (!response.ok) throw Error();
+      const {status: result} = await response.json();
+      if (result === 'sent') {
+        form.reset();
+        id = null;
+        status.textContent = 'Report sent. Thank you!';
+      } else if (result === 'invalid') {
+        status.textContent = 'Check your message and screenshot or use the email link above.';
+      } else throw Error();
+    } catch {
+      status.textContent = 'Could not confirm delivery. Your message is still here. Try again later or email Chirag directly.';
+    } finally {
+      clearTimeout(timer);
+      button.disabled = message.readOnly = screenshot.disabled = false;
+    }
   });
 })();
