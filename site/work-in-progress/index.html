@@ -11,7 +11,7 @@
 <script defer src="../javascripts/security.js"></script>
 <script defer src="../javascripts/visitor-counter.js"></script>
 
-<script defer src="../javascripts/bug-report.js?v=2"></script>
+<script defer src="../javascripts/bug-report.js?v=3"></script>
 
 </head>
 <body>
@@ -72,9 +72,18 @@
 <form class="bug-report-form" data-bug-report data-endpoint="https://script.google.com/macros/s/AKfycbwSuiwTgK5dievzO8TvnPIoMV0bDQ789We8-9uYznZCJ5niSVgoCq6vU4f9MX97i499Bw/exec" method="dialog">
   <input type="text" name="website" hidden style="display:none" tabindex="-1" autocomplete="off">
   <p class="bug-report-form__field">
+    <label for="bug-email">Email address (required)</label>
+    <input id="bug-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="reply-hint">
+    <span class="bug-report-form__hint" id="reply-hint">Chirag can use this address to reply to your report.</span>
+  </p>
+  <p class="bug-report-form__field">
+    <label for="bug-name">Name (optional)</label>
+    <input id="bug-name" name="reporter" type="text" autocomplete="name" maxlength="80">
+  </p>
+  <p class="bug-report-form__field">
     <label for="bug-report-message">What happened?</label>
     <span class="bug-report-form__hint" id="bug-report-message-hint">Include the page or link, what you did, and what you expected to see.</span>
-    <textarea id="bug-report-message" name="message" rows="6" maxlength="4000" aria-describedby="bug-report-message-hint" required></textarea>
+    <textarea id="bug-report-message" name="message" rows="6" maxlength="3600" aria-describedby="bug-report-message-hint" required></textarea>
   </p>
 
   <p class="bug-report-form__field">
@@ -83,7 +92,7 @@
     <input id="bug-report-screenshot" name="attachment" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" aria-describedby="bug-report-screenshot-hint">
   </p>
 
-  <p class="bug-report-form__privacy">Google Apps Script forwards your message and optional screenshot to Chirag by email. Remove personal or sensitive information before sending.</p>
+  <p class="bug-report-form__privacy">Google Apps Script forwards your email address, message and any name or screenshot you provide to Chirag by email. Remove sensitive details from screenshots before sending.</p>
   <p role="status" aria-live="polite" data-result></p>
 
   <p class="bug-report-form__actions">

@@ -37,6 +37,9 @@
   const button = form.querySelector('[type=submit]');
   const status = form.querySelector('[data-result]');
   if (!status || !form.dataset.endpoint) return;
+  const email = form.elements.namedItem('email');
+  const reporter = form.elements.namedItem('reporter');
+  if (!email || !reporter) return;
   button.disabled = false;
   let id;
   form.addEventListener('input', () => { id = null; status.textContent = ''; });
@@ -46,7 +49,7 @@
     message.setCustomValidity(message.value.trim() ? '' : 'Tell me what happened.');
     validateScreenshot();
     if (!form.reportValidity()) return;
-    button.disabled = message.readOnly = screenshot.disabled = true;
+    button.disabled = email.readOnly = reporter.readOnly = message.readOnly = screenshot.disabled = true;
     status.textContent = 'Sending report…';
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 45000);
@@ -61,7 +64,10 @@
       }) : '';
       const response = await fetch(form.dataset.endpoint, {
         method: 'POST', credentials: 'omit', signal: controller.signal,
-        body: JSON.stringify({id, message: message.value, image, website: form.elements.website.value})
+        body: JSON.stringify({id, email: email.value.trim(), name: reporter.value.trim(),
+          text: message.value.trim(),
+          // Include contact details in messages for the original Apps Script deployment.
+          message: ['Email: ' + email.value.trim(), 'Name: ' + (reporter.value.trim() || 'Not supplied'), '', message.value.trim()].join('\n'), image, website: form.elements.website.value})
       });
       if (!response.ok) throw Error();
       const {status: result} = await response.json();
@@ -76,7 +82,7 @@
       status.textContent = 'Could not confirm delivery. Your message is still here. Try again later or email Chirag directly.';
     } finally {
       clearTimeout(timer);
-      button.disabled = message.readOnly = screenshot.disabled = false;
+      button.disabled = email.readOnly = reporter.readOnly = message.readOnly = screenshot.disabled = false;
     }
   });
 })();
