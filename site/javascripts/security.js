@@ -82,8 +82,9 @@
     const reply = terminal.querySelector('output');
     const commands = new Map([
       ['whoami', 'Chirag Menariya · MSc Cyber Security with Distinction · 2+ years in backend development'],
+      ['roles', 'UK cyber security roles: penetration tester, security analyst or security consultant. Open to red, blue and purple teams, plus Node.js backend development.'],
       ['stack', 'Python / FastAPI · Node.js / NestJS · SQL · Docker · Linux · Burp Suite · Nmap'],
-      ['help', 'Profile: whoami, stack  /  Open: projects, case, experience, labs, learn, cv  /  Clear: clear']
+      ['help', 'Profile: whoami, roles, stack  /  Open: projects, case, experience, labs, learn, cv  /  Clear: clear']
     ]);
     const links = new Map([['cv', document.querySelector('.cv')]]);
     document.querySelectorAll('.bar nav a').forEach(link => {
