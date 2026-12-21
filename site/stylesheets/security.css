@@ -176,7 +176,8 @@ article .copy-code { padding:5px 9px; font-size:12px }
 .site-visitor-counter__value { display:block; font:700 48px var(--mono) }
 .bug-report-form label { display:block; font-weight:bold }
 .bug-report-form__hint,.bug-report-form__privacy { display:block; color:var(--mute); font-size:14px }
-.bug-report-form :is(input,textarea) { display:block; background:#080d10; width:100%; margin:12px 0 }
+.bug-report-form [hidden] { display:none !important }
+.bug-report-form :is(input,textarea):not([hidden]) { display:block; background:#080d10; width:100%; margin:12px 0 }
 #cj-labs progress { display:block; width:100%; margin:12px 0; accent-color:var(--green) }
 #cj-labs section div { display:flex; gap:12px; align-items:center; flex-wrap:wrap }
 #cj-labs input[type=checkbox] { margin-right:12px; width:18px; height:18px; accent-color:var(--green); vertical-align:middle }
